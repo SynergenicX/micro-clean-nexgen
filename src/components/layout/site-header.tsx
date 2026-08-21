@@ -9,7 +9,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-grey-5 bg-white">
       <div
-        className={`${shell} flex h-[72px] items-center justify-between gap-6 xl:h-[88px]`}
+        className={`${shell} flex h-18 items-center justify-between gap-6 xl:h-22`}
       >
         <Link
           href="/"
