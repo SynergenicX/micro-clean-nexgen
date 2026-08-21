@@ -6,11 +6,10 @@ const isDev = process.env.NODE_ENV === "development";
  * Strict CSP that still allows static prerendering.
  *
  * `script-src` has to keep `'unsafe-inline'`. An App Router page ships its RSC
- * payload as seven inline `self.__next_f.push(...)` scripts, and SRI only
- * hashes chunk *files* — so dropping `'unsafe-inline'` blocks all of them and
- * the page never hydrates (verified: the docs' SRI example omits this). The
- * only way to a hash-free strict policy is nonces, which force every request
- * to render dynamically and give up CDN caching.
+ * payload as inline `self.__next_f.push(...)` scripts, so dropping
+ * `'unsafe-inline'` blocks all of them and the page never hydrates (verified).
+ * The only hash-free strict policy is nonce-based, which forces every request
+ * to render dynamically and gives up CDN caching.
  *
  * That trade is safe here because there is no injection point to exploit: the
  * page is fully static with no forms, no user input, no reflected query params
@@ -72,13 +71,13 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
 
-  // Stamps sha256 integrity attributes onto the emitted chunk files, so a
-  // tampered or mis-served asset from a compromised CDN fails to execute.
-  // Build-time only and fails loudly, so it degrades safely despite being
-  // experimental — delete this block to drop it.
-  experimental: {
-    sri: { algorithm: "sha256" },
-  },
+  // No experimental flags on purpose. `experimental.sri` was tried and dropped:
+  // Subresource Integrity exists to protect *third-party* subresources, and
+  // every chunk here is first-party and same-origin, served by the same host as
+  // the HTML that declares the hashes — anyone able to tamper with a chunk can
+  // rewrite its integrity attribute just as easily. It also did not buy a
+  // stricter CSP, since the inline RSC payload forces 'unsafe-inline' either
+  // way. All it left behind was an experimental-flag upgrade risk.
 
   images: {
     // Serve AVIF first, WebP as the fallback, original format last.
@@ -93,20 +92,12 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 750, 828, 1080, 1200, 1280, 1440, 1920, 2048, 3840],
   },
 
+  // No Cache-Control entry for /_next/static: Next already serves those
+  // content-hashed assets as `public, max-age=31536000, immutable` in
+  // production, and overriding it applies in development too — which would
+  // pin dev chunks in the browser cache for a year and serve stale code.
   async headers() {
-    return [
-      { source: "/(.*)", headers: securityHeaders },
-      {
-        // Hashed, content-addressed output: safe to cache forever.
-        source: "/_next/static/(.*)",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-      },
-    ];
+    return [{ source: "/(.*)", headers: securityHeaders }];
   },
 };
 
