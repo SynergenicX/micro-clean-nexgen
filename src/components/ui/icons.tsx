@@ -1,0 +1,126 @@
+import type { SVGProps } from "react";
+
+/**
+ * Hand-rolled SVGs instead of an icon package: these are the only glyphs the
+ * page needs, they inherit `currentColor`, and nothing reaches the JS bundle.
+ */
+
+export function ChevronRightIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.25}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      {...props}
+    >
+      <path d="m9 5 7 7-7 7" />
+    </svg>
+  );
+}
+
+export function PlayIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>
+      <path d="M8 5.14v13.72a1 1 0 0 0 1.54.84l10.29-6.86a1 1 0 0 0 0-1.68L9.54 4.3A1 1 0 0 0 8 5.14Z" />
+    </svg>
+  );
+}
+
+export function SparkleIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>
+      <path d="M9.2 2.8c.2-.6 1-.6 1.2 0l1.3 3.6a3 3 0 0 0 1.8 1.8l3.6 1.3c.6.2.6 1 0 1.2l-3.6 1.3a3 3 0 0 0-1.8 1.8l-1.3 3.6c-.2.6-1 .6-1.2 0l-1.3-3.6a3 3 0 0 0-1.8-1.8L2.5 10.7c-.6-.2-.6-1 0-1.2l3.6-1.3a3 3 0 0 0 1.8-1.8L9.2 2.8Z" />
+      <path d="M18.1 3.1c.1-.4.7-.4.8 0l.4 1.2c.1.3.3.5.6.6l1.2.4c.4.1.4.7 0 .8l-1.2.4a1 1 0 0 0-.6.6l-.4 1.2c-.1.4-.7.4-.8 0l-.4-1.2a1 1 0 0 0-.6-.6l-1.2-.4c-.4-.1-.4-.7 0-.8l1.2-.4a1 1 0 0 0 .6-.6l.4-1.2Z" />
+      <path d="M17.6 16.5c.1-.4.7-.4.8 0l.3 1c.1.2.3.4.5.5l1 .3c.4.1.4.7 0 .8l-1 .3a1 1 0 0 0-.5.5l-.3 1c-.1.4-.7.4-.8 0l-.3-1a1 1 0 0 0-.5-.5l-1-.3c-.4-.1-.4-.7 0-.8l1-.3a1 1 0 0 0 .5-.5l.3-1Z" />
+    </svg>
+  );
+}
+
+/** Pillar 1 — an "Ai" chip, matching the badge in the design. */
+export function IntelligenceIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden {...props}>
+      <rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="currentColor" />
+      <text
+        x="12"
+        y="12.4"
+        textAnchor="middle"
+        dominantBaseline="central"
+        fontFamily="inherit"
+        fontSize="11.5"
+        fontWeight="700"
+        fill="#9af151"
+      >
+        Ai
+      </text>
+    </svg>
+  );
+}
+
+/** Pillar 2 — spray bottle with a leaf: chemical-free steam. */
+export function SprayIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>
+      <path d="M10.1 1.6a1 1 0 0 0-1 1v.7H8.4a1.6 1.6 0 0 0-1.6 1.6v1.7a1 1 0 0 0 1 1h4.7a1 1 0 0 0 1-1V4.9a1.6 1.6 0 0 0-1.6-1.6h-.7V2.6a1 1 0 0 0-1-1h-.1Z" />
+      <path d="M8.6 8.6a1 1 0 0 0-.9.5l-2.4 4.3a5.7 5.7 0 0 0-.7 2.8v3.4a2.8 2.8 0 0 0 2.8 2.8h7.2a2.8 2.8 0 0 0 2.8-2.8v-3.4c0-1-.2-2-.7-2.8L14.3 9a1 1 0 0 0-.9-.5H8.6Zm5.9 5.2c.4-.1.7.2.6.6a5 5 0 0 1-1.5 2.8 3.4 3.4 0 0 1-3.7.7 1 1 0 0 1-.4-1.5 5 5 0 0 1 2.3-1.8c.9-.4 1.9-.6 2.7-.8Z" />
+    </svg>
+  );
+}
+
+/** Pillar 3 — cable connector: connected operations. */
+export function ConnectorIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden {...props}>
+      {/* Built upright, then rotated once, so the diagonal stays true. */}
+      <g transform="rotate(-45 12 12)">
+        <path
+          d="M16.4 10.2h3.6M16.4 13.8h3.6M6.2 12H2.4"
+          stroke="currentColor"
+          strokeWidth={1.9}
+          strokeLinecap="round"
+          fill="none"
+        />
+        <rect x="5.9" y="7.4" width="6.6" height="9.2" rx="1.9" fill="currentColor" />
+        <rect x="12.1" y="8.8" width="4.7" height="6.4" rx="1.3" fill="currentColor" />
+      </g>
+    </svg>
+  );
+}
+
+/** Pillar 4 — meshed gears: industry-ready reliability. */
+export function CogsIcon(props: SVGProps<SVGSVGElement>) {
+  const gear = (cx: number, cy: number, r: number, teeth: number) => (
+    <>
+      {Array.from({ length: teeth }, (_, i) => (
+        <rect
+          key={i}
+          x={cx - r * 0.19}
+          y={cy - r - r * 0.3}
+          width={r * 0.38}
+          height={r * 0.62}
+          rx={r * 0.12}
+          transform={`rotate(${(360 / teeth) * i} ${cx} ${cy})`}
+        />
+      ))}
+      <circle
+        cx={cx}
+        cy={cy}
+        r={r * 0.6}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={r * 0.46}
+      />
+    </>
+  );
+
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>
+      {gear(16.6, 7.2, 4.6, 7)}
+      {gear(9.3, 15, 6.4, 8)}
+    </svg>
+  );
+}
