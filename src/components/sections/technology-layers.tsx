@@ -9,7 +9,7 @@ export function TechnologyLayers() {
     <section
       id="technology"
       aria-labelledby="layers-heading"
-      className="bg-surface-alt py-16 lg:py-20"
+      className="bg-surface-alt py-16 lg:py-20 defer-paint lg:[--defer-h:727px]"
     >
       <div className={shell}>
         <div className="text-center">

@@ -9,7 +9,7 @@ export function WhatWeDo() {
     <section
       id="what-we-offer"
       aria-labelledby="offerings-heading"
-      className="py-16 lg:py-20"
+      className="py-16 lg:py-20 defer-paint lg:[--defer-h:559px]"
     >
       <div className={shell}>
         <div className="text-center">

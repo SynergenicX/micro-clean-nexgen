@@ -17,7 +17,7 @@ const socials = [
 
 export function SiteFooter() {
   return (
-    <footer className="bg-surface-alt pt-14 pb-8">
+    <footer className="defer-paint lg:[--defer-h:444px] bg-surface-alt pt-14 pb-8">
       <div className={shell}>
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
           <div className="max-w-[520px]">

@@ -15,7 +15,7 @@ export function FinalCta() {
     <section
       id="contact"
       aria-labelledby="cta-heading"
-      className="py-16 lg:py-20"
+      className="py-16 lg:py-20 defer-paint lg:[--defer-h:401px]"
     >
       <div className={shell}>
         <div className="cta-mesh rounded-panel px-6 py-16 text-center sm:px-12 lg:py-[76px]">

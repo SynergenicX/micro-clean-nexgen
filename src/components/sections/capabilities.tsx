@@ -8,7 +8,7 @@ export function Capabilities() {
     <section
       id="why-mcn"
       aria-labelledby="capabilities-heading"
-      className="py-16 lg:py-20"
+      className="py-16 lg:py-20 defer-paint lg:[--defer-h:780px]"
     >
       <div className={shell}>
         <SectionHeading

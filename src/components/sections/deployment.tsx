@@ -7,7 +7,7 @@ export function Deployment() {
     <section
       id="deployment"
       aria-labelledby="deployment-heading"
-      className="bg-surface-mint py-16 lg:py-20"
+      className="bg-surface-mint py-16 lg:py-20 defer-paint lg:[--defer-h:840px]"
     >
       <div className={shell}>
         <div className="text-center">

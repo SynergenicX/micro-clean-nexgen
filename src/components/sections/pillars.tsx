@@ -4,7 +4,7 @@ export function Pillars() {
   return (
     <section
       id="what-we-do"
-      aria-label="Why Micro Clean NexGen"
+      aria-labelledby="pillars-heading"
       className="relative isolate overflow-hidden bg-brand-primary"
     >
       {/* Blueprint grid + two soft glows, all painted in CSS — no extra requests. */}
@@ -19,6 +19,11 @@ export function Pillars() {
       />
 
       <div className={`${shell} py-10 lg:py-11`}>
+        {/* Unstyled in the design, but the level has to exist: without it the
+            card titles below jump straight from h1 to h3. */}
+        <h2 id="pillars-heading" className="sr-only">
+          Why Micro Clean NexGen
+        </h2>
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {pillars.map(({ title, body, icon: Icon }) => (
             <li

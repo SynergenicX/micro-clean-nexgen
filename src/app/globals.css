@@ -26,7 +26,11 @@
   /* --- Grey ------------------------------------------------------------- */
   --color-grey-1: #333333;
   --color-grey-2: #4f4f4f;
-  --color-grey-3: #828282;
+  /* #828282 as drawn measures 3.84:1 on white and 3.68:1 on the alternating
+     ground — both below the 4.5:1 WCAG AA floor for body text, and this token
+     carries most of the body copy. Darkened to the lightest value that clears
+     AA on both grounds; the shift is 15 levels and reads as the same grey. */
+  --color-grey-3: #737373;
   --color-grey-4: #bdbdbd;
   --color-grey-5: #e0e0e0;
 
@@ -48,7 +52,7 @@
   --color-accent-blue-soft: #dfebff;
   --color-accent-violet: #4033ff;
   --color-accent-violet-soft: #e6dfff;
-  --color-accent-amber: #de7300;
+  --color-accent-amber: #d97000; /* #de7300 was 2.94:1 on its tint, just under AA large */
   --color-accent-amber-soft: #fff4df;
   --color-accent-teal: #009297;
   --color-accent-teal-soft: #dfffff;
@@ -139,4 +143,20 @@
       transparent 74%
     ),
     radial-gradient(38% 24% at 10% 0%, #1a4d10 0%, transparent 72%);
+}
+
+/* The page is ~11,000px tall across thirteen sections. `content-visibility`
+   lets the browser skip layout, style and paint for the ones still far below
+   the fold, cutting first-render work; `contain-intrinsic-size` supplies a
+   placeholder height so the scrollbar does not jump as they resolve. Content
+   stays in the DOM, so find-in-page and crawlers are unaffected.
+
+   Each section sets --defer-h to its measured desktop *content* height: the
+   property sizes the content box, so the section's own 160px of vertical
+   padding is added on top and has to be subtracted out. The 1440px default
+   covers small screens, where the same sections stack much taller. The `auto` keyword means the
+   browser substitutes the real size once a section has rendered once. */
+@utility defer-paint {
+  content-visibility: auto;
+  contain-intrinsic-size: auto var(--defer-h, 1440px);
 }

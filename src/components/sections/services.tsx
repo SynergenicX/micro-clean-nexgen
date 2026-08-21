@@ -10,7 +10,7 @@ export function Services() {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="relative isolate overflow-hidden bg-black-1 py-16 lg:py-20"
+      className="relative isolate overflow-hidden bg-black-1 py-16 lg:py-20 defer-paint lg:[--defer-h:1150px]"
     >
       <div className="grid-lines absolute inset-0 -z-10" aria-hidden />
       {/* Soft green bloom behind the headline, as in the design. */}

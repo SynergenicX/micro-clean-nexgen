@@ -12,7 +12,7 @@ export function Sustainability() {
     <section
       id="sustainability"
       aria-labelledby="sustainability-heading"
-      className="relative isolate overflow-hidden bg-brand-deep py-16 lg:py-20"
+      className="relative isolate overflow-hidden bg-brand-deep py-16 lg:py-20 defer-paint lg:[--defer-h:561px]"
     >
       <div className="grid-lines absolute inset-0 -z-10" aria-hidden />
 
