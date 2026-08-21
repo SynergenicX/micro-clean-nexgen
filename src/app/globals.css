@@ -30,9 +30,28 @@
   --color-grey-4: #bdbdbd;
   --color-grey-5: #e0e0e0;
 
+  /* --- Deep green (the darker sections further down the page) ------------ */
+  --color-brand-deep: #122700; /*      section ground   */
+  --color-brand-deep-raised: #132801; /*  panel on ground */
+  --color-brand-deep-sunken: #0c1900; /*  card on ground  */
+
   /* --- Surfaces (light tints derived from the greys above) --------------- */
   --color-surface-muted: #f6f6f6; /* highlight chips, image plates */
+  --color-surface-alt: #fafafa; /*   alternating section ground   */
+  --color-surface-mint: #effff2; /*  deployment section ground    */
+  --color-surface-jade: #bcfcdc; /*  Carbon IQ card ground        */
+  --color-surface-leaf: #f4ffeb; /*  panel inside layer cards     */
   --color-hairline: #f0f0f0; /*      1px card outlines             */
+
+  /* --- Category accents (solution cards only) --------------------------- */
+  --color-accent-blue: #0e69ff;
+  --color-accent-blue-soft: #dfebff;
+  --color-accent-violet: #4033ff;
+  --color-accent-violet-soft: #e6dfff;
+  --color-accent-amber: #de7300;
+  --color-accent-amber-soft: #fff4df;
+  --color-accent-teal: #009297;
+  --color-accent-teal-soft: #dfffff;
 
   /* --- Radii ------------------------------------------------------------ */
   --radius-btn: 10px;
@@ -97,4 +116,27 @@
   to {
     transform: translate3d(-50%, 0, 0);
   }
+}
+
+/* Aurora ground for the closing call to action. Sampled off the design: a wide
+   bright band across the top, a green column held down the centre, and
+   near-black everywhere else — notably the left and right thirds below the
+   band. Pure CSS, so it scales to any card size without an image. */
+@utility cta-mesh {
+  background-color: #010402;
+  background-image:
+    radial-gradient(
+      95% 34% at 42% -4%,
+      #3f8f0c 0%,
+      #2a6a0b 42%,
+      #12380a 68%,
+      transparent 84%
+    ),
+    radial-gradient(
+      24% 88% at 50% 62%,
+      #3b8409 0%,
+      #1d4f0c 44%,
+      transparent 74%
+    ),
+    radial-gradient(38% 24% at 10% 0%, #1a4d10 0%, transparent 72%);
 }
