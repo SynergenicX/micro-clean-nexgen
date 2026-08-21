@@ -10,7 +10,7 @@ export const shell = "mx-auto w-full max-w-[1304px] px-5 sm:px-8";
 export const navigation = [
   { label: "Home", href: "/" },
   { label: "About", href: "#who-we-are" },
-  { label: "What We Do", href: "#what-we-do" },
+  { label: "What We Do", href: "#what-we-offer" },
   { label: "Partnerships", href: "#partnerships" },
   { label: "Blogs", href: "#blogs" },
   { label: "Contact Us", href: "#contact" },
