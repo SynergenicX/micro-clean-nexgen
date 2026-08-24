@@ -11,6 +11,14 @@ import heroMachines from "../../public/images/hero_img.webp";
 import logoMark from "../../public/images/logo_main.webp";
 import productLineup from "../../public/images/all_machines_image.webp";
 import carbonIq from "../../public/images/carbon_iq_feature.webp";
+import founder from "../../public/images/founder.webp";
+import ourPurpose from "../../public/images/our_purpose_img.webp";
+import ourVision from "../../public/images/our_vision_img.webp";
+
+import approachSteam from "../../public/images/our_approach/advanced_steam_technology.webp";
+import approachAi from "../../public/images/our_approach/ai_edge_intelligence.webp";
+import approachData from "../../public/images/our_approach/connected_data.webp";
+import approachServices from "../../public/images/our_approach/products_and_professional_services.webp";
 
 /* Supplied icon artwork. Next serves statically imported .svg unoptimized, so
    these ship as-is with no transform step. */
@@ -53,7 +61,23 @@ import industrialFacilities from "../../public/images/where_we_work/industrial_f
 import government from "../../public/images/where_we_work/government_and_municipalities.webp";
 import automotive from "../../public/images/where_we_work/automotive.webp";
 
-export { carbonIq, carbonIqBadge, heroMachines, logoMark, productLineup };
+export {
+  carbonIq,
+  carbonIqBadge,
+  founder,
+  heroMachines,
+  logoMark,
+  ourPurpose,
+  ourVision,
+  productLineup,
+};
+
+export const approachImages = {
+  steam: approachSteam,
+  ai: approachAi,
+  data: approachData,
+  services: approachServices,
+} as const;
 
 export const capabilityIcons = {
   steam: iconSteam,
