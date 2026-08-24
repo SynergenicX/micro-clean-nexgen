@@ -45,6 +45,7 @@
   --color-surface-mint: #effff2; /*  deployment section ground    */
   --color-surface-jade: #bcfcdc; /*  Carbon IQ card ground        */
   --color-surface-leaf: #f4ffeb; /*  panel inside layer cards     */
+  --color-surface-panel: #f8f8f8; /* the About hero plate         */
   --color-hairline: #f0f0f0; /*      1px card outlines             */
 
   /* --- Category accents (solution cards only) --------------------------- */
@@ -159,4 +160,36 @@
 @utility defer-paint {
   content-visibility: auto;
   contain-intrinsic-size: auto var(--defer-h, 1440px);
+}
+
+/* Same aurora treatment as the landing CTA, swung to teal for the About page's
+   closing panel: sampled as cyan blooms across the top and down the centre
+   over near-black. */
+@utility cta-mesh-teal {
+  background-color: #010302;
+  background-image:
+    radial-gradient(
+      95% 34% at 44% -4%,
+      #03a2ac 0%,
+      #026e7c 42%,
+      #0a2f33 68%,
+      transparent 84%
+    ),
+    radial-gradient(
+      24% 88% at 52% 62%,
+      #038599 0%,
+      #04434c 44%,
+      transparent 74%
+    ),
+    radial-gradient(38% 24% at 8% 0%, #0a3b40 0%, transparent 72%);
+}
+
+/* The faint 60px rule grid on the About hero plate — same pitch as the dark
+   sections, inverted for a light ground. */
+@utility grid-lines-light {
+  background-image:
+    linear-gradient(to right, rgb(19 57 48 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(19 57 48 / 0.035) 1px, transparent 1px);
+  background-size: 60px 60px;
+  background-position: 53px 21px;
 }
