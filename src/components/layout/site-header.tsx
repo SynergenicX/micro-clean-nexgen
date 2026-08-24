@@ -5,7 +5,12 @@ import { navigation, shell } from "@/lib/content";
 import { ButtonLink } from "@/components/ui/button";
 import { MobileMenu } from "@/components/layout/mobile-menu";
 
-export function SiteHeader() {
+/**
+ * `activeHref` marks the current route in the nav. Passed in per page rather
+ * than read from usePathname() so the header stays a server component — with
+ * two routes that is cheaper than shipping a hook to the client.
+ */
+export function SiteHeader({ activeHref = "/" }: { activeHref?: string }) {
   return (
     <header className="sticky top-0 z-50 border-b border-grey-5 bg-white">
       <div
@@ -31,21 +36,24 @@ export function SiteHeader() {
 
         <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-8">
-            {navigation.map(({ label, href }, i) => (
-              <li key={label}>
-                <Link
-                  href={href}
-                  aria-current={i === 0 ? "page" : undefined}
-                  className={
-                    i === 0
-                      ? "text-base font-bold text-brand-primary"
-                      : "text-base text-grey-3 transition-colors hover:text-brand-primary"
-                  }
-                >
-                  {label}
-                </Link>
-              </li>
-            ))}
+            {navigation.map(({ label, href }) => {
+              const active = href === activeHref;
+              return (
+                <li key={label}>
+                  <Link
+                    href={href}
+                    aria-current={active ? "page" : undefined}
+                    className={
+                      active
+                        ? "text-base font-bold text-brand-primary"
+                        : "text-base text-grey-3 transition-colors hover:text-brand-primary"
+                    }
+                  >
+                    {label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
