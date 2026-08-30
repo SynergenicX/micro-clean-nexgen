@@ -14,6 +14,10 @@ import carbonIq from "../../public/images/carbon_iq_feature.webp";
 import founder from "../../public/images/founder.webp";
 import ourPurpose from "../../public/images/our_purpose_img.webp";
 import ourVision from "../../public/images/our_vision_img.webp";
+import workingTogether from "../../public/images/working_together_img.webp";
+
+import validationAfcd from "../../public/images/public_sector_validation/image_1.webp";
+import validationFehd from "../../public/images/public_sector_validation/image_2.webp";
 
 import approachSteam from "../../public/images/our_approach/advanced_steam_technology.webp";
 import approachAi from "../../public/images/our_approach/ai_edge_intelligence.webp";
@@ -78,7 +82,21 @@ export {
   ourPurpose,
   ourVision,
   productLineup,
+  workingTogether,
 };
+
+/**
+ * Marks for the public-sector pilot cards. The supplied
+ * public_sector_validation/image_3 is a byte-for-byte repeat of image_1
+ * (AFCD) rather than the Home Affairs mark the design calls for, so the HAD
+ * card borrows the lock-up already in partner_logos. Swap `had` here when the
+ * proper asset arrives.
+ */
+export const validationMarks = {
+  fehd: validationFehd,
+  afcd: validationAfcd,
+  had: logo14,
+} as const;
 
 export const approachImages = {
   steam: approachSteam,
@@ -96,38 +114,36 @@ export const capabilityIcons = {
   deployment: iconDeployment,
 } as const;
 
-/** Order mirrors the design's logo rail, left to right. */
+/**
+ * Order follows the Partnerships page grid, where the marks are laid out
+ * statically and the sequence is visible. The landing rail scrolls, so it
+ * reuses the same list.
+ */
 export const partnerLogos = [
   { src: logo1, alt: "Hong Kong Science and Technology Parks (HKSTP)" },
   { src: logo3, alt: "Venture University" },
   { src: logo2, alt: "Founder Institute" },
   { src: logo4, alt: "Construction Innovation and Technology Fund (CITF)" },
   { src: logo7, alt: "Construction Industry Council" },
-  { src: logo5, alt: "MTR Corporation" },
   {
     src: logo6,
     alt: "Food and Environmental Hygiene Department, Government of the HKSAR",
   },
-  {
-    src: logo11,
-    alt: "Innovation and Technology Commission, Government of the HKSAR",
-  },
+  { src: logo5, alt: "MTR Corporation" },
+  { src: logo13, alt: "Government Property Agency, Government of the HKSAR" },
+  { src: logo10, alt: "JLC3DP" },
+  { src: logo15, alt: "Hong Kong Productivity Council (HKPC)" },
+  { src: logo14, alt: "Home Affairs Department, Government of the HKSAR" },
+  { src: logo8, alt: "Arrow Electronics" },
+  { src: logo12, alt: "Hardware Lab" },
   {
     src: logo9,
     alt: "Agriculture, Fisheries and Conservation Department, Government of the HKSAR",
   },
   {
-    src: logo13,
-    alt: "Government Property Agency, Government of the HKSAR",
+    src: logo11,
+    alt: "Innovation and Technology Commission, Government of the HKSAR",
   },
-  {
-    src: logo14,
-    alt: "Home Affairs Department, Government of the HKSAR",
-  },
-  { src: logo15, alt: "Hong Kong Productivity Council (HKPC)" },
-  { src: logo8, alt: "Arrow Electronics" },
-  { src: logo12, alt: "Hardware Lab" },
-  { src: logo10, alt: "JLC3DP" },
 ] as const;
 
 /** The overlapping three-photo collage in "Traditional Cleaning". */
