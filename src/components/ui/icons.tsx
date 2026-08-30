@@ -124,3 +124,68 @@ export function CogsIcon(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+/* ---- Contact page ------------------------------------------------------- */
+
+export function ChatIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" aria-hidden {...props}>
+      <path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H9.5L5 20.5V16.5H4A1.5 1.5 0 0 1 2.5 15V7A1.5 1.5 0 0 1 4 5.5Z" />
+      <path d="M7 9.5h10M7 12.5h6" />
+    </svg>
+  );
+}
+
+export function CartIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" aria-hidden {...props}>
+      <path d="M2.5 3.5h2.2l2.1 10.4a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2l1.6-6.5H6" />
+      <circle cx="9" cy="20" r="1.4" fill="currentColor" stroke="none" />
+      <circle cx="17.5" cy="20" r="1.4" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export function LeafIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" aria-hidden {...props}>
+      <path d="M20 4c1 6.4-1 11-4.6 13.2-3.2 2-7.4 1.4-9.4-1.2-2-2.6-1.2-6.4 1.6-8.3C10.9 5.5 15.6 5.2 20 4Z" />
+      <path d="M4 20c2-4.6 5-7.8 9.5-10" />
+    </svg>
+  );
+}
+
+export function StarsIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinejoin="round" aria-hidden {...props}>
+      <path d="m12 2.6 1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6L12 2.6Z" />
+      <path d="m5.4 14.6 1.2 2.5 2.7.4-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.4 1.2-2.5Z" />
+      <path d="m18.6 14.6 1.2 2.5 2.7.4-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.4 1.2-2.5Z" />
+    </svg>
+  );
+}
+
+export function EnvelopeIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>
+      <path d="M2.5 6.6c0-1 .8-1.9 1.9-1.9h15.2c1 0 1.9.8 1.9 1.9v.3l-9.5 5.6L2.5 6.9v-.3Z" />
+      <path d="M2.5 9.1v8.3c0 1 .8 1.9 1.9 1.9h15.2c1 0 1.9-.8 1.9-1.9V9.1l-9 5.3a1 1 0 0 1-1 0l-9-5.3Z" />
+    </svg>
+  );
+}
+
+export function PhoneIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>
+      <path d="M8.1 3c.6 0 1.1.3 1.4.9l1.6 3.3c.3.6.2 1.3-.3 1.7l-1.4 1.3a12.6 12.6 0 0 0 4.4 4.4l1.3-1.4c.4-.5 1.1-.6 1.7-.3l3.3 1.6c.6.3.9.8.9 1.4v2.6c0 1.2-1 2.2-2.2 2A17.8 17.8 0 0 1 3.5 5.2C3.3 4 4.3 3 5.5 3h2.6Z" />
+    </svg>
+  );
+}
+
+export function PinIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>
+      <path d="M12 2.2a7.6 7.6 0 0 0-7.6 7.6c0 5.4 6.6 11.4 6.9 11.7a1 1 0 0 0 1.4 0c.3-.3 6.9-6.3 6.9-11.7A7.6 7.6 0 0 0 12 2.2Zm0 10.4a2.9 2.9 0 1 1 0-5.8 2.9 2.9 0 0 1 0 5.8Z" />
+    </svg>
+  );
+}

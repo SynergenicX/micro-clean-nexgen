@@ -11,9 +11,9 @@ export const navigation = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "What We Do", href: "#what-we-offer" },
-  { label: "Partnerships", href: "#partnerships" },
+  { label: "Partnerships", href: "/partnerships" },
   { label: "Blogs", href: "#blogs" },
-  { label: "Contact Us", href: "#contact" },
+  { label: "Contact Us", href: "/contact" },
 ] as const;
 
 type Pillar = {

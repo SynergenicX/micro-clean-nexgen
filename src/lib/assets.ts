@@ -14,6 +14,10 @@ import carbonIq from "../../public/images/carbon_iq_feature.webp";
 import founder from "../../public/images/founder.webp";
 import ourPurpose from "../../public/images/our_purpose_img.webp";
 import ourVision from "../../public/images/our_vision_img.webp";
+import workingTogether from "../../public/images/working_together_img.webp";
+
+import validationAfcd from "../../public/images/public_sector_validation/image_1.webp";
+import validationFehd from "../../public/images/public_sector_validation/image_2.webp";
 
 import approachSteam from "../../public/images/our_approach/advanced_steam_technology.webp";
 import approachAi from "../../public/images/our_approach/ai_edge_intelligence.webp";
@@ -30,13 +34,21 @@ import iconFleet from "../../public/icons/connected_fleet_management.svg";
 import iconEnvironmental from "../../public/icons/environmental_data.svg";
 import iconDeployment from "../../public/icons/Scalable_deployment.svg";
 
-import hkstp from "../../public/images/partner_logos/images 1.webp";
-import founderInstitute from "../../public/images/partner_logos/images 2.webp";
-import ventureUniversity from "../../public/images/partner_logos/images 3.webp";
-import citf from "../../public/images/partner_logos/images 5.webp";
-import mtr from "../../public/images/partner_logos/images 6.webp";
-import fehd from "../../public/images/partner_logos/images 7.webp";
-import constructionIndustryCouncil from "../../public/images/partner_logos/images 8.webp";
+import logo1 from "../../public/images/partner_logos/image_1.webp";
+import logo2 from "../../public/images/partner_logos/image_2.webp";
+import logo3 from "../../public/images/partner_logos/image_3.webp";
+import logo4 from "../../public/images/partner_logos/image_4.webp";
+import logo5 from "../../public/images/partner_logos/image_5.webp";
+import logo6 from "../../public/images/partner_logos/image_6.webp";
+import logo7 from "../../public/images/partner_logos/image_7.webp";
+import logo8 from "../../public/images/partner_logos/image_8.webp";
+import logo9 from "../../public/images/partner_logos/image_9.webp";
+import logo10 from "../../public/images/partner_logos/image_10.webp";
+import logo11 from "../../public/images/partner_logos/image_11.webp";
+import logo12 from "../../public/images/partner_logos/image_12.webp";
+import logo13 from "../../public/images/partner_logos/image_13.webp";
+import logo14 from "../../public/images/partner_logos/image_14.webp";
+import logo15 from "../../public/images/partner_logos/image_15.webp";
 
 import janitorRoom from "../../public/images/traditional_cleaning/traditional_cleaning_img (3).webp";
 import cleaningSupplies from "../../public/images/traditional_cleaning/traditional_cleaning_img (2).webp";
@@ -70,7 +82,21 @@ export {
   ourPurpose,
   ourVision,
   productLineup,
+  workingTogether,
 };
+
+/**
+ * Marks for the public-sector pilot cards. The supplied
+ * public_sector_validation/image_3 is a byte-for-byte repeat of image_1
+ * (AFCD) rather than the Home Affairs mark the design calls for, so the HAD
+ * card borrows the lock-up already in partner_logos. Swap `had` here when the
+ * proper asset arrives.
+ */
+export const validationMarks = {
+  fehd: validationFehd,
+  afcd: validationAfcd,
+  had: logo14,
+} as const;
 
 export const approachImages = {
   steam: approachSteam,
@@ -88,17 +114,35 @@ export const capabilityIcons = {
   deployment: iconDeployment,
 } as const;
 
-/** Order mirrors the design's logo rail, left to right. */
+/**
+ * Order follows the Partnerships page grid, where the marks are laid out
+ * statically and the sequence is visible. The landing rail scrolls, so it
+ * reuses the same list.
+ */
 export const partnerLogos = [
-  { src: hkstp, alt: "Hong Kong Science and Technology Parks (HKSTP)" },
-  { src: ventureUniversity, alt: "Venture University" },
-  { src: founderInstitute, alt: "Founder Institute" },
-  { src: citf, alt: "Construction Innovation and Technology Fund (CITF)" },
-  { src: constructionIndustryCouncil, alt: "Construction Industry Council" },
-  { src: mtr, alt: "MTR Corporation" },
+  { src: logo1, alt: "Hong Kong Science and Technology Parks (HKSTP)" },
+  { src: logo3, alt: "Venture University" },
+  { src: logo2, alt: "Founder Institute" },
+  { src: logo4, alt: "Construction Innovation and Technology Fund (CITF)" },
+  { src: logo7, alt: "Construction Industry Council" },
   {
-    src: fehd,
+    src: logo6,
     alt: "Food and Environmental Hygiene Department, Government of the HKSAR",
+  },
+  { src: logo5, alt: "MTR Corporation" },
+  { src: logo13, alt: "Government Property Agency, Government of the HKSAR" },
+  { src: logo10, alt: "JLC3DP" },
+  { src: logo15, alt: "Hong Kong Productivity Council (HKPC)" },
+  { src: logo14, alt: "Home Affairs Department, Government of the HKSAR" },
+  { src: logo8, alt: "Arrow Electronics" },
+  { src: logo12, alt: "Hardware Lab" },
+  {
+    src: logo9,
+    alt: "Agriculture, Fisheries and Conservation Department, Government of the HKSAR",
+  },
+  {
+    src: logo11,
+    alt: "Innovation and Technology Commission, Government of the HKSAR",
   },
 ] as const;
 
