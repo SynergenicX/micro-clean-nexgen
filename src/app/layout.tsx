@@ -43,6 +43,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // Next 16 stopped overriding `scroll-behavior` during route changes, so
+      // `scroll-smooth` made navigation animate the whole way down the page.
+      // This attribute opts back in: `auto` while a route transition runs (so
+      // a new page lands at the top instantly), smooth restored afterwards for
+      // in-page anchor links.
+      data-scroll-behavior="smooth"
       className={`${inter.variable} h-full scroll-smooth antialiased`}
     >
       <body className="flex min-h-full flex-col bg-white font-sans">

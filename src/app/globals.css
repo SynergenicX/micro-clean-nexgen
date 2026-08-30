@@ -193,3 +193,26 @@
   background-size: 60px 60px;
   background-position: 53px 21px;
 }
+
+/* Third aurora variant, for the partnerships CTA: sampled as warm amber blooms
+   across the top and centre over a dark ground that keeps a green cast at the
+   corners. */
+@utility cta-mesh-amber {
+  background-color: #14140a;
+  background-image:
+    radial-gradient(
+      95% 34% at 58% -4%,
+      #c67210 0%,
+      #8d5b0f 40%,
+      #3a2c10 68%,
+      transparent 84%
+    ),
+    radial-gradient(
+      26% 88% at 34% 58%,
+      #b47c04 0%,
+      #4a3a12 46%,
+      transparent 76%
+    ),
+    radial-gradient(40% 30% at 4% 2%, #2b3e30 0%, transparent 72%),
+    radial-gradient(40% 30% at 98% 6%, #2a3c2f 0%, transparent 72%);
+}
