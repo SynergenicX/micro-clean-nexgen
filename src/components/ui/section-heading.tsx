@@ -23,6 +23,7 @@ export function SectionHeading({
   align = "center",
   tone = "light",
   headingId,
+  headingClassName = "",
   children,
 }: {
   eyebrow: string;
@@ -35,6 +36,8 @@ export function SectionHeading({
   align?: "center" | "left";
   tone?: Tone;
   headingId?: string;
+  /** Extra classes for the h2 — used where a section colours its headline. */
+  headingClassName?: string;
   children?: ReactNode;
 }) {
   const dark = tone === "dark";
@@ -70,7 +73,7 @@ export function SectionHeading({
         id={headingId}
         className={`mt-6 text-[28px] leading-[1.18] font-bold tracking-[-0.01em] sm:text-[36px] lg:text-[44px] ${
           dark ? "text-white" : "text-black-2"
-        }`}
+        } ${headingClassName}`}
       >
         {highlightFirst ? (
           <>

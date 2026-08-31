@@ -1,0 +1,37 @@
+{
+  "title": "Preparing High-Footfall Terminals for Autonomous Cleaning",
+  "excerpt": "What changes when an autonomous cleaning unit shares a concourse with several thousand people an hour.",
+  "author": "Micro Clean Nexgen Team",
+  "publishedAt": "2026-02-10",
+  "readMinutes": 4,
+  "category": "Operations",
+  "image": "sample_blog_image.webp",
+  "imageAlt": "A wide landscape at sunrise, used here as the article's cover image",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Terminals are the environment autonomous cleaning is most often pitched at and the one that punishes a careless deployment fastest. The floor area is large and repetitive, which suits a mapped route. The traffic is unpredictable, which does not."
+    },
+    { "type": "heading", "text": "Preparation that pays off" },
+    {
+      "type": "list",
+      "items": [
+        "Mapping during operating hours as well as overnight, so the route reflects real obstructions",
+        "Agreeing exclusion zones around gates, security lines and retail frontage",
+        "Confirming connectivity in service corridors, not only in public areas",
+        "Briefing terminal staff before the first cycle rather than after the first incident",
+        "Setting a cycle window that survives a delayed departure"
+      ]
+    },
+    { "type": "heading", "text": "The people question" },
+    {
+      "type": "paragraph",
+      "text": "Passengers behave around a cleaning robot in ways a warehouse never has to consider. They stop, photograph it, and occasionally test whether it will yield. Conservative obstacle handling and visible, predictable movement matter more here than raw coverage speed."
+    },
+    { "type": "heading", "text": "Measuring the right thing" },
+    {
+      "type": "paragraph",
+      "text": "Coverage per hour is the wrong headline metric for a terminal. Completed cycles within the available window, and how often a cycle had to be abandoned, say much more about whether the deployment is working."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Measuring Water and Energy Use Across a Cleaning Fleet",
+  "excerpt": "Turning per-cycle consumption into figures a sustainability report can stand behind, and the mistakes that make them unusable.",
+  "author": "Micro Clean Nexgen Team",
+  "publishedAt": "2026-02-27",
+  "readMinutes": 5,
+  "category": "Sustainability",
+  "image": "sample_blog_image.webp",
+  "imageAlt": "A wide landscape at sunrise, used here as the article's cover image",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Cleaning consumption has traditionally been estimated: product volume purchased, divided by sites, multiplied by an assumption. It produces a number, and the number cannot be defended when someone asks how it was derived."
+    },
+    { "type": "heading", "text": "What per-cycle measurement changes" },
+    {
+      "type": "paragraph",
+      "text": "When each cycle records its own water and energy draw, consumption stops being an allocation exercise. A figure can be traced to a machine, a route, a date and a configuration — which is what makes it auditable rather than merely reported."
+    },
+    { "type": "heading", "text": "Mistakes that spoil the data" },
+    {
+      "type": "list",
+      "items": [
+        "Comparing sites without normalising for area cleaned and cycle frequency",
+        "Counting charging energy at the machine while ignoring it at the dock",
+        "Treating an aborted cycle as a completed one, which flatters efficiency figures",
+        "Changing surface profiles mid-quarter without recording when the change happened"
+      ]
+    },
+    { "type": "heading", "text": "Making it reportable" },
+    {
+      "type": "paragraph",
+      "text": "The exportable records matter more than the dashboard. A sustainability team needs the underlying rows in a format their own reporting process can consume, with enough context attached that a reviewer can reconstruct how a total was reached six months later."
+    }
+  ]
+}
