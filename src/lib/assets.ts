@@ -16,6 +16,10 @@ import ourPurpose from "../../public/images/our_purpose_img.webp";
 import ourVision from "../../public/images/our_vision_img.webp";
 import workingTogether from "../../public/images/working_together_img.webp";
 
+import wwdSteamTech from "../../public/images/where-we_do_page/our_technology_section_img_1.webp";
+import wwdCarbonIq from "../../public/images/where-we_do_page/our_technology_section_img_2.webp";
+import wwdProvide from "../../public/images/where-we_do_page/what_we_provide.webp";
+
 import validationAfcd from "../../public/images/public_sector_validation/image_1.webp";
 import validationFehd from "../../public/images/public_sector_validation/image_2.webp";
 
@@ -84,6 +88,12 @@ export {
   productLineup,
   workingTogether,
 };
+
+export const wwdImages = {
+  steamTech: wwdSteamTech,
+  carbonIq: wwdCarbonIq,
+  provide: wwdProvide,
+} as const;
 
 /**
  * Marks for the public-sector pilot cards. The supplied
