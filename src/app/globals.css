@@ -58,6 +58,10 @@
   --color-accent-amber-soft: #fff4df;
   --color-accent-teal: #009297;
   --color-accent-teal-soft: #dfffff;
+  /* Brand green is 2.7:1 on its own tint — this is the darkest step that still
+     reads as the brand green and clears AA at chip-label size. */
+  --color-accent-green: #3f7d00;
+  --color-accent-green-soft: #e8fbdc;
 
   /* --- Radii ------------------------------------------------------------ */
   --radius-btn: 10px;
@@ -237,4 +241,35 @@
       transparent 76%
     ),
     radial-gradient(60% 26% at 50% 104%, #0b2a17 0%, transparent 72%);
+}
+
+/* Fifth aurora variant, for the newsletter panel on the blog pages: sampled as
+   two blue blooms across the top — the brighter one right of centre — held
+   down the middle over near-black, warming back to the brand green at the
+   foot. */
+@utility cta-mesh-blue {
+  background-color: #010202;
+  background-image:
+    /* Brightest lobe, right of centre, and the one that reaches deepest. */
+    radial-gradient(
+      19% 44% at 65% 2%,
+      #0b4ce0 0%,
+      #0a3ea8 30%,
+      #0a2c58 58%,
+      transparent 90%
+    ),
+    /* Its smaller twin on the left. */
+    radial-gradient(17% 26% at 29% 4%, #0246c4 0%, #073274 44%, transparent 84%),
+    /* The column that carries the blue down through the middle. */
+    radial-gradient(30% 42% at 50% 50%, #1d4c88 0%, #0f3048 46%, transparent 84%),
+    /* The wide, dimmer wash that ties the two lobes together across the top. */
+    radial-gradient(
+      60% 18% at 50% 0%,
+      #1d4f8e 0%,
+      #0e3557 42%,
+      #081c26 70%,
+      transparent 94%
+    ),
+    /* Warming back towards the brand green at the foot. */
+    radial-gradient(44% 34% at 50% 94%, #1c4862 0%, #0d2c28 50%, transparent 88%);
 }
