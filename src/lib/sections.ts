@@ -248,9 +248,9 @@ export const footerColumns = [
     heading: "Company",
     links: [
       { label: "About", href: "/about" },
-      { label: "What We Do", href: "#what-we-offer" },
+      { label: "What We Do", href: "/what-we-do" },
       { label: "Partnerships", href: "/partnerships" },
-      { label: "Blogs", href: "#blogs" },
+      { label: "Blogs", href: "/blogs" },
       { label: "Contact Us", href: "/contact" },
     ],
   },

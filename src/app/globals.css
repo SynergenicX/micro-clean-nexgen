@@ -46,6 +46,7 @@
   --color-surface-jade: #bcfcdc; /*  Carbon IQ card ground        */
   --color-surface-leaf: #f4ffeb; /*  panel inside layer cards     */
   --color-surface-panel: #f8f8f8; /* the About hero plate         */
+  --color-surface-mist: #f8fff9; /*  deployment carousel ground  */
   --color-hairline: #f0f0f0; /*      1px card outlines             */
 
   /* --- Category accents (solution cards only) --------------------------- */
@@ -57,6 +58,10 @@
   --color-accent-amber-soft: #fff4df;
   --color-accent-teal: #009297;
   --color-accent-teal-soft: #dfffff;
+  /* Brand green is 2.7:1 on its own tint — this is the darkest step that still
+     reads as the brand green and clears AA at chip-label size. */
+  --color-accent-green: #3f7d00;
+  --color-accent-green-soft: #e8fbdc;
 
   /* --- Radii ------------------------------------------------------------ */
   --radius-btn: 10px;
@@ -215,4 +220,56 @@
     ),
     radial-gradient(40% 30% at 4% 2%, #2b3e30 0%, transparent 72%),
     radial-gradient(40% 30% at 98% 6%, #2a3c2f 0%, transparent 72%);
+}
+
+/* Fourth aurora variant, for the What We Do closing panel: violet blooms
+   across the top over near-black, keeping a faint green cast at the foot. */
+@utility cta-mesh-violet {
+  background-color: #010101;
+  background-image:
+    radial-gradient(
+      95% 36% at 50% -6%,
+      #5b0bd5 0%,
+      #4206af 40%,
+      #1d0a45 70%,
+      transparent 86%
+    ),
+    radial-gradient(
+      26% 80% at 50% 46%,
+      #5207a7 0%,
+      #26094f 48%,
+      transparent 76%
+    ),
+    radial-gradient(60% 26% at 50% 104%, #0b2a17 0%, transparent 72%);
+}
+
+/* Fifth aurora variant, for the newsletter panel on the blog pages: sampled as
+   two blue blooms across the top — the brighter one right of centre — held
+   down the middle over near-black, warming back to the brand green at the
+   foot. */
+@utility cta-mesh-blue {
+  background-color: #010202;
+  background-image:
+    /* Brightest lobe, right of centre, and the one that reaches deepest. */
+    radial-gradient(
+      19% 44% at 65% 2%,
+      #0b4ce0 0%,
+      #0a3ea8 30%,
+      #0a2c58 58%,
+      transparent 90%
+    ),
+    /* Its smaller twin on the left. */
+    radial-gradient(17% 26% at 29% 4%, #0246c4 0%, #073274 44%, transparent 84%),
+    /* The column that carries the blue down through the middle. */
+    radial-gradient(30% 42% at 50% 50%, #1d4c88 0%, #0f3048 46%, transparent 84%),
+    /* The wide, dimmer wash that ties the two lobes together across the top. */
+    radial-gradient(
+      60% 18% at 50% 0%,
+      #1d4f8e 0%,
+      #0e3557 42%,
+      #081c26 70%,
+      transparent 94%
+    ),
+    /* Warming back towards the brand green at the foot. */
+    radial-gradient(44% 34% at 50% 94%, #1c4862 0%, #0d2c28 50%, transparent 88%);
 }

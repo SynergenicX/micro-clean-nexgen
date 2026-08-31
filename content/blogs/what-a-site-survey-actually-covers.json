@@ -1,0 +1,38 @@
+{
+  "title": "What a Site Survey Actually Covers Before a Robot Arrives",
+  "excerpt": "The assessment that decides whether a deployment works, and the findings that most often change the plan.",
+  "author": "Micro Clean Nexgen Team",
+  "publishedAt": "2026-04-02",
+  "readMinutes": 5,
+  "category": "Deployment",
+  "image": "sample_blog_image.webp",
+  "imageAlt": "A wide landscape at sunrise, used here as the article's cover image",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "A site survey is not a sales visit with a tape measure. It is the step that determines whether the configured solution will work in the building as it actually operates, rather than as its floor plan suggests."
+    },
+    { "type": "heading", "text": "What gets assessed" },
+    {
+      "type": "list",
+      "items": [
+        "Floor and operating-area mapping, including thresholds, ramps and lift access",
+        "Surface assessment across every material in the route",
+        "Water quality, because scale changes maintenance intervals",
+        "Power availability at the points where charging would have to happen",
+        "Wi-Fi and 4G coverage across the whole route, not just the entrance",
+        "Safety requirements and the site's own operating restrictions"
+      ]
+    },
+    { "type": "heading", "text": "The findings that change plans" },
+    {
+      "type": "paragraph",
+      "text": "Connectivity is the most common surprise. Coverage that is fine in the atrium disappears in the service corridors, which is where the machine spends a good part of its route.\nThe second is scheduling. A concourse that looks empty on a plan turns out to have a two-hour window between the last departure and the first cleaning shift, and the cycle has to fit inside it."
+    },
+    { "type": "heading", "text": "Why it happens before configuration" },
+    {
+      "type": "paragraph",
+      "text": "Calibration settings — steam pressure and temperature, wet or dry configuration, surface profiles, navigation parameters — are derived from what the survey found. Configuring first and surveying afterwards means calibrating for a building nobody has looked at yet."
+    }
+  ]
+}

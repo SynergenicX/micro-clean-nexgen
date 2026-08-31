@@ -1,0 +1,41 @@
+{
+  "title": "How AI-Edge Intelligence Supports Smarter Cleaning",
+  "excerpt": "Explore how onboard intelligence can support sensing, navigation, operational decisions and autonomous cleaning capabilities.",
+  "author": "Micro Clean Nexgen Team",
+  "publishedAt": "2026-06-04",
+  "readMinutes": 4,
+  "category": "Technology",
+  "image": "sample_blog_image.webp",
+  "imageAlt": "A wide landscape at sunrise, used here as the article's cover image",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "\"Edge\" is one of those words that arrives in a product description without explaining itself. In a cleaning robot it means something concrete: the processing that decides what the machine does next happens on the machine, not on a server it has to reach first."
+    },
+    { "type": "heading", "text": "Why the processing location matters" },
+    {
+      "type": "paragraph",
+      "text": "A robot moving through a terminal concourse has to react to a person stepping into its path in well under a second. A round trip to the cloud cannot guarantee that, and a dropped connection should never mean a machine that stops thinking. Keeping perception and control local means connectivity becomes a reporting channel rather than a dependency."
+    },
+    { "type": "heading", "text": "What it handles" },
+    {
+      "type": "list",
+      "items": [
+        "Surface sensing, so steam settings match what is actually underfoot",
+        "Autonomous route planning across mapped operating areas",
+        "Obstacle and hazard detection, including people and unexpected objects",
+        "Continuous adjustment of operating parameters during a cycle",
+        "Equipment and consumable alerts raised as they happen"
+      ]
+    },
+    { "type": "heading", "text": "What it does not replace" },
+    {
+      "type": "paragraph",
+      "text": "Onboard intelligence handles the repetitive decisions well and the unusual ones poorly. Commissioning, exception handling and anything involving a judgement call about a space still belong to a trained operator — which is why deployment includes operator training rather than treating the machine as a drop-in replacement."
+    },
+    {
+      "type": "paragraph",
+      "text": "The realistic gain is consistency. A machine applies the same configured method on a Tuesday morning and a Sunday night, and it writes down what it did either way."
+    }
+  ]
+}

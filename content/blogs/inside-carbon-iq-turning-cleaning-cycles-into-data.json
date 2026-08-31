@@ -1,0 +1,37 @@
+{
+  "title": "Inside Carbon IQ: Turning Cleaning Cycles Into Operational Data",
+  "excerpt": "A look at what a connected cleaning platform records, who actually uses it and where the data stops being useful.",
+  "author": "Micro Clean Nexgen Team",
+  "publishedAt": "2026-05-06",
+  "readMinutes": 5,
+  "category": "Data",
+  "image": "sample_blog_image.webp",
+  "imageAlt": "A wide landscape at sunrise, used here as the article's cover image",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Most cleaning operations already produce data. It lives on paper checklists, in a supervisor's memory and in the gap between a schedule and what the shift managed to finish. Carbon IQ's job is narrower than a dashboard product usually claims: capture what the machine already knows, and make it queryable."
+    },
+    { "type": "heading", "text": "What gets recorded" },
+    {
+      "type": "list",
+      "items": [
+        "Cleaning-cycle records — area covered, duration, configuration used",
+        "Water and energy consumption per cycle and per machine",
+        "Equipment status, fault codes and maintenance indicators",
+        "Fleet visibility across sites and shifts",
+        "Exportable operational records for reporting and audit"
+      ]
+    },
+    { "type": "heading", "text": "Who it is actually for" },
+    {
+      "type": "paragraph",
+      "text": "Three groups, wanting different things from the same records. Facilities managers want to know whether the schedule was met. Maintenance wants early warning before a machine fails mid-cycle. Sustainability and finance want defensible consumption figures they did not have to reconstruct at the end of a quarter."
+    },
+    { "type": "heading", "text": "The limits" },
+    {
+      "type": "paragraph",
+      "text": "A cycle record proves a machine ran a configured route with configured settings. It does not prove a surface met a hygiene standard — that still requires whatever validation the environment demands.\nTreating operational data as evidence of coverage rather than evidence of outcome keeps expectations where they belong, and keeps the platform useful."
+    }
+  ]
+}

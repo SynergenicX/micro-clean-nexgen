@@ -1,0 +1,36 @@
+{
+  "title": "UV-C, HEPA and Steam: Matching Treatment to Environment",
+  "excerpt": "Three treatment technologies with different jobs, and how the operating environment decides which combination applies.",
+  "author": "Micro Clean Nexgen Team",
+  "publishedAt": "2026-03-16",
+  "readMinutes": 4,
+  "category": "Technology",
+  "image": "sample_blog_image.webp",
+  "imageAlt": "A wide landscape at sunrise, used here as the article's cover image",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "It is tempting to read a specification sheet as a ranking, where more technologies means a better machine. They are not tiers. They address different problems, and adding one that the environment does not need adds cost and maintenance without adding capability."
+    },
+    { "type": "heading", "text": "What each one is for" },
+    {
+      "type": "list",
+      "items": [
+        "Steam — the primary cleaning and thermal-treatment mechanism across the platform",
+        "UV-C — specialised healthcare and controlled-environment applications, on MedSteam",
+        "HEPA filtration — capture of airborne particulate during indoor cleaning, on CleanSteam and PureSteam",
+        "Intelligent safety systems — sensors and cameras supporting environmental awareness and obstacle detection"
+      ]
+    },
+    { "type": "heading", "text": "How environment decides" },
+    {
+      "type": "paragraph",
+      "text": "A hospital ward and a shopping concourse both have people in them, but the constraint is different. The ward has a validated hygiene requirement and controlled access; the concourse has continuous footfall and dust the cleaning process should not put back into the air.\nThat is why HEPA belongs to the high-footfall indoor products and UV-C belongs to the healthcare one, rather than every unit carrying every technology."
+    },
+    { "type": "heading", "text": "The selection question" },
+    {
+      "type": "paragraph",
+      "text": "Start from the environment and the application, not the specification. What surfaces, what occupancy, what regulatory requirement, what cleaning window — the technology set follows from those answers rather than the other way round."
+    }
+  ]
+}
