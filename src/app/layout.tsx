@@ -10,7 +10,18 @@ const inter = Inter({
   display: "swap",
 });
 
+/* Article pages advertise a cover image, and an og:image has to be absolute.
+   Set NEXT_PUBLIC_SITE_URL at deploy time (Vercel's own production URL is used
+   automatically if it is present); the localhost fallback only affects local
+   builds. */
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title:
     "Micro Clean NexGen — AI-Driven Steam Robots & Commercial Cleaning Systems",
   description:
