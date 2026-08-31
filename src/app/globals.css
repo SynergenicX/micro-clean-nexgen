@@ -46,6 +46,7 @@
   --color-surface-jade: #bcfcdc; /*  Carbon IQ card ground        */
   --color-surface-leaf: #f4ffeb; /*  panel inside layer cards     */
   --color-surface-panel: #f8f8f8; /* the About hero plate         */
+  --color-surface-mist: #f8fff9; /*  deployment carousel ground  */
   --color-hairline: #f0f0f0; /*      1px card outlines             */
 
   /* --- Category accents (solution cards only) --------------------------- */
@@ -215,4 +216,25 @@
     ),
     radial-gradient(40% 30% at 4% 2%, #2b3e30 0%, transparent 72%),
     radial-gradient(40% 30% at 98% 6%, #2a3c2f 0%, transparent 72%);
+}
+
+/* Fourth aurora variant, for the What We Do closing panel: violet blooms
+   across the top over near-black, keeping a faint green cast at the foot. */
+@utility cta-mesh-violet {
+  background-color: #010101;
+  background-image:
+    radial-gradient(
+      95% 36% at 50% -6%,
+      #5b0bd5 0%,
+      #4206af 40%,
+      #1d0a45 70%,
+      transparent 86%
+    ),
+    radial-gradient(
+      26% 80% at 50% 46%,
+      #5207a7 0%,
+      #26094f 48%,
+      transparent 76%
+    ),
+    radial-gradient(60% 26% at 50% 104%, #0b2a17 0%, transparent 72%);
 }
