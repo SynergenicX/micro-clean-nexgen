@@ -1,0 +1,36 @@
+{
+  "title": "Steam and Dust Management on Active Construction Sites",
+  "excerpt": "Cleaning a site that is still being built, where the surfaces change weekly and the dust is the main problem.",
+  "author": "Micro Clean Nexgen Team",
+  "publishedAt": "2026-01-22",
+  "readMinutes": 4,
+  "category": "Operations",
+  "image": "sample_blog_image.webp",
+  "imageAlt": "A wide landscape at sunrise, used here as the article's cover image",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Construction cleaning inverts the usual assumptions. There is no stable floor plan, the surfaces change as the build progresses, and the material being removed is often the reason a cleaning method fails rather than the surface underneath it."
+    },
+    { "type": "heading", "text": "Why dust drives the method" },
+    {
+      "type": "paragraph",
+      "text": "Dry sweeping moves dust rather than removing it, and re-suspended dust is a respiratory and equipment problem long before it is an aesthetic one. Combining steam with dust-management capability addresses the material at the point of contact instead of relocating it."
+    },
+    { "type": "heading", "text": "What sites tend to need" },
+    {
+      "type": "list",
+      "items": [
+        "Cleaning of work areas between trades rather than only at handover",
+        "Residue removal from surfaces that are still being worked on",
+        "Access to areas where fixed plant and services make routing difficult",
+        "A method that does not introduce a chemical the following trade has to work around"
+      ]
+    },
+    { "type": "heading", "text": "Scheduling around the build" },
+    {
+      "type": "paragraph",
+      "text": "The practical constraint is sequencing. Cleaning that happens before a dusty trade finishes is wasted; cleaning that happens too late has already contaminated the next stage. Site teams generally know the sequence — the cleaning plan has to be built from it rather than run on a fixed weekly cadence."
+    }
+  ]
+}

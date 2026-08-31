@@ -1,0 +1,38 @@
+{
+  "title": "Operator Training Before a System Goes Live",
+  "excerpt": "The commissioning step that most affects whether a deployment holds up after the installation team leaves.",
+  "author": "Micro Clean Nexgen Team",
+  "publishedAt": "2026-01-08",
+  "readMinutes": 3,
+  "category": "Deployment",
+  "image": "sample_blog_image.webp",
+  "imageAlt": "A wide landscape at sunrise, used here as the article's cover image",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "Deployments rarely fail on the hardware. They fail three months later, when the operator who was trained has moved on and the machine is running a configuration nobody remembers choosing."
+    },
+    { "type": "heading", "text": "What training covers" },
+    {
+      "type": "list",
+      "items": [
+        "Safe operating procedures for the specific unit and environment",
+        "System controls and manual override",
+        "Cleaning schedules and how to change them without breaking a route",
+        "Emergency procedures",
+        "Routine maintenance and basic troubleshooting",
+        "Operator sign-off, so responsibility is explicit"
+      ]
+    },
+    { "type": "heading", "text": "The part worth insisting on" },
+    {
+      "type": "paragraph",
+      "text": "Sign-off is not paperwork. It is the point at which a named person confirms they can run the system unaided, which is the only reliable test of whether the training landed.\nSites that train two operators rather than one lose far less capability to normal staff turnover."
+    },
+    { "type": "heading", "text": "Then commissioning" },
+    {
+      "type": "paragraph",
+      "text": "Live commissioning follows: a first supervised cleaning cycle, operational verification, sensor and data-log checks, connectivity validation and a final configuration review. Trained operators make that a verification exercise rather than a second training session."
+    }
+  ]
+}
