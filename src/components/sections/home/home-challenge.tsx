@@ -9,7 +9,7 @@ export function HomeChallenge() {
     <section
       id="the-challenge"
       aria-labelledby="challenge-heading"
-      className="bg-surface-alt pt-14 pb-14 sm:pt-20 lg:pb-10"
+      className="bg-surface-alt pt-14 pb-14 sm:pt-20 lg:pb-20"
     >
       <div className={shell}>
         <SectionHeading
@@ -20,7 +20,7 @@ export function HomeChallenge() {
           headingId="challenge-heading"
         />
 
-        <div className="mt-10 lg:mt-4">
+        <div className="mt-10 lg:mt-12">
           <ChallengeCarousel slides={challengeSlides} />
         </div>
       </div>

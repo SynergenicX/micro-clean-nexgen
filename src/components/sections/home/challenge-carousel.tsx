@@ -26,26 +26,39 @@ import type { ChallengeSlide } from "@/lib/home";
  * active index actually changes, so it costs nothing between steps.
  */
 
+/** Scroll budget of the runway and the pin's sticky offset, in px. */
+function geometry(runway: HTMLElement, pin: HTMLElement) {
+  return {
+    travel: runway.offsetHeight - pin.offsetHeight,
+    stickTop: parseFloat(getComputedStyle(pin).top) || 0,
+  };
+}
+
 const DESKTOP = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
 
 export function ChallengeCarousel({ slides }: { slides: ChallengeSlide[] }) {
   const [active, setActive] = useState(0);
   const runwayRef = useRef<HTMLDivElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
   const pinnedRef = useRef(false);
   const baseId = useId();
 
   useEffect(() => {
     const runway = runwayRef.current;
-    if (!runway) return;
+    const pin = pinRef.current;
+    if (!runway || !pin) return;
     const mq = window.matchMedia(DESKTOP);
     let frame = 0;
 
     const measure = () => {
       frame = 0;
       const rect = runway.getBoundingClientRect();
-      const travel = rect.height - window.innerHeight;
+      const { travel, stickTop } = geometry(runway, pin);
       if (travel <= 0) return;
-      const progress = Math.min(Math.max(-rect.top / travel, 0), 0.9999);
+      const progress = Math.min(
+        Math.max((stickTop - rect.top) / travel, 0),
+        0.9999,
+      );
       const next = Math.floor(progress * slides.length);
       setActive((prev) => (prev === next ? prev : next));
     };
@@ -75,14 +88,15 @@ export function ChallengeCarousel({ slides }: { slides: ChallengeSlide[] }) {
   const select = useCallback(
     (i: number) => {
       const runway = runwayRef.current;
-      if (!pinnedRef.current || !runway) {
+      const pin = pinRef.current;
+      if (!pinnedRef.current || !runway || !pin) {
         setActive(i);
         return;
       }
       const top = runway.getBoundingClientRect().top + window.scrollY;
-      const travel = runway.offsetHeight - window.innerHeight;
+      const { travel, stickTop } = geometry(runway, pin);
       window.scrollTo({
-        top: top + ((i + 0.5) / slides.length) * travel,
+        top: top - stickTop + ((i + 0.5) / slides.length) * travel,
         behavior: "smooth",
       });
     },
@@ -92,10 +106,18 @@ export function ChallengeCarousel({ slides }: { slides: ChallengeSlide[] }) {
   return (
     <div
       ref={runwayRef}
-      className="lg:h-[calc(100svh+var(--steps)*48svh)] motion-reduce:lg:h-auto"
+      className="[--gap:36px] [--h:min(310px,22vw,calc((100svh-240px)/1.85))] [--s:0.387] [--stage:var(--h)] [--step:calc(var(--h)*(1+var(--s))/2+var(--gap))] lg:h-[calc(var(--stage)+var(--steps)*48svh)] motion-reduce:lg:h-auto"
       style={{ "--steps": slides.length - 1 } as CSSProperties}
     >
-      <div className="lg:sticky lg:top-22 lg:flex lg:h-[calc(100svh-88px)] lg:items-center motion-reduce:lg:static motion-reduce:lg:h-auto">
+      {/* The pin is exactly as tall as the active card and is centred under
+          the header by its sticky offset. The smaller neighbour cards hang
+          above and below it as overflow, so no empty slot is reserved for
+          the "previous" card on the first slide or the "next" card on the
+          last — the section ends right under the cards. */}
+      <div
+        ref={pinRef}
+        className="lg:sticky lg:top-[max(88px,calc((100svh+88px-var(--stage))/2))] lg:flex lg:h-(--stage) lg:items-center motion-reduce:lg:static motion-reduce:lg:h-auto"
+      >
         <div className="w-full lg:grid lg:grid-cols-[230px_minmax(0,1fr)] lg:items-center lg:gap-8 xl:grid-cols-[340px_minmax(0,1fr)] xl:gap-0">
           {/* Labels: a wrapping row of chips below lg, a list from lg up. */}
           <div
@@ -145,7 +167,7 @@ export function ChallengeCarousel({ slides }: { slides: ChallengeSlide[] }) {
           {/* Stage. From lg up every slide is stacked in the same spot and
               offset by its distance from the active one. */}
           <ul
-            className="mt-8 lg:relative lg:mt-0 lg:h-[calc(var(--h)*(1+var(--s)*2)+var(--gap)*2)] [--gap:36px] [--h:min(310px,22vw,calc((100svh-240px)/1.85))] [--s:0.387] [--step:calc(var(--h)*(1+var(--s))/2+var(--gap))]"
+            className="mt-8 lg:relative lg:mt-0 lg:h-(--stage)"
           >
             {slides.map(({ label, body, image, alt }, i) => {
               const pos = Math.max(-2, Math.min(2, i - active));
