@@ -22,7 +22,10 @@ const wires = [
 /* Staggered so the pulses arrive at the hub one after another. */
 const pulseDelays = ["0s", "0.8s", "1.6s", "2.4s"];
 
-const RING_TEXT = "AUTONOMOUS HYGIENE FOR HEALTHY BUILDINGS • ";
+/* The trailing non-breaking spaces become the gap between "BUILDINGS" and
+   "AUTONOMOUS" once textLength spreads the phrase round the full circle
+   (SVG would collapse ordinary trailing spaces). */
+const RING_TEXT = "AUTONOMOUS HYGIENE FOR HEALTHY BUILDINGS   ";
 
 /** `ringId` must be unique per instance: the hub renders once per layout. */
 function Hub({
@@ -63,7 +66,6 @@ function Hub({
           >
             <textPath href={`#${ringId}`}>{RING_TEXT}</textPath>
           </text>
-          <circle cx="100" cy="186" r="2.6" fill="#2f7a00" />
         </svg>
         <div className="relative grid size-[66%] place-items-center rounded-full bg-[#dcf9d6] shadow-[inset_0_2px_10px_rgb(88_194_0/0.15)]">
           <Image
