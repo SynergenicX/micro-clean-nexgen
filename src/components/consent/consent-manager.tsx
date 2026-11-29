@@ -117,9 +117,10 @@ export function ConsentManager() {
         onClick={(e) => {
           if (e.target === e.currentTarget) close();
         }}
-        className="consent-dialog m-auto max-h-[calc(100dvh-24px)] w-[calc(100%-24px)] max-w-[720px] overflow-y-auto overscroll-contain rounded-[17px] bg-white p-0 shadow-[0_20px_50px_rgb(0_0_0/0.157)]"
+        className="consent-dialog m-auto max-h-[calc(100dvh-24px)] w-[calc(100%-24px)] max-w-[720px] flex-col overflow-hidden rounded-[17px] bg-white p-0 shadow-[0_20px_50px_rgb(0_0_0/0.157)] open:flex"
       >
-        <div className="p-5 sm:p-8">
+        {/* Scrolls inside the card (see .modal-scroll), not on the dialog edge. */}
+        <div className="modal-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 sm:p-8">
           <div className="flex items-start gap-4">
             <CookieIcon className="hidden size-12 shrink-0 sm:block" />
             <div className="min-w-0 flex-1">

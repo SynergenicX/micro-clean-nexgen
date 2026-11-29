@@ -92,14 +92,18 @@ export function ApplyDialogProvider({
           // A click on the backdrop lands on the <dialog> element itself.
           if (e.target === e.currentTarget) close();
         }}
-        className="apply-dialog m-auto max-h-[calc(100dvh-24px)] w-[calc(100%-24px)] max-w-[880px] overflow-y-auto overscroll-contain rounded-[24px] bg-white p-0 text-left shadow-[0_30px_80px_-20px_rgb(0_0_0/0.45)] sm:max-h-[calc(100dvh-48px)]"
+        className="apply-dialog m-auto max-h-[calc(100dvh-24px)] w-[calc(100%-24px)] max-w-[880px] flex-col overflow-hidden rounded-[24px] bg-white p-0 text-left shadow-[0_30px_80px_-20px_rgb(0_0_0/0.45)] open:flex sm:max-h-[calc(100dvh-48px)]"
       >
+        {/* The dialog clips to its rounded corners; this inner panel scrolls,
+            so the scrollbar sits inside the card instead of on its edge. */}
+        <div className="modal-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain">
         <ApplyForm
           key={session}
           positions={positions}
           initialPosition={position}
           onClose={close}
         />
+        </div>
       </dialog>
     </ApplyContext.Provider>
   );
