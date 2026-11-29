@@ -83,10 +83,10 @@ export function HomeHero() {
             preload
             fetchPriority="high"
             sizes="100vw"
-            className="object-cover object-[72%_50%] lg:object-[70%_50%]"
+            className="object-cover object-[80%_50%] lg:object-[70%_50%]"
           />
           <div className="absolute inset-x-0 top-0 h-1/4 bg-linear-to-b from-white to-white/0 lg:hidden" />
-          <div className="absolute inset-0 hidden bg-linear-to-r from-white from-30% via-white/80 via-50% to-white/0 to-75% lg:block" />
+          <div className="hero-wash absolute inset-0 hidden lg:block" />
         </div>
       </div>
 
