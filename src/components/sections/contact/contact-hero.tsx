@@ -1,50 +1,28 @@
-import Link from "next/link";
 import { shell } from "@/lib/content";
 import { Eyebrow } from "@/components/ui/eyebrow";
-import {
-  InstagramIcon,
-  TelegramIcon,
-  TikTokIcon,
-  YouTubeIcon,
-} from "@/components/ui/feature-icons";
-
-const socials = [
-  { label: "Instagram", href: "#instagram", Icon: InstagramIcon },
-  { label: "Telegram", href: "#telegram", Icon: TelegramIcon },
-  { label: "TikTok", href: "#tiktok", Icon: TikTokIcon },
-  { label: "YouTube", href: "#youtube", Icon: YouTubeIcon },
-];
 
 export function ContactHero() {
   return (
-    <section aria-labelledby="contact-hero-heading" className="pt-5">
+    <section aria-labelledby="contact-hero-heading" className="pt-8 sm:pt-12 lg:pt-20">
       <div className={shell}>
-        <ul className="flex items-center justify-end gap-3">
-          {socials.map(({ label, href, Icon }) => (
-            <li key={label}>
-              <Link
-                href={href}
-                aria-label={label}
-                className="grid size-7 place-items-center text-brand-green transition-opacity hover:opacity-70"
-              >
-                <Icon className="size-[22px]" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        <div className="grid-lines-light mt-4 rounded-panel bg-surface-panel px-6 py-14 text-center sm:px-12 lg:py-[68px]">
-          <Eyebrow variant="outlined">Contact us</Eyebrow>
-          <h1
-            id="contact-hero-heading"
-            className="mt-7 text-[32px] leading-[1.14] font-bold tracking-[-0.02em] text-grey-1 sm:text-[42px] lg:text-[50px]"
-          >
-            How Can We Help?
-          </h1>
-          <p className="mx-auto mt-5 max-w-[720px] text-[15px] leading-[26px] text-grey-3">
-            Choose the type of enquiry below and send the relevant details to
-            our team.
-          </p>
+        <div className="grid-lines-light relative overflow-hidden rounded-panel bg-surface-panel px-5 py-12 text-center sm:px-12 sm:py-14 lg:pt-[48px] lg:pb-[84px]">
+          <div
+            aria-hidden
+            className="drift pointer-events-none absolute -top-24 left-1/2 h-64 w-[60%] -translate-x-1/2 rounded-full bg-brand-lime/10 blur-3xl"
+          />
+          <div className="reveal relative">
+            <Eyebrow variant="outlined">Contact us</Eyebrow>
+            <h1
+              id="contact-hero-heading"
+              className="mt-7 text-[34px] leading-[1.14] font-bold tracking-[-0.02em] text-grey-1 sm:text-[44px] lg:text-[50px]"
+            >
+              How Can We Help?
+            </h1>
+            <p className="mx-auto mt-5 max-w-[720px] text-[16px] leading-[1.6] text-grey-2">
+              Choose the type of enquiry below and send the relevant details to
+              our team.
+            </p>
+          </div>
         </div>
       </div>
     </section>
