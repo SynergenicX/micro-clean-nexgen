@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
-type Variant = "solid" | "solidLime" | "outlineLime" | "outline";
+type Variant = "solid" | "solidLime" | "lime" | "outlineLime" | "outline";
 
 const base =
   "group inline-flex items-center justify-center gap-2 rounded-btn text-[15px] font-semibold whitespace-nowrap transition-colors duration-200 sm:text-base";
@@ -11,6 +11,8 @@ const variants: Record<Variant, string> = {
   solid: "bg-brand-primary text-white hover:bg-[#0d2b24]",
   /** Dark green plate, lime label — the hero + header call to action. */
   solidLime: "bg-brand-primary text-brand-lime hover:bg-[#0d2b24]",
+  /** Lime plate, dark label — the primary action on dark and grey grounds. */
+  lime: "bg-brand-lime text-black-3 hover:bg-[#8ae63f]",
   /** White plate, lime hairline — hero secondary action. */
   outlineLime:
     "border border-brand-lime bg-white text-black-2 hover:bg-brand-lime/10",

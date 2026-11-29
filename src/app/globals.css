@@ -273,3 +273,107 @@
     /* Warming back towards the brand green at the foot. */
     radial-gradient(44% 34% at 50% 94%, #1c4862 0%, #0d2c28 50%, transparent 88%);
 }
+
+/* ==========================================================================
+   V2 landing page motion
+   Everything below is CSS-only (no JS, no animation library) and animates
+   only `transform`/`opacity`/`stroke-dashoffset`, which the compositor can
+   run off the main thread. All of it switches off under reduced motion.
+   ========================================================================== */
+
+/* Scroll-linked reveal. Browsers with scroll-driven animations get a soft
+   rise-and-fade as each block enters the viewport; everything else simply
+   renders the content in place — there is no hidden-until-JS state. */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+/* The NexGen Difference wiring: a dim base line with a bright pulse that
+   travels from each system card into the hub. Paths use pathLength="100"
+   so one dash pattern fits every path regardless of its real length. */
+@keyframes wire-flow {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+.wire-pulse {
+  stroke-dasharray: 14 100;
+  stroke-dashoffset: 100;
+  animation: wire-flow 3.2s cubic-bezier(0.45, 0, 0.35, 1) infinite;
+}
+
+/* Slow spin for the lettered ring around the hub logo. */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: spin-slow 40s linear infinite;
+  transform-origin: 50% 50%;
+}
+
+/* Expanding halo behind the hub — the "signal received" beat. */
+@keyframes halo {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+.halo {
+  animation: halo 3.2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+/* Gentle drift for the particle dots on the dark hero band. */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.drift {
+  animation: drift 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wire-pulse,
+  .spin-slow,
+  .halo,
+  .drift {
+    animation: none;
+  }
+  .wire-pulse {
+    opacity: 0;
+  }
+}
