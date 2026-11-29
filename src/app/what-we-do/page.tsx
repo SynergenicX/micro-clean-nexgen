@@ -1,25 +1,25 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { WwdApplications } from "@/components/sections/what-we-do/wwd-applications";
 import { WwdCta } from "@/components/sections/what-we-do/wwd-cta";
+import { WwdDelivery } from "@/components/sections/what-we-do/wwd-delivery";
 import { WwdHero } from "@/components/sections/what-we-do/wwd-hero";
-import { WwdJourney } from "@/components/sections/what-we-do/wwd-journey";
-import { WwdLayers } from "@/components/sections/what-we-do/wwd-layers";
-import { WwdProducts } from "@/components/sections/what-we-do/wwd-products";
+import { WwdPlatform } from "@/components/sections/what-we-do/wwd-platform";
 import { WwdProvide } from "@/components/sections/what-we-do/wwd-provide";
-import { WwdServices } from "@/components/sections/what-we-do/wwd-services";
-import { WwdTechnology } from "@/components/sections/what-we-do/wwd-technology";
+import { WwdRobots } from "@/components/sections/what-we-do/wwd-robots";
+import { WwdSystems } from "@/components/sections/what-we-do/wwd-systems";
 
 export const metadata: Metadata = {
-  title: "What We Do — Intelligent Cleaning Built for Real-World Operations",
+  title: "What We Do — Autonomous Hygiene for Healthier Buildings",
   description:
-    "MCN Ultra products, professional steam-cleaning services and connected cleaning technology for commercial, industrial and public-sector environments.",
+    "SteamBot robots, steam hygiene, clean-air intelligence and connected building analytics — delivered through RaaS, service agreements and the NexGen building intelligence platform.",
   openGraph: {
     type: "website",
-    siteName: "Micro Clean NexGen",
-    title: "Intelligent Cleaning. Built for Real-World Operations.",
+    siteName: "NexGen Robotics",
+    title: "Autonomous Hygiene for Healthier Buildings",
     description:
-      "Six MCN Ultra product lines, professional steam-cleaning services and the AI-Edge and Carbon IQ technology platform behind them.",
+      "Three SteamBot robots, six intelligent systems and one connected platform for healthier, more efficient buildings.",
   },
 };
 
@@ -30,11 +30,11 @@ export default function WhatWeDoPage() {
       <main id="main" className="flex-1">
         <WwdHero />
         <WwdProvide />
-        <WwdProducts />
-        <WwdServices />
-        <WwdTechnology />
-        <WwdLayers />
-        <WwdJourney />
+        <WwdRobots />
+        <WwdApplications />
+        <WwdSystems />
+        <WwdPlatform />
+        <WwdDelivery />
         <WwdCta />
       </main>
       <SiteFooter />
