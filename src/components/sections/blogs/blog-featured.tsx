@@ -13,10 +13,7 @@ import { ArrowUpRightIcon } from "@/components/ui/icons";
  */
 export function BlogFeatured({ post }: { post: BlogPost }) {
   return (
-    <section
-      aria-labelledby="featured-heading"
-      className="pt-16 lg:pt-[135px]"
-    >
+    <section aria-labelledby="featured-heading" className="pt-16 lg:pt-[135px]">
       <div className={shell}>
         <div className="text-center">
           <Eyebrow>Featured insight</Eyebrow>

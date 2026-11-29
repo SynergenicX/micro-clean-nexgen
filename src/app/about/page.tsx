@@ -5,21 +5,20 @@ import { AboutApproach } from "@/components/sections/about/about-approach";
 import { AboutCta } from "@/components/sections/about/about-cta";
 import { AboutFounder } from "@/components/sections/about/about-founder";
 import { AboutHero } from "@/components/sections/about/about-hero";
-import { AboutJourney } from "@/components/sections/about/about-journey";
 import { AboutPurpose } from "@/components/sections/about/about-purpose";
 import { AboutVision } from "@/components/sections/about/about-vision";
 import { AboutWhoWeAre } from "@/components/sections/about/about-who-we-are";
 
 export const metadata: Metadata = {
-  title: "About — Redefining Cleaning Through Clean Technology",
+  title: "About — Building Smarter, Healthier Environments",
   description:
-    "Micro Clean NexGen develops intelligent steam-cleaning products and delivers professional steam-cleaning solutions, combining advanced steam technology, automation and connected intelligence.",
+    "NexGen Robotics develops autonomous hygiene technologies that bring together intelligent cleaning, advanced steam systems, indoor air quality and connected building intelligence.",
   openGraph: {
     type: "website",
-    siteName: "Micro Clean NexGen",
-    title: "Redefining Cleaning Through Clean Technology",
+    siteName: "NexGen Robotics",
+    title: "Building Smarter, Healthier Environments",
     description:
-      "How Micro Clean NexGen combines advanced steam technology, AI-Edge intelligence and connected data across products and professional services.",
+      "Robotics, steam hygiene, clean air and building intelligence — why NexGen Robotics builds autonomous hygiene for healthier buildings.",
   },
 };
 
@@ -33,7 +32,6 @@ export default function AboutPage() {
         <AboutPurpose />
         <AboutApproach />
         <AboutVision />
-        <AboutJourney />
         <AboutFounder />
         <AboutCta />
       </main>

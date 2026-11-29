@@ -1,49 +1,45 @@
 import type { ComponentType, SVGProps } from "react";
-import {
-  CartIcon,
-  ChatIcon,
-  EnvelopeIcon,
-  LeafIcon,
-  PhoneIcon,
-  PinIcon,
-  StarsIcon,
-} from "@/components/ui/icons";
+import { CartIcon, ChatIcon, StarsIcon } from "@/components/ui/icons";
+
+/**
+ * The V2 contact page: three enquiry forms, their fields and the one
+ * validation routine both the browser and the server action run, so the two
+ * can never disagree about what a valid enquiry is.
+ */
 
 type IconType = ComponentType<SVGProps<SVGSVGElement>>;
 
-/**
- * Country / Region is a plain text input on every form. The mockups draw it as
- * a select on two of the four, but a fixed country list is a maintenance
- * burden and a dead end for anyone outside it.
- */
+type Base = {
+  name: string;
+  label: string;
+  required?: boolean;
+  /** Span both columns of the two-column grid. */
+  full?: boolean;
+};
+
 export type Field =
-  | {
+  | (Base & {
       kind: "text";
-      name: string;
-      label: string;
       placeholder: string;
       type?: "text" | "email" | "tel";
-      required?: boolean;
-      full?: boolean;
-    }
-  | {
+      autoComplete?: string;
+      /** Offered as a datalist: suggestions, not a closed list. */
+      suggestions?: readonly string[];
+      maxLength?: number;
+    })
+  | (Base & {
       kind: "select";
-      name: string;
-      label: string;
-      options: readonly string[];
-      required?: boolean;
-      full?: boolean;
-    }
-  | {
-      kind: "textarea";
-      name: string;
-      label: string;
       placeholder: string;
-      required?: boolean;
-    };
+      options: readonly string[];
+    })
+  | (Base & {
+      kind: "textarea";
+      placeholder: string;
+      maxLength?: number;
+    });
 
 export type EnquiryTab = {
-  id: string;
+  id: "general" | "facility" | "partnerships";
   label: string;
   icon: IconType;
   title: string;
@@ -52,32 +48,103 @@ export type EnquiryTab = {
   fields: Field[];
 };
 
+/* -- Dropdown values (from the V2 Figma "Dropdown List" frames) ----------- */
+
+const productOptions = [
+  "SteamBot Property",
+  "SteamBot Health",
+  "SteamBot Glass",
+  "Not Sure / Need Recommendation",
+] as const;
+
+const environmentOptions = [
+  "Commercial Buildings & Offices",
+  "Shopping Malls",
+  "Healthcare Facilities",
+  "Airports",
+  "Transport Terminals",
+  "Hospitality",
+  "Education",
+  "Government Buildings",
+  "Smart Cities / Exterior Facilities",
+  "Others",
+] as const;
+
+const lookingForOptions = [
+  "Product Information",
+  "Product Recommendation",
+  "Product Demonstration",
+  "Site Assessment",
+  "Commercial Deployment",
+  "Robotics-as-a-Service (RaaS)",
+  "Technical Consultation",
+  "Other",
+] as const;
+
+const organisationTypeOptions = [
+  "Government / Public-Sector Organisation",
+  "Commercial Property / Facility Operator",
+  "Healthcare Organisation",
+  "Technology / Engineering Company",
+  "Research / Academic Institution",
+  "Innovation / Startup Ecosystem",
+  "Distributor / Regional Partner",
+  "Investor / Strategic Advisor",
+  "Other",
+] as const;
+
+const partnershipInterestOptions = [
+  "Government / Institutional Pilot",
+  "Commercial Deployment",
+  "Technology Development",
+  "Distribution / Market Expansion",
+  "Manufacturing Collaboration",
+  "Investment / Strategic Partnership",
+  "Other",
+] as const;
+
+const collaborationStageOptions = [
+  "Initial Discussion",
+  "Exploring Collaboration",
+  "Pilot / Validation Planning",
+  "Active Pilot / Project",
+  "Commercial Deployment Planning",
+  "Existing Deployment / Expansion",
+  "Long-Term Strategic Collaboration",
+] as const;
+
+/**
+ * Country / Region stays free text — a closed list is a dead end for anyone
+ * outside it — but offers the markets NexGen works in as suggestions.
+ */
+const regionSuggestions = [
+  "Hong Kong SAR",
+  "Mainland China",
+  "Macau SAR",
+  "Singapore",
+  "Malaysia",
+  "Philippines",
+  "Thailand",
+  "Vietnam",
+  "Indonesia",
+  "United Arab Emirates",
+  "Saudi Arabia",
+  "Qatar",
+  "Sri Lanka",
+  "India",
+  "Australia",
+  "United Kingdom",
+  "United States",
+] as const;
+
+/* -- Shared fields --------------------------------------------------------- */
+
 const fullName: Field = {
   kind: "text",
   name: "fullName",
   label: "Full Name",
   placeholder: "Enter your full name",
-  required: true,
-};
-const company = (required: boolean): Field => ({
-  kind: "text",
-  name: "company",
-  label: "Company / Organisation",
-  placeholder: "Enter company or organisation name",
-  required,
-});
-const phone: Field = {
-  kind: "text",
-  name: "phone",
-  label: "Phone Number",
-  placeholder: "Enter your phone number",
-  type: "tel",
-};
-const country: Field = {
-  kind: "text",
-  name: "country",
-  label: "Country / Region",
-  placeholder: "Enter your country or region",
+  autoComplete: "name",
   required: true,
 };
 const workEmail: Field = {
@@ -86,6 +153,32 @@ const workEmail: Field = {
   label: "Work Email",
   placeholder: "Enter your work email",
   type: "email",
+  autoComplete: "email",
+  required: true,
+};
+const company = (required: boolean): Field => ({
+  kind: "text",
+  name: "company",
+  label: "Company / Organisation",
+  placeholder: "Enter company or organisation name",
+  autoComplete: "organization",
+  required,
+});
+const phone: Field = {
+  kind: "text",
+  name: "phone",
+  label: "Phone Number",
+  placeholder: "Enter your phone number",
+  type: "tel",
+  autoComplete: "tel",
+};
+const country: Field = {
+  kind: "text",
+  name: "country",
+  label: "Country / Region",
+  placeholder: "Select country or region",
+  autoComplete: "country-name",
+  suggestions: regionSuggestions,
   required: true,
 };
 
@@ -106,6 +199,7 @@ export const enquiryTabs: EnquiryTab[] = [
         label: "Email Address",
         placeholder: "Enter your email address",
         type: "email",
+        autoComplete: "email",
         required: true,
       },
       company(false),
@@ -128,12 +222,12 @@ export const enquiryTabs: EnquiryTab[] = [
     ],
   },
   {
-    id: "product",
-    label: "Product Enquiry",
+    id: "facility",
+    label: "Facility Enquiry",
     icon: CartIcon,
-    title: "Tell Us About Your Product Requirements",
+    title: "Tell Us About Your Facility Requirements",
     blurb:
-      "Explore MCN robots, professional steam-cleaning machines and related technology.",
+      "Explore NexGen’s autonomous hygiene solutions for cleaning, sterilization, air quality and facility operations.",
     submitLabel: "Submit Product Enquiry",
     fields: [
       fullName,
@@ -145,46 +239,25 @@ export const enquiryTabs: EnquiryTab[] = [
         kind: "select",
         name: "product",
         label: "Product of Interest",
+        placeholder: "Select Product",
+        options: productOptions,
         required: true,
-        options: [
-          "Steam Window Robots",
-          "HEPA Steam Robots",
-          "UV-C+ Steam Robots",
-          "HEPA Steam Cleaner",
-          "Steam Dust Suppression",
-          "Precision Pro Steam Cleaner",
-          "Not Sure / Need Recommendation",
-        ],
       },
       {
         kind: "select",
         name: "environment",
         label: "Operating Environment",
+        placeholder: "Select",
+        options: environmentOptions,
         required: true,
-        options: [
-          "Healthcare",
-          "Commercial Property",
-          "Transport / Terminal",
-          "Government / Municipal",
-          "Construction",
-          "Industrial",
-          "Other",
-        ],
       },
       {
         kind: "select",
         name: "lookingFor",
         label: "What Are You Looking For?",
+        placeholder: "Select",
+        options: lookingForOptions,
         required: true,
-        options: [
-          "Product Information",
-          "Product Recommendation",
-          "Product Demo",
-          "Site Assessment",
-          "Technical Discussion",
-          "Deployment Enquiry",
-          "Other",
-        ],
       },
       {
         kind: "textarea",
@@ -197,91 +270,12 @@ export const enquiryTabs: EnquiryTab[] = [
     ],
   },
   {
-    id: "cleaning",
-    label: "Cleaning Services",
-    icon: LeafIcon,
-    title: "Tell Us About Your Cleaning Requirements",
-    blurb:
-      "Professional steam-cleaning services for commercial, public-sector and industrial environments.",
-    submitLabel: "Request Cleaning Service",
-    fields: [
-      fullName,
-      workEmail,
-      company(true),
-      phone,
-      country,
-      {
-        kind: "select",
-        name: "serviceEnvironment",
-        label: "Service Environment",
-        required: true,
-        options: [
-          "Commercial & Managed Property",
-          "Public / Municipal Facility",
-          "Healthcare / Controlled Environment",
-          "Construction Site",
-          "Industrial Facility",
-          "Transport / High-Footfall Facility",
-          "Other",
-        ],
-      },
-      {
-        kind: "text",
-        name: "facilityType",
-        label: "Site / Facility Type",
-        placeholder: "e.g. office, shopping centre, factory, public facility",
-        required: true,
-      },
-      {
-        kind: "text",
-        name: "siteSize",
-        label: "Approximate Site Size",
-        placeholder: "Enter approximate area if known",
-      },
-      {
-        kind: "select",
-        name: "cleaningRequirement",
-        label: "Cleaning Requirement",
-        required: true,
-        options: [
-          "Routine Cleaning",
-          "Deep Cleaning",
-          "Heavy-Duty Cleaning",
-          "Grease / Residue Removal",
-          "Dust Management",
-          "Specialised Cleaning",
-          "Not Sure",
-        ],
-      },
-      {
-        kind: "select",
-        name: "timing",
-        label: "Preferred Timing",
-        options: [
-          "As Soon as Possible",
-          "Within 1 Month",
-          "Within 1–3 Months",
-          "Future Planning",
-          "Flexible",
-        ],
-      },
-      {
-        kind: "textarea",
-        name: "details",
-        label: "Requirement Details",
-        placeholder:
-          "Describe the areas, surfaces, cleaning issues and any site requirements.",
-        required: true,
-      },
-    ],
-  },
-  {
     id: "partnerships",
     label: "Partnerships",
     icon: StarsIcon,
-    title: "Explore a Partnership With MCN",
+    title: "Explore a Partnership With NexGen",
     blurb:
-      "For pilot programmes, technology collaboration, commercial deployment and strategic partnership opportunities.",
+      "Connect with us about commercial deployment, technology collaboration, distribution and regional growth opportunities.",
     submitLabel: "Submit Partnership Enquiry",
     fields: [
       fullName,
@@ -292,6 +286,7 @@ export const enquiryTabs: EnquiryTab[] = [
         name: "role",
         label: "Job Title / Role",
         placeholder: "Enter your role",
+        autoComplete: "organization-title",
         required: true,
       },
       phone,
@@ -300,46 +295,24 @@ export const enquiryTabs: EnquiryTab[] = [
         kind: "select",
         name: "organisationType",
         label: "Organisation Type",
+        placeholder: "Select organisation type",
+        options: organisationTypeOptions,
         required: true,
-        options: [
-          "Government / Public Sector",
-          "Commercial Organisation",
-          "Technology Company",
-          "Research / Academic Institution",
-          "Innovation Ecosystem",
-          "Sustainability / ESG Organisation",
-          "Investor / Strategic Partner",
-          "Other",
-        ],
       },
       {
         kind: "select",
-        name: "partnershipType",
-        label: "Partnership Type",
+        name: "partnershipInterest",
+        label: "Partnership Interest",
+        placeholder: "Select Partnership Interest",
+        options: partnershipInterestOptions,
         required: true,
-        options: [
-          "Public-Sector Pilot",
-          "Commercial Deployment",
-          "Technology Collaboration",
-          "Product Development",
-          "Sustainability / ESG Collaboration",
-          "Research & Innovation",
-          "Distribution / Market Collaboration",
-          "Other",
-        ],
       },
       {
         kind: "select",
         name: "stage",
-        label: "Opportunity / Project Stage",
-        options: [
-          "Initial Discussion",
-          "Exploring Opportunities",
-          "Pilot Planning",
-          "Active Project",
-          "Commercial Deployment",
-          "Long-Term Strategic Partnership",
-        ],
+        label: "Collaboration Stage",
+        placeholder: "Select current stage",
+        options: collaborationStageOptions,
       },
       {
         kind: "textarea",
@@ -353,26 +326,95 @@ export const enquiryTabs: EnquiryTab[] = [
   },
 ];
 
-/** Reproduced from the design; see the note on contactDetails in sections.ts. */
-export const contactChannels = [
-  {
-    icon: EnvelopeIcon,
-    title: "General Inquiries",
-    value: "microcleannexgen.lk",
-    href: "https://microcleannexgen.lk",
-    note: "Response within 24–48 hours",
-  },
-  {
-    icon: PhoneIcon,
-    title: "Call Us",
-    value: "+94 11 234 5678",
-    href: "tel:+94112345678",
-    note: "Monday – Friday | 8:30 AM – 5:00 PM",
-  },
-  {
-    icon: PinIcon,
-    title: "Head Office",
-    value: "3787 Jerry Dove Drive, Florence,\nSouth Carolina, 29501, United States.",
-    note: null,
-  },
-];
+export type EnquiryId = EnquiryTab["id"];
+
+export function isEnquiryId(value: string): value is EnquiryId {
+  return enquiryTabs.some((tab) => tab.id === value);
+}
+
+/* -- Validation (shared by the form and the server action) ---------------- */
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE = /^\+?[\d\s()./-]{6,24}$/;
+const TEXT_MAX = 200;
+const TEXTAREA_MAX = 5000;
+
+export type FieldErrors = Record<string, string>;
+
+export type ValidationResult =
+  | { ok: true; values: Record<string, string> }
+  | { ok: false; errors: FieldErrors };
+
+/**
+ * Checks one submission against its form's fields. Unknown keys are dropped,
+ * values are trimmed, and every message is written for the visitor.
+ */
+export function validateEnquiry(
+  enquiryType: string,
+  raw: Record<string, unknown>,
+): ValidationResult {
+  const tab = enquiryTabs.find((t) => t.id === enquiryType);
+  if (!tab) return { ok: false, errors: { form: "Unknown enquiry type." } };
+
+  const values: Record<string, string> = {};
+  const errors: FieldErrors = {};
+
+  for (const field of tab.fields) {
+    const input = raw[field.name];
+    const value = typeof input === "string" ? input.trim() : "";
+    const label = field.label.toLowerCase();
+
+    if (!value) {
+      if (field.required) {
+        errors[field.name] =
+          field.kind === "select"
+            ? label.startsWith("what")
+              ? "Please select an option."
+              : `Please select ${/^[aeiou]/.test(label) ? "an" : "a"} ${label}.`
+            : `Please enter your ${label.replace("your ", "")}.`;
+      }
+      continue;
+    }
+
+    if (field.kind === "select" && !field.options.includes(value)) {
+      errors[field.name] = "Please choose one of the listed options.";
+    } else if (
+      field.kind === "text" &&
+      field.type === "email" &&
+      !EMAIL.test(value)
+    ) {
+      errors[field.name] = "Please enter a valid email address.";
+    } else if (
+      field.kind === "text" &&
+      field.type === "tel" &&
+      !PHONE.test(value)
+    ) {
+      errors[field.name] = "Please enter a valid phone number.";
+    } else if (field.kind === "textarea" && value.length < 10) {
+      errors[field.name] =
+        "Please add a little more detail (at least 10 characters).";
+    } else {
+      const max =
+        field.kind === "textarea"
+          ? (field.maxLength ?? TEXTAREA_MAX)
+          : field.kind === "text"
+            ? (field.maxLength ?? TEXT_MAX)
+            : TEXT_MAX;
+      if (value.length > max) {
+        errors[field.name] =
+          `Please keep this under ${max.toLocaleString("en")} characters.`;
+      }
+    }
+
+    values[field.name] = value;
+  }
+
+  return Object.keys(errors).length
+    ? { ok: false, errors }
+    : { ok: true, values };
+}
+
+/* -- Ways to reach us ------------------------------------------------------ */
+
+export const contactHours = "Monday – Friday | 8:30 AM – 5:00 PM";
+export const responseTime = "Response within 24–48 hours";

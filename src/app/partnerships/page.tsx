@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { PartnershipsCollaborate } from "@/components/sections/partnerships/partnerships-collaborate";
 import { PartnershipsCta } from "@/components/sections/partnerships/partnerships-cta";
 import { PartnershipsHero } from "@/components/sections/partnerships/partnerships-hero";
-import { PartnershipsTracks } from "@/components/sections/partnerships/partnerships-tracks";
-import { PartnershipsValidation } from "@/components/sections/partnerships/partnerships-validation";
+import { PartnershipsJourney } from "@/components/sections/partnerships/partnerships-journey";
+import { PartnershipsMarket } from "@/components/sections/partnerships/partnerships-market";
+import { PartnershipsOpportunities } from "@/components/sections/partnerships/partnerships-opportunities";
 import { PartnershipsWorkingTogether } from "@/components/sections/partnerships/partnerships-working-together";
 
 export const metadata: Metadata = {
-  title: "Partnerships — Building Cleaner Futures Through Collaboration",
+  title: "Partnerships — Building the Future of Healthy Buildings Together",
   description:
-    "Micro Clean NexGen works with public-sector organisations, technology partners and innovation ecosystems to validate, develop and scale smarter cleaning solutions.",
+    "NexGen Robotics is advancing autonomous hygiene through government pilots, commercial deployment commitments and international partnerships.",
   openGraph: {
     type: "website",
-    siteName: "Micro Clean NexGen",
-    title: "Building Cleaner Futures Through Collaboration",
+    siteName: "NexGen Robotics",
+    title: "Building the Future of Healthy Buildings Together",
     description:
-      "Public-sector pilots, commercial deployment, technology collaboration and sustainability projects with Micro Clean NexGen.",
+      "Government pilots, commercial deployment, technology collaboration and regional growth opportunities with NexGen Robotics.",
   },
 };
 
@@ -28,9 +28,9 @@ export default function PartnershipsPage() {
       <main id="main" className="flex-1">
         <PartnershipsHero />
         <PartnershipsWorkingTogether />
-        <PartnershipsValidation />
-        <PartnershipsTracks />
-        <PartnershipsCollaborate />
+        <PartnershipsMarket />
+        <PartnershipsOpportunities />
+        <PartnershipsJourney />
         <PartnershipsCta />
       </main>
       <SiteFooter />

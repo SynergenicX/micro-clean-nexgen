@@ -1,0 +1,67 @@
+{
+  "title": "Technical Co-Founder",
+  "category": "Leadership & Engineering",
+  "status": "open",
+  "order": 1,
+  "postedAt": "2026-11-29",
+  "workplace": "On-Site",
+  "employmentType": "Full-time",
+  "summary": "Play a key role in shaping NexGen's technical direction, product architecture and robotics development.",
+  "focusAreas": [
+    "Robotics and intelligent systems development",
+    "Product architecture and technical strategy",
+    "Engineering leadership and innovation"
+  ],
+  "idealProfile": "Strong technical background, leadership ability and interest in building advanced robotics technologies.",
+  "location": "To Confirm",
+  "roleType": "Co-Founder Role",
+  "salary": "$40000-$42000",
+  "workArrangement": "To Confirm",
+  "aboutHeading": "Help Build the Future of Autonomous Hygiene",
+  "about": [
+    "NexGen Robotics is developing intelligent technologies that combine autonomous robotics, steam hygiene, air quality management and connected building intelligence.",
+    "We are looking for a technically driven Co-Founder to help lead the development of our robotics platform, shape the engineering roadmap and contribute to the next stage of product innovation and commercial growth."
+  ],
+  "responsibilities": [
+    {
+      "title": "Technical Leadership",
+      "text": "Define the technology roadmap, architecture and engineering priorities."
+    },
+    {
+      "title": "Robotics Development",
+      "text": "Lead the integration of navigation, sensors, embedded systems and autonomous operation."
+    },
+    {
+      "title": "AI & Software",
+      "text": "Guide the development of intelligent control, edge computing and connected software."
+    },
+    {
+      "title": "Product Engineering",
+      "text": "Support prototyping, testing, system integration and product reliability."
+    },
+    {
+      "title": "Team Development",
+      "text": "Build and mentor engineering talent while collaborating with business leadership."
+    },
+    {
+      "title": "Commercialisation",
+      "text": "Help transition robotics technology from validation and prototypes towards scalable deployments."
+    }
+  ],
+  "requirements": [
+    "Strong background in robotics, computer engineering, mechatronics, embedded systems or a related field.",
+    "Experience with robotics software, AI, automation or autonomous systems.",
+    "Understanding of hardware–software integration, sensors and real-time computing.",
+    "Ability to make architectural decisions and solve complex engineering problems.",
+    "Leadership mindset with an interest in early-stage technology ventures.",
+    "Strong communication, collaboration and problem-solving skills."
+  ],
+  "advantages": [
+    "ROS / ROS 2, SLAM and autonomous navigation",
+    "C++, Python and embedded Linux",
+    "LiDAR, computer vision and sensor fusion",
+    "IoT, edge AI and fleet management systems",
+    "Robotics hardware prototyping and manufacturing"
+  ],
+  "whyJoin": "You'll have the opportunity to shape the technical direction of an emerging robotics platform, work on multidisciplinary engineering challenges and contribute to technologies intended to improve the operation of modern buildings."
+}

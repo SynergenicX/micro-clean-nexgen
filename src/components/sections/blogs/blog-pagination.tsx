@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowLeftIcon, ArrowRightIcon } from "@/components/ui/icons";
 
 /** Page 1 lives at /blogs; the rest hang off /blogs/page/N. */
-export function pageHref(page: number): string {
+function pageHref(page: number): string {
   return page <= 1 ? "/blogs" : `/blogs/page/${page}`;
 }
 
@@ -26,8 +26,7 @@ function pageItems(current: number, total: number): Item[] {
    4.5:1 AA floor for 15px labels. Darkened to the lightest value that clears
    it; the hue is unchanged. */
 const pageInk = "text-[#6b7490]";
-const step =
-  `inline-flex items-center gap-2.5 text-[15px] ${pageInk} transition-colors hover:text-grey-1`;
+const step = `inline-flex items-center gap-2.5 text-[15px] ${pageInk} transition-colors hover:text-grey-1`;
 const number =
   "grid h-8 min-w-8 place-items-center rounded-lg px-2 text-[15px] transition-colors";
 
