@@ -1,101 +1,81 @@
-import { approachImages } from "@/lib/assets";
+import { approachImages } from "@/lib/images/about";
+
+/** Copy and data for the V2 About page, in page order. */
+
+/* -- Hero ----------------------------------------------------------------- */
+
+export const heroParagraphs = [
+  "NexGen Robotics develops autonomous hygiene technologies that bring together intelligent cleaning, advanced steam systems, indoor air quality and connected building intelligence.",
+  "Our approach goes beyond traditional cleaning to help organisations create healthier spaces, improve operational efficiency and support more sustainable facility management.",
+];
 
 /* -- Who we are ----------------------------------------------------------- */
 
 export const whoWeAreParagraphs = [
-  "Micro Clean NexGen is a clean-technology company focused on improving how professional cleaning is delivered.",
-  "We develop AI-driven steam robots and professional steam-cleaning machines while also applying our technology through specialised steam-cleaning services.",
-  "Our approach combines physical cleaning technology, onboard intelligence and connected data to support more efficient, measurable and responsible operations.",
-  "Our products and services are designed for commercial, industrial, public-sector and other specialised operating environments.",
+  "NexGen Robotics is a clean-technology company focused on transforming how buildings are cleaned, maintained and managed through intelligent hygiene systems.",
+  "We develop autonomous cleaning robots, advanced steam technologies and connected solutions that support professional cleaning, sterilization-related applications, indoor air management and operational visibility.",
+  "By combining robotics, AI-driven intelligence and responsible resource use, we aim to help commercial, healthcare, hospitality, education, transport and public-sector environments operate more efficiently and sustainably.",
 ];
 
 /* -- Our purpose ---------------------------------------------------------- */
 
 export const purposeParagraphs = [
-  "Traditional cleaning methods can consume significant amounts of water, energy and chemicals while creating ongoing operational and environmental costs.",
-  "Micro Clean NexGen was created to develop a smarter alternative.",
-  "Our purpose is to combine advanced steam technology, intelligent systems and professional cleaning expertise to improve cleaning performance while reducing unnecessary resource consumption and dependence on conventional chemical-intensive processes.",
+  "Modern buildings face growing challenges, from rising operating costs and labour shortages to increasing demands for hygiene, indoor air quality and sustainability.",
+  "At NexGen Robotics, we believe buildings should be managed for health, not just cleanliness.",
+  "Our Autonomous Hygiene Platform combines robotics, steam disinfection, air purification and intelligent building analytics into a single solution that helps organizations create healthier, safer and more sustainable environments.",
 ];
 
 /* -- Our approach --------------------------------------------------------- */
 
 export const approach = [
   {
-    title: "Advanced Steam Technology",
-    body: "Controlled wet and dry steam supports different surfaces, environments and professional cleaning requirements.",
+    title: "Autonomous Robotics",
+    body: "AI-powered navigation and intelligent automation deliver consistent cleaning performance with minimal human intervention.",
+    image: approachImages.robotics,
+    alt: "A white autonomous cleaning robot following a glowing route across a floor",
+  },
+  {
+    title: "Steam Hygiene Technology",
+    body: "High-temperature steam helps remove contaminants and reduce pathogens without the use of chemicals.",
     image: approachImages.steam,
-    alt: "A polished steam nozzle releasing a controlled plume above a ringed base",
+    alt: "A polished steam nozzle releasing a plume inside a glowing protective shield",
   },
   {
-    title: "AI-Edge Intelligence",
-    body: "Onboard processing supports real-time sensing, operational decisions, route planning and autonomous capabilities where applicable.",
-    image: approachImages.ai,
-    alt: "A glowing green processor module on a machined disc",
+    title: "Clean Air Intelligence",
+    body: "HEPA filtration and real-time air quality monitoring support healthier indoor environments.",
+    image: approachImages.cleanAir,
+    alt: "A HEPA filter cartridge turning particle-laden air into clean airflow",
   },
   {
-    title: "Connected Data",
-    body: "IoT connectivity and Carbon IQ support equipment monitoring, operational visibility and environmental data reporting.",
-    image: approachImages.data,
-    alt: "A violet data core linked to reporting and analytics modules",
-  },
-  {
-    title: "Products & Professional Services",
-    body: "Our technology is delivered through both specialised cleaning products and professional steam-cleaning services for different operational environments.",
-    image: approachImages.services,
-    alt: "A central hub linked to hospital, industrial, transport and construction facilities",
+    title: "AI & Building Intelligence",
+    body: "Operational, hygiene and sustainability data provide actionable insights for smarter facility management.",
+    image: approachImages.buildingIntelligence,
+    alt: "A building model linked to robot, hygiene, analytics and sustainability modules",
   },
 ];
 
 /* -- Our vision ----------------------------------------------------------- */
 
 export const visionParagraphs = [
-  "Our vision goes beyond improving individual cleaning tasks.",
-  "Micro Clean NexGen aims to build a cleaner and more resource-conscious future by developing technologies and services that improve efficiency, reduce waste and create longer-term operational value.",
-  "Our direction is shaped by circular-economy principles, responsible resource use and the belief that cleaning technology should contribute to better environmental outcomes as well as better cleaning performance.",
-  "We want organisations to move beyond short-term cleaning solutions toward smarter systems that can deliver lasting value.",
+  "We envision a future where buildings actively contribute to human health, environmental sustainability and operational efficiency.",
+  "By combining autonomous robotics, clean-air technologies and intelligent data systems, NexGen is creating a new standard for healthy building infrastructure.",
 ];
 
-/* -- Our journey ---------------------------------------------------------- */
-
-export const journeyParagraphs = [
-  "Micro Clean NexGen has evolved from advanced steam-cleaning technology into a broader clean-tech platform combining intelligent products, professional services and connected systems.",
-  "Our journey includes the development of AI-driven cleaning technology, commercial steam-cleaning equipment, public-sector pilot programmes, professional steam-cleaning services and continued development of AI-Edge and Carbon IQ capabilities.",
-  "Through real-world testing, commercial engagement and collaboration with public-sector, technology and innovation partners, we continue to refine our solutions and prepare them for wider deployment.",
+export const visionGoal = [
+  "To help organizations reduce their environmental footprint, improve occupant wellbeing and operate smarter through intelligent automation.",
+  "Because the buildings of tomorrow must be healthier, more sustainable and more connected than ever before.",
 ];
-
-/**
- * The design leaves this collage as empty placeholders. Three of the four
- * approach visuals are reused, chosen to read as the arc of the journey:
- * the founding steam technology, the intelligence layer built on top, and
- * the real-world deployment it now reaches.
- */
-export const journeyCollage = {
-  back: {
-    src: approachImages.services,
-    alt: "A central hub linked to hospital, industrial, transport and construction facilities",
-  },
-  front: {
-    src: approachImages.steam,
-    alt: "A polished steam nozzle releasing a controlled plume",
-  },
-  inset: {
-    src: approachImages.ai,
-    alt: "A glowing green processor module on a machined disc",
-  },
-} as const;
 
 /* -- Founder -------------------------------------------------------------- */
 
 export const founderMessage = [
-  "At Micro Clean NexGen, our goal has always been bigger than creating better cleaning machines.",
-  "We are building technology that helps organisations rethink how cleaning can be delivered — with greater intelligence, better resource efficiency and a stronger focus on long-term environmental responsibility.",
-  "What started as a vision for advanced steam-cleaning technology has grown into a broader clean-tech platform combining robotics, AI, connected systems and environmental intelligence.",
-  "Our journey continues through product development, real-world testing, partnerships and collaboration with organisations that share the same ambition for smarter and more sustainable operations.",
-  "We believe the future of cleaning will not be defined by more chemicals or more resource consumption. It will be defined by intelligent systems that deliver measurable performance while helping protect the environment.",
+  "At NexGen Robotics, we believe the future of building operations lies at the intersection of health, automation and sustainability.",
+  "Our mission is to help organizations move beyond traditional cleaning by deploying intelligent systems that improve hygiene, indoor air quality and operational efficiency.",
+  "We are building the autonomous infrastructure that enables healthier buildings for the world.",
 ];
 
 export const founderDetails = {
   name: "W. Sanjeewa Amarasinghe",
   role: "Founder & CEO",
-  company: "Micro Clean NexGen",
+  company: "NexGen Robotics",
 };
