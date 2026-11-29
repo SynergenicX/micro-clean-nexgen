@@ -1,6 +1,3 @@
-import type { ComponentType, SVGProps } from "react";
-import { CogsIcon, ConnectorIcon, IntelligenceIcon, SprayIcon } from "@/components/ui/icons";
-
 /**
  * Shared page gutter. 1304px cap minus the 32px inset resolves to exactly the
  * 1240px content column of the design, with its 100px gutters at 1440px wide.
@@ -12,35 +9,49 @@ export const navigation = [
   { label: "About", href: "/about" },
   { label: "What We Do", href: "/what-we-do" },
   { label: "Partnerships", href: "/partnerships" },
-  { label: "Blogs", href: "/blogs" },
-  { label: "Contact Us", href: "/contact" },
+  { label: "Careers", href: "/careers" },
+  { label: "Insights", href: "/blogs" },
 ] as const;
 
-type Pillar = {
-  title: string;
-  body: string;
-  icon: ComponentType<SVGProps<SVGSVGElement>>;
-};
+/** The header's call to action, shared with the mobile menu. */
+export const headerCta = { label: "Contact Us", href: "/contact" } as const;
 
-export const pillars: Pillar[] = [
+export const footerColumns = [
   {
-    title: "AI-Driven Precision",
-    body: "Real-time sensing, surface recognition and intelligent cleaning control.",
-    icon: IntelligenceIcon,
+    heading: "Company",
+    links: [
+      { label: "About", href: "/about" },
+      { label: "What We Do", href: "/what-we-do" },
+      { label: "Partnerships", href: "/partnerships" },
+      { label: "Insights", href: "/blogs" },
+      { label: "Contact Us", href: "/contact" },
+    ],
   },
   {
-    title: "Chemical-Free Cleaning",
-    body: "High-temperature steam designed to reduce dependence on traditional cleaning chemicals.",
-    icon: SprayIcon,
+    heading: "Solutions",
+    links: [
+      { label: "SteamBot Property", href: "/#products" },
+      { label: "SteamBot Health", href: "/#products" },
+      { label: "SteamBot Glass", href: "/#products" },
+      { label: "Building Intelligence", href: "/#building-intelligence" },
+      { label: "RaaS & Services", href: "/#what-we-do" },
+    ],
   },
   {
-    title: "Connected Operations",
-    body: "Remote monitoring, operational data and ESG reporting through the Carbon IQ platform.",
-    icon: ConnectorIcon,
-  },
-  {
-    title: "Industry-Ready Solutions",
-    body: "Products developed for healthcare, property management, transport, construction & industrial environments.",
-    icon: CogsIcon,
+    heading: "Legal",
+    links: [
+      { label: "Privacy Policy", href: "/privacy-policy" },
+      { label: "Cookie Policy", href: "/cookie-policy" },
+      { label: "Terms and Conditions", href: "/terms" },
+    ],
   },
 ];
+
+/** As drawn in the V2 footer. The design leaves the phone number blank. */
+export const contactDetails = {
+  office:
+    "Flat C, 7/F, Tsuen Tung Factory Building, 38-40 Chai Wan Kok Street, Tsuen Wan",
+  emails: ["info@microcleannexgen.com", "sanjeewa@microcleannexgen.com"],
+  website: "www.microcleannexgen.com",
+  linkedin: "#linkedin",
+};

@@ -7,10 +7,7 @@
  *
  * Sources are WebP; the original PNG/JPG exports live in design-assets/.
  */
-import heroMachines from "../../public/images/hero_img.webp";
-import logoMark from "../../public/images/logo_main.webp";
 import productLineup from "../../public/images/all_machines_image.webp";
-import carbonIq from "../../public/images/carbon_iq_feature.webp";
 import founder from "../../public/images/founder.webp";
 import ourPurpose from "../../public/images/our_purpose_img.webp";
 import ourVision from "../../public/images/our_vision_img.webp";
@@ -28,16 +25,6 @@ import approachAi from "../../public/images/our_approach/ai_edge_intelligence.we
 import approachData from "../../public/images/our_approach/connected_data.webp";
 import approachServices from "../../public/images/our_approach/products_and_professional_services.webp";
 
-/* Supplied icon artwork. Next serves statically imported .svg unoptimized, so
-   these ship as-is with no transform step. */
-import carbonIqBadge from "../../public/icons/carbon_iq_feature.png";
-import iconSteam from "../../public/icons/high_performance _steam.svg";
-import iconAiEdge from "../../public/icons/ai_edge_intelligence.svg";
-import iconSurface from "../../public/icons/surface_aware_cleaning.svg";
-import iconFleet from "../../public/icons/connected_fleet_management.svg";
-import iconEnvironmental from "../../public/icons/environmental_data.svg";
-import iconDeployment from "../../public/icons/Scalable_deployment.svg";
-
 import logo1 from "../../public/images/partner_logos/image_1.webp";
 import logo2 from "../../public/images/partner_logos/image_2.webp";
 import logo3 from "../../public/images/partner_logos/image_3.webp";
@@ -53,10 +40,6 @@ import logo12 from "../../public/images/partner_logos/image_12.webp";
 import logo13 from "../../public/images/partner_logos/image_13.webp";
 import logo14 from "../../public/images/partner_logos/image_14.webp";
 import logo15 from "../../public/images/partner_logos/image_15.webp";
-
-import janitorRoom from "../../public/images/traditional_cleaning/traditional_cleaning_img (3).webp";
-import cleaningSupplies from "../../public/images/traditional_cleaning/traditional_cleaning_img (2).webp";
-import bathroomChemicals from "../../public/images/traditional_cleaning/traditional_cleaning_img (1).webp";
 
 import steamWindowRobots from "../../public/images/mcn_ultra_technology/steam_window_robots.webp";
 import hepaSteamRobots from "../../public/images/mcn_ultra_technology/hepa_steam_robots.webp";
@@ -78,11 +61,7 @@ import government from "../../public/images/where_we_work/government_and_municip
 import automotive from "../../public/images/where_we_work/automotive.webp";
 
 export {
-  carbonIq,
-  carbonIqBadge,
   founder,
-  heroMachines,
-  logoMark,
   ourPurpose,
   ourVision,
   productLineup,
@@ -113,15 +92,6 @@ export const approachImages = {
   ai: approachAi,
   data: approachData,
   services: approachServices,
-} as const;
-
-export const capabilityIcons = {
-  steam: iconSteam,
-  aiEdge: iconAiEdge,
-  surface: iconSurface,
-  fleet: iconFleet,
-  environmental: iconEnvironmental,
-  deployment: iconDeployment,
 } as const;
 
 /**
@@ -156,22 +126,6 @@ export const partnerLogos = [
   },
 ] as const;
 
-/** The overlapping three-photo collage in "Traditional Cleaning". */
-export const challengeCollage = {
-  back: {
-    src: janitorRoom,
-    alt: "Cardboard boxes, mops, cloths and a step ladder crowding a room mid-clean",
-  },
-  front: {
-    src: cleaningSupplies,
-    alt: "A gloved hand holding a caddy of brushes, cloths and chemical bottles",
-  },
-  inset: {
-    src: bathroomChemicals,
-    alt: "Hazard-labelled chemical sprays beside staff cleaning a bathroom",
-  },
-} as const;
-
 export const productImages = {
   steamWindowRobots,
   hepaSteamRobots,
@@ -196,4 +150,112 @@ export const serviceImages = {
   industrialFacilities,
   transportTerminals,
   automotive,
+} as const;
+
+/* -- Home (V2) -------------------------------------------------------------
+   Exported from the V2 Figma file's original image fills and re-encoded as
+   WebP. Logos are cropped to their artwork so they size predictably. */
+
+import brandWordmark from "../../public/images/home/logo_wordmark.webp";
+import brandLockup from "../../public/images/home/logo_lockup.webp";
+import brandStacked from "../../public/images/home/logo_stacked.webp";
+import brandMarkWhite from "../../public/images/home/logo_mark_white.webp";
+
+import homeHero from "../../public/images/home/hero.webp";
+import homeRobotLineup from "../../public/images/home/robot_lineup.webp";
+import homeIntelligenceCity from "../../public/images/home/intelligence_city.webp";
+
+import featureAutonomous from "../../public/images/home/feature_autonomous.webp";
+import featureSteam from "../../public/images/home/feature_steam.webp";
+import featureAir from "../../public/images/home/feature_air.webp";
+import featureConnected from "../../public/images/home/feature_connected.webp";
+
+import challengeCosts from "../../public/images/home/challenge_costs.webp";
+import challengeLabour from "../../public/images/home/challenge_labour.webp";
+import challengeAir from "../../public/images/home/challenge_air.webp";
+import challengeHygiene from "../../public/images/home/challenge_hygiene.webp";
+import challengeResources from "../../public/images/home/challenge_resources.webp";
+import challengeFragmented from "../../public/images/home/challenge_fragmented.webp";
+
+import iconCleaning from "../../public/images/home/icon_cleaning.webp";
+import iconSterilization from "../../public/images/home/icon_sterilization.webp";
+import iconAir from "../../public/images/home/icon_air.webp";
+import iconSustainability from "../../public/images/home/icon_sustainability.webp";
+
+import productProperty from "../../public/images/home/product_property.webp";
+import productHealth from "../../public/images/home/product_health.webp";
+import productGlass from "../../public/images/home/product_glass.webp";
+
+import whereCommercial from "../../public/images/home/where_commercial.webp";
+import whereHealthcare from "../../public/images/home/where_healthcare.webp";
+import whereMalls from "../../public/images/home/where_malls.webp";
+import whereHospitality from "../../public/images/home/where_hospitality.webp";
+import whereGovernment from "../../public/images/home/where_government.webp";
+import whereEducation from "../../public/images/home/where_education.webp";
+import whereTransport from "../../public/images/home/where_transport.webp";
+import whereAirports from "../../public/images/home/where_airports.webp";
+import wherePostConstruction from "../../public/images/home/where_post_construction.webp";
+
+import layerHardware from "../../public/images/home/layer_hardware.webp";
+import layerEdgeAi from "../../public/images/home/layer_edge_ai.webp";
+import layerFleet from "../../public/images/home/layer_fleet.webp";
+
+export const brand = {
+  wordmark: brandWordmark,
+  lockup: brandLockup,
+  stacked: brandStacked,
+  markWhite: brandMarkWhite,
+} as const;
+
+export const homeImages = {
+  hero: homeHero,
+  robotLineup: homeRobotLineup,
+  intelligenceCity: homeIntelligenceCity,
+} as const;
+
+export const featureIcons = {
+  autonomous: featureAutonomous,
+  steam: featureSteam,
+  air: featureAir,
+  connected: featureConnected,
+} as const;
+
+export const challengeImages = {
+  costs: challengeCosts,
+  labour: challengeLabour,
+  air: challengeAir,
+  hygiene: challengeHygiene,
+  resources: challengeResources,
+  fragmented: challengeFragmented,
+} as const;
+
+export const systemIcons = {
+  cleaning: iconCleaning,
+  sterilization: iconSterilization,
+  air: iconAir,
+  sustainability: iconSustainability,
+} as const;
+
+export const robotImages = {
+  property: productProperty,
+  health: productHealth,
+  glass: productGlass,
+} as const;
+
+export const environmentImages = {
+  commercial: whereCommercial,
+  healthcare: whereHealthcare,
+  malls: whereMalls,
+  hospitality: whereHospitality,
+  government: whereGovernment,
+  education: whereEducation,
+  transport: whereTransport,
+  airports: whereAirports,
+  postConstruction: wherePostConstruction,
+} as const;
+
+export const platformLayerImages = {
+  hardware: layerHardware,
+  edgeAi: layerEdgeAi,
+  fleet: layerFleet,
 } as const;

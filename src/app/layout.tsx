@@ -22,25 +22,24 @@ const siteUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title:
-    "Micro Clean NexGen — AI-Driven Steam Robots & Commercial Cleaning Systems",
+  title: "NexGen Robotics — Autonomous Hygiene for Healthy Buildings",
   description:
-    "Micro Clean NexGen develops AI-driven steam robots and commercial cleaning systems for chemical-free disinfection, intelligent hygiene management and more sustainable operations.",
-  applicationName: "Micro Clean NexGen",
+    "NexGen Robotics develops autonomous hygiene systems that combine intelligent cleaning, steam technology, air-quality management and connected building intelligence.",
+  applicationName: "NexGen Robotics",
   keywords: [
+    "autonomous hygiene robots",
     "steam cleaning robots",
-    "chemical-free disinfection",
-    "commercial steam cleaners",
-    "intelligent hygiene",
+    "indoor air quality",
+    "building intelligence",
+    "robot-as-a-service",
     "ESG reporting",
-    "Carbon IQ",
   ],
   openGraph: {
     type: "website",
-    siteName: "Micro Clean NexGen",
-    title: "Smarter Steam. Cleaner Future.",
+    siteName: "NexGen Robotics",
+    title: "Smarter Buildings. Healthier Environments.",
     description:
-      "AI-driven steam technology for commercial, healthcare, industrial and public-sector environments.",
+      "Autonomous robotics, steam hygiene, air quality and building intelligence in one connected platform.",
   },
   robots: { index: true, follow: true },
 };

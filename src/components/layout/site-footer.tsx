@@ -1,32 +1,37 @@
+import type { SVGProps } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { shell } from "@/lib/content";
-import { contactDetails, footerColumns } from "@/lib/sections";
-import {
-  InstagramIcon,
-  TelegramIcon,
-  TikTokIcon,
-  YouTubeIcon,
-} from "@/components/ui/feature-icons";
+import { brand } from "@/lib/assets";
+import { contactDetails, footerColumns, shell } from "@/lib/content";
 
-const socials = [
-  { label: "Instagram", href: "#instagram", Icon: InstagramIcon },
-  { label: "Telegram", href: "#telegram", Icon: TelegramIcon },
-  { label: "TikTok", href: "#tiktok", Icon: TikTokIcon },
-  { label: "YouTube", href: "#youtube", Icon: YouTubeIcon },
-];
+function LinkedInIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden {...props}>
+      <rect width="24" height="24" rx="3" fill="#0a66c2" />
+      <path
+        fill="#fff"
+        d="M7.1 9.4H4.6v9.4h2.5V9.4ZM5.9 5.2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm13.5 8.2c0-2.6-1.4-4.2-3.7-4.2-1.2 0-2 .6-2.4 1.3V9.4H11v9.4h2.4v-5c0-1.3.6-2.2 1.7-2.2s1.6.8 1.6 2.2v5h2.6v-5.4Z"
+      />
+    </svg>
+  );
+}
 
 export function SiteFooter() {
   return (
-    <footer className="defer-paint lg:[--defer-h:444px] bg-surface-alt pt-14 pb-8">
+    <footer className="defer-paint bg-surface-alt pt-14 pb-8 lg:[--defer-h:420px]">
       <div className={shell}>
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
           <div className="max-w-[520px]">
-            <p className="text-[26px] font-bold text-brand-primary">
-              Micro Clean NexGen
-            </p>
-            <p className="mt-3 text-[15px] leading-[24px] text-grey-3">
-              AI-driven steam robots and commercial cleaning systems for
-              smarter, chemical-free and data-connected hygiene operations.
+            <Link href="/" aria-label="NexGen Robotics — home" className="inline-block">
+              <Image
+                src={brand.lockup}
+                alt=""
+                sizes="222px"
+                className="h-auto w-[200px] sm:w-[222px]"
+              />
+            </Link>
+            <p className="mt-4 text-[15px] leading-[24px] text-grey-2">
+              Autonomous hygiene infrastructure for healthier, smarter buildings.
             </p>
 
             <p className="mt-7 text-[15px] leading-[24px] text-grey-2">
@@ -37,38 +42,27 @@ export function SiteFooter() {
             </p>
 
             <dl className="mt-6 space-y-1 text-[15px] leading-[27px] text-grey-2">
-              <div className="flex gap-1.5">
-                <dt className="font-semibold text-grey-1">Phone:</dt>
-                <dd>
-                  <a
-                    href={`tel:${contactDetails.phone.replace(/[^\d+]/g, "")}`}
-                    className="hover:text-brand-primary"
-                  >
-                    {contactDetails.phone}
-                  </a>
-                </dd>
-              </div>
-              <div className="flex gap-1.5">
-                <dt className="font-semibold text-grey-1">Fax:</dt>
-                <dd>{contactDetails.fax}</dd>
-              </div>
-              <div className="flex gap-1.5">
-                <dt className="font-semibold text-grey-1">Email:</dt>
-                <dd>
-                  <a
-                    href={`mailto:${contactDetails.email}`}
-                    className="hover:text-brand-primary"
-                  >
-                    {contactDetails.email}
-                  </a>
-                </dd>
-              </div>
-              <div className="flex gap-1.5">
+              {contactDetails.emails.map((email, i) => (
+                <div key={email} className="flex flex-wrap gap-x-1.5">
+                  <dt className="font-semibold text-grey-1">
+                    {i === 0 ? "Email:" : `Email ${i + 1}:`}
+                  </dt>
+                  <dd>
+                    <a
+                      href={`mailto:${email}`}
+                      className="break-all transition-colors hover:text-brand-primary"
+                    >
+                      {email}
+                    </a>
+                  </dd>
+                </div>
+              ))}
+              <div className="flex flex-wrap gap-x-1.5">
                 <dt className="font-semibold text-grey-1">Website:</dt>
                 <dd>
                   <a
                     href={`https://${contactDetails.website}`}
-                    className="hover:text-brand-primary"
+                    className="transition-colors hover:text-brand-primary"
                   >
                     {contactDetails.website}
                   </a>
@@ -77,7 +71,7 @@ export function SiteFooter() {
             </dl>
           </div>
 
-          <div className="grid gap-10 sm:grid-cols-3 sm:gap-16 lg:gap-24">
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 sm:gap-16 lg:gap-20">
             {footerColumns.map(({ heading, links }) => (
               <nav key={heading} aria-label={heading}>
                 <h2 className="text-lg font-bold text-black-2">{heading}</h2>
@@ -98,23 +92,19 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <hr className="mt-12 border-grey-5" />
+        <hr className="mt-12 border-grey-4/70" />
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-[15px] text-grey-2">©2026 All rights reserved</p>
-          <ul className="flex items-center gap-3">
-            {socials.map(({ label, href, Icon }) => (
-              <li key={label}>
-                <Link
-                  href={href}
-                  aria-label={label}
-                  className="grid size-7 place-items-center text-brand-green transition-opacity hover:opacity-70"
-                >
-                  <Icon className="size-[22px]" />
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <p className="text-[15px] text-brand-primary">
+            © 2026 NexGen Robotics. All rights reserved.
+          </p>
+          <Link
+            href={contactDetails.linkedin}
+            aria-label="NexGen Robotics on LinkedIn"
+            className="transition-opacity hover:opacity-75"
+          >
+            <LinkedInIcon className="size-[26px]" />
+          </Link>
         </div>
       </div>
     </footer>

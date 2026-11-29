@@ -2,11 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
-import { navigation } from "@/lib/content";
+import { headerCta, navigation } from "@/lib/content";
 
 /**
- * The page's only client component — a ~1KB island so everything else can stay
- * a server component with zero hydration cost.
+ * A ~1KB client island so the header itself can stay a server component.
  */
 export function MobileMenu() {
   const [open, setOpen] = useState(false);
@@ -68,11 +67,11 @@ export function MobileMenu() {
           </ul>
           <div className="px-5 pb-5 sm:px-8">
             <Link
-              href="#contact"
+              href={headerCta.href}
               onClick={() => setOpen(false)}
               className="flex h-12 items-center justify-center rounded-btn bg-brand-primary text-base font-semibold text-brand-lime"
             >
-              Book a Site Assessment
+              {headerCta.label}
             </Link>
           </div>
         </div>
