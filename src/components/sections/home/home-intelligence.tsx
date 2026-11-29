@@ -12,9 +12,9 @@ export function HomeIntelligence() {
     <section
       id="building-intelligence"
       aria-labelledby="intelligence-heading"
-      className="defer-paint relative isolate overflow-hidden bg-brand-deep py-14 sm:py-20 lg:[--defer-h:700px]"
+      className="relative isolate overflow-hidden bg-brand-deep py-14 defer-paint sm:py-20 lg:[--defer-h:700px]"
     >
-      <div className="grid-lines absolute inset-0 -z-10" aria-hidden />
+      <div className="absolute inset-0 -z-10 grid-lines" aria-hidden />
 
       <div className={shell}>
         <div className="reveal">
@@ -32,8 +32,8 @@ export function HomeIntelligence() {
           <div className="reveal">
             <p className="max-w-[700px] text-[17px] leading-[1.6] text-white sm:text-[18px]">
               NexGen connects robotic operations with fleet, hygiene and
-              environmental data to give organisations greater visibility
-              across their facilities.
+              environmental data to give organisations greater visibility across
+              their facilities.
             </p>
 
             <div className="mt-8 rounded-[24px] bg-black/35 p-6 ring-1 ring-white/5 sm:p-7">

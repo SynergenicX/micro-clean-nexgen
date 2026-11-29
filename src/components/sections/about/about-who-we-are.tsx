@@ -9,7 +9,7 @@ export function AboutWhoWeAre() {
     <section
       id="who-we-are"
       aria-labelledby="about-who-heading"
-      className="defer-paint mt-14 bg-brand-lime py-14 sm:py-20 lg:mt-14 lg:[--defer-h:880px]"
+      className="mt-14 bg-brand-lime py-14 defer-paint sm:py-20 lg:mt-14 lg:[--defer-h:880px]"
     >
       <div className={shell}>
         <div className="reveal text-center">

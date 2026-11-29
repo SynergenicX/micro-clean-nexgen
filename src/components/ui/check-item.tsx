@@ -25,27 +25,3 @@ export function CheckIcon({
     </svg>
   );
 }
-
-/** One row of a checked list, with the hairline rule shown in the design. */
-export function CheckItem({
-  children,
-  tone = "green",
-  rule = true,
-  labelClass = "text-[15px] text-grey-3",
-}: {
-  children: string;
-  tone?: Tone;
-  rule?: boolean;
-  labelClass?: string;
-}) {
-  return (
-    <li
-      className={`flex items-start gap-3 py-3 ${
-        rule ? "border-b border-hairline" : ""
-      }`}
-    >
-      <CheckIcon tone={tone} className="mt-px size-[18px]" />
-      <span className={labelClass}>{children}</span>
-    </li>
-  );
-}

@@ -47,7 +47,8 @@ function signatureMatches(bytes: Uint8Array, name: string) {
 export async function POST(request: Request) {
   // Same-origin only: browsers always send Origin on a cross-site POST.
   const origin = request.headers.get("origin");
-  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+  const host =
+    request.headers.get("x-forwarded-host") ?? request.headers.get("host");
   if (origin && host && new URL(origin).host !== host) {
     return json({ ok: false, message: "Forbidden." }, 403);
   }
@@ -58,26 +59,46 @@ export async function POST(request: Request) {
     "unknown";
   if (rateLimited(ip)) {
     return json(
-      { ok: false, message: "Too many submissions. Please wait a few minutes and try again." },
+      {
+        ok: false,
+        message:
+          "Too many submissions. Please wait a few minutes and try again.",
+      },
       429,
     );
   }
 
   const length = Number(request.headers.get("content-length") ?? 0);
   if (length > CV_MAX_BYTES + 512 * 1024) {
-    return json({ ok: false, message: "Your CV must be 5 MB or smaller.", fieldErrors: { cv: "Your CV must be 5 MB or smaller." } }, 413);
+    return json(
+      {
+        ok: false,
+        message: "Your CV must be 5 MB or smaller.",
+        fieldErrors: { cv: "Your CV must be 5 MB or smaller." },
+      },
+      413,
+    );
   }
 
   let form: FormData;
   try {
     form = await request.formData();
   } catch {
-    return json({ ok: false, message: "We couldn't read that submission. Please try again." }, 400);
+    return json(
+      {
+        ok: false,
+        message: "We couldn't read that submission. Please try again.",
+      },
+      400,
+    );
   }
 
   // Honeypot: real people never see or fill this field.
   if (String(form.get("company_website") ?? "").trim() !== "") {
-    return json({ ok: true, message: "Thank you — your application has been received." });
+    return json({
+      ok: true,
+      message: "Thank you — your application has been received.",
+    });
   }
 
   const text = (key: string) => {
@@ -110,13 +131,18 @@ export async function POST(request: Request) {
   else if (file) {
     bytes = await file.arrayBuffer();
     if (!signatureMatches(new Uint8Array(bytes.slice(0, 8)), file.name)) {
-      fieldErrors.cv = "That file doesn't look like a valid PDF, DOC or DOCX document.";
+      fieldErrors.cv =
+        "That file doesn't look like a valid PDF, DOC or DOCX document.";
     }
   }
 
   if (Object.keys(fieldErrors).length > 0 || !file || !bytes) {
     return json(
-      { ok: false, message: "Please check the highlighted fields.", fieldErrors },
+      {
+        ok: false,
+        message: "Please check the highlighted fields.",
+        fieldErrors,
+      },
       422,
     );
   }
@@ -124,7 +150,8 @@ export async function POST(request: Request) {
   const positionTitle =
     values.position === GENERAL_APPLICATION
       ? "General application"
-      : (openJobs.find((job) => job.slug === values.position)?.title ?? values.position);
+      : (openJobs.find((job) => job.slug === values.position)?.title ??
+        values.position);
 
   const delivered = await deliverApplication({
     ...values,
@@ -143,5 +170,8 @@ export async function POST(request: Request) {
     );
   }
 
-  return json({ ok: true, message: "Thank you — your application has been received." });
+  return json({
+    ok: true,
+    message: "Thank you — your application has been received.",
+  });
 }

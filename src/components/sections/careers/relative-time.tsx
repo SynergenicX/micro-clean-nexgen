@@ -15,7 +15,8 @@ function postedLabel(iso: string) {
   if (days <= 0) return "Posted today";
   if (days < 7) return `Posted ${rtf.format(-days, "day")}`;
   if (days < 30) return `Posted ${rtf.format(-Math.floor(days / 7), "week")}`;
-  if (days < 365) return `Posted ${rtf.format(-Math.floor(days / 30), "month")}`;
+  if (days < 365)
+    return `Posted ${rtf.format(-Math.floor(days / 30), "month")}`;
   return `Posted ${rtf.format(-Math.floor(days / 365), "year")}`;
 }
 
@@ -24,7 +25,13 @@ function postedLabel(iso: string) {
  * absolute date (always true) and the browser swaps in the relative phrase
  * after hydration — nothing stale baked into the HTML, no hydration mismatch.
  */
-export function RelativeTime({ iso, absolute }: { iso: string; absolute: string }) {
+export function RelativeTime({
+  iso,
+  absolute,
+}: {
+  iso: string;
+  absolute: string;
+}) {
   const label = useSyncExternalStore(
     noopSubscribe,
     () => postedLabel(iso),

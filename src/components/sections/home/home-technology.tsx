@@ -11,7 +11,7 @@ export function HomeTechnology() {
     <section
       id="technology"
       aria-labelledby="technology-heading"
-      className="defer-paint bg-surface-alt py-14 sm:py-20 lg:[--defer-h:690px]"
+      className="bg-surface-alt py-14 defer-paint sm:py-20 lg:[--defer-h:690px]"
     >
       <div className={shell}>
         <div className="reveal text-center">
@@ -30,7 +30,9 @@ export function HomeTechnology() {
               <li
                 key={badge}
                 className={`reveal group rounded-panel bg-white p-5 shadow-[0_1px_2px_rgb(0_0_0/0.03)] transition-shadow duration-300 hover:shadow-[0_20px_44px_-26px_rgb(19_57_48/0.35)] sm:p-6 ${
-                  i === 2 ? "md:col-span-2 md:mx-auto md:w-1/2 lg:col-span-1 lg:mx-0 lg:w-auto" : ""
+                  i === 2
+                    ? "md:col-span-2 md:mx-auto md:w-1/2 lg:col-span-1 lg:mx-0 lg:w-auto"
+                    : ""
                 }`}
               >
                 <div className="relative">
@@ -70,10 +72,7 @@ export function HomeTechnology() {
         </ul>
 
         <div className="mt-12 flex justify-center">
-          <ButtonLink
-            href="/what-we-do"
-            variant="lime"
-          >
+          <ButtonLink href="/what-we-do" variant="lime">
             Explore Our Technology
             <ChevronRightIcon className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </ButtonLink>

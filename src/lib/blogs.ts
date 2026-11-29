@@ -16,7 +16,7 @@ const POSTS_DIR = join(process.cwd(), "content", "blogs");
 /** Segments that belong to the router, so a post may not claim them as a slug. */
 const RESERVED_SLUGS = new Set(["page"]);
 
-export const POSTS_PER_PAGE = 6;
+const POSTS_PER_PAGE = 6;
 
 /* Deliberately not `public/blogs/`: that would serve every cover image from
    under the /blogs route, where the filenames sit in the same namespace as the
@@ -92,7 +92,10 @@ function parseBlocks(file: string, raw: unknown): BlogBlock[] {
           items.length === 0 ||
           items.some((item) => typeof item !== "string")
         ) {
-          fail(file, `${at} is a list and needs a non-empty "items" array of strings`);
+          fail(
+            file,
+            `${at} is a list and needs a non-empty "items" array of strings`,
+          );
         }
         return { type: "list", items: items as string[] };
       }
@@ -113,21 +116,35 @@ function parsePost(file: string, source: string): BlogPost {
     fail(file, `is not valid JSON — ${(error as Error).message}`);
   }
 
-  const slug = typeof raw.slug === "string" ? raw.slug : file.replace(/\.json$/, "");
+  const slug =
+    typeof raw.slug === "string" ? raw.slug : file.replace(/\.json$/, "");
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
-    fail(file, `slug "${slug}" must be lowercase words separated by single hyphens`);
+    fail(
+      file,
+      `slug "${slug}" must be lowercase words separated by single hyphens`,
+    );
   }
   if (RESERVED_SLUGS.has(slug)) {
-    fail(file, `slug "${slug}" is reserved by the /blogs/page/N routes — rename the file`);
+    fail(
+      file,
+      `slug "${slug}" is reserved by the /blogs/page/N routes — rename the file`,
+    );
   }
 
   const publishedAt = str(file, raw, "publishedAt");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(publishedAt)) {
-    fail(file, `"publishedAt" must be an ISO date like 2026-06-04, not "${publishedAt}"`);
+    fail(
+      file,
+      `"publishedAt" must be an ISO date like 2026-06-04, not "${publishedAt}"`,
+    );
   }
 
   const readMinutes = raw.readMinutes;
-  if (typeof readMinutes !== "number" || !Number.isFinite(readMinutes) || readMinutes < 1) {
+  if (
+    typeof readMinutes !== "number" ||
+    !Number.isFinite(readMinutes) ||
+    readMinutes < 1
+  ) {
     fail(file, `"readMinutes" must be a number of at least 1`);
   }
 
@@ -161,7 +178,10 @@ export function getAllPosts(): BlogPost[] {
   const seen = new Set<string>();
   for (const post of posts) {
     if (seen.has(post.slug)) {
-      fail(`${post.slug}.json`, `slug "${post.slug}" is used by more than one file`);
+      fail(
+        `${post.slug}.json`,
+        `slug "${post.slug}" is used by more than one file`,
+      );
     }
     seen.add(post.slug);
   }
@@ -189,7 +209,7 @@ export function getFeaturedPost(): BlogPost | undefined {
 }
 
 /** Everything the grid lists — the featured post already has a panel above it. */
-export function getListedPosts(): BlogPost[] {
+function getListedPosts(): BlogPost[] {
   const featured = getFeaturedPost();
   return getAllPosts().filter((post) => post.slug !== featured?.slug);
 }
@@ -206,8 +226,18 @@ export function getPage(page: number): BlogPost[] {
 /* -- Presentation helpers -------------------------------------------------- */
 
 const MONTHS = [
-  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
 ];
 
 /* Both formats are assembled from the ISO parts rather than a Date: a build

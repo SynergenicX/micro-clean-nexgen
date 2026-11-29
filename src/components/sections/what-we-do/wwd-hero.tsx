@@ -15,7 +15,11 @@ export function WwdHero() {
             Explore Our Solutions
             <ChevronRightIcon className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </ButtonLink>
-          <ButtonLink href="/contact" variant="outlineLime" className="border-2">
+          <ButtonLink
+            href="/contact"
+            variant="outlineLime"
+            className="border-2"
+          >
             Request a Demo
             <ChevronRightIcon className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </ButtonLink>

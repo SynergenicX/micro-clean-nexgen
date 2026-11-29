@@ -5,7 +5,10 @@ import type { Job } from "@/lib/careers";
 import { shell } from "@/lib/content";
 import { careersImages } from "@/lib/images/careers";
 import { ApplyButton } from "@/components/sections/careers/apply-dialog";
-import { ArrowRight, applyNowClass } from "@/components/sections/careers/careers-sections";
+import {
+  ArrowRight,
+  applyNowClass,
+} from "@/components/sections/careers/careers-sections";
 import { RelativeTime } from "@/components/sections/careers/relative-time";
 
 const applyJobClass =
@@ -13,7 +16,16 @@ const applyJobClass =
 
 function Icon({ children }: { children: ReactNode }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-6 shrink-0 text-brand-green">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      className="size-6 shrink-0 text-brand-green"
+    >
       {children}
     </svg>
   );
@@ -54,25 +66,44 @@ const metaIcons = {
 
 function Tick() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="mt-0.5 size-6 shrink-0 text-[#14a38b]">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      className="mt-0.5 size-6 shrink-0 text-[#14a38b]"
+    >
       <path d="m5 12.5 4.5 4.5L19 7.5" />
     </svg>
   );
 }
 
 function H2({ children }: { children: ReactNode }) {
-  return <h2 className="mt-10 text-[22px] font-medium text-black-1 sm:text-[26px]">{children}</h2>;
+  return (
+    <h2 className="mt-10 text-[22px] font-medium text-black-1 sm:text-[26px]">
+      {children}
+    </h2>
+  );
 }
 
 export function JobDetail({ job }: { job: Job }) {
-  const posted = new Date(`${job.postedAt}T00:00:00`).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
+  const posted = new Date(`${job.postedAt}T00:00:00`).toLocaleDateString(
+    "en-GB",
+    {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    },
+  );
 
   const meta = [
-    job.location && { icon: metaIcons.location, text: `Location — ${job.location}` },
+    job.location && {
+      icon: metaIcons.location,
+      text: `Location — ${job.location}`,
+    },
     job.roleType && { icon: metaIcons.role, text: job.roleType },
     { icon: metaIcons.type, text: job.employmentType.replace("-", " ") },
     job.salary && { icon: metaIcons.salary, text: job.salary },
@@ -84,13 +115,25 @@ export function JobDetail({ job }: { job: Job }) {
 
   return (
     <>
-      <section aria-labelledby="job-details-heading" className="bg-brand-primary">
+      <section
+        aria-labelledby="job-details-heading"
+        className="bg-brand-primary"
+      >
         <div className={`${shell} relative py-7 sm:py-9 lg:pt-7 lg:pb-14`}>
           <Link
             href="/careers#open-positions"
             className="inline-flex h-10 items-center gap-2.5 rounded-full border border-white px-7 text-[17px] font-medium text-white transition-colors hover:bg-white/10 sm:h-[38px] sm:text-[19px]"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-5">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden
+              className="size-5"
+            >
               <path d="M20 12H5m6-6-6 6 6 6" />
             </svg>
             Back
@@ -112,25 +155,42 @@ export function JobDetail({ job }: { job: Job }) {
                 <RelativeTime iso={job.postedAt} absolute={posted} />
               </span>
               <div className="mt-4 flex items-center gap-4 sm:gap-5">
-                <Image src={careersImages.logoMark} alt="" sizes="62px" className="h-auto w-12 shrink-0 sm:w-[62px]" />
+                <Image
+                  src={careersImages.logoMark}
+                  alt=""
+                  sizes="62px"
+                  className="h-auto w-12 shrink-0 sm:w-[62px]"
+                />
                 <div>
                   <p className="text-[14px] font-medium tracking-[0.02em] text-black-2 uppercase sm:text-[16px]">
                     {job.category}
                   </p>
-                  <h1 id="job-title" className="text-[30px] leading-tight font-bold text-black-1 sm:text-[40px]">
+                  <h1
+                    id="job-title"
+                    className="text-[30px] leading-tight font-bold text-black-1 sm:text-[40px]"
+                  >
                     {job.title}
                   </h1>
                 </div>
               </div>
             </div>
-            <ApplyButton slug={job.slug} className={`${applyJobClass} reveal self-start`}>
+            <ApplyButton
+              slug={job.slug}
+              className={`${applyJobClass} reveal self-start`}
+            >
               Apply Job<span className="sr-only"> — {job.title}</span>
             </ApplyButton>
           </div>
 
-          <ul className="mt-6 flex flex-wrap gap-x-7 gap-y-3" aria-label="Role details">
+          <ul
+            className="mt-6 flex flex-wrap gap-x-7 gap-y-3"
+            aria-label="Role details"
+          >
             {meta.map(({ icon, text }) => (
-              <li key={text} className="flex items-center gap-3 text-[16px] text-grey-1 sm:text-[17px]">
+              <li
+                key={text}
+                className="flex items-center gap-3 text-[16px] text-grey-1 sm:text-[17px]"
+              >
                 {icon}
                 {text}
               </li>
@@ -144,7 +204,9 @@ export function JobDetail({ job }: { job: Job }) {
                   About the Opportunity
                 </p>
                 {job.aboutHeading && (
-                  <h2 className="mt-5 text-[22px] font-medium text-black-1 sm:text-[26px]">{job.aboutHeading}</h2>
+                  <h2 className="mt-5 text-[22px] font-medium text-black-1 sm:text-[26px]">
+                    {job.aboutHeading}
+                  </h2>
                 )}
                 <div className="mt-5 space-y-3 text-[16px] leading-[1.6] text-grey-2 sm:text-[17px]">
                   {(job.about ?? [job.summary]).map((p) => (
@@ -159,10 +221,16 @@ export function JobDetail({ job }: { job: Job }) {
                 <H2>Key Responsibilities</H2>
                 <ul className="mt-6 space-y-5">
                   {job.responsibilities.map(({ title, text }) => (
-                    <li key={title} className="flex gap-3 text-[16px] leading-[1.55] text-grey-2 sm:text-[17px]">
+                    <li
+                      key={title}
+                      className="flex gap-3 text-[16px] leading-[1.55] text-grey-2 sm:text-[17px]"
+                    >
                       <Tick />
                       <span>
-                        <strong className="font-medium text-black-1">{title}:</strong> {text}
+                        <strong className="font-medium text-black-1">
+                          {title}:
+                        </strong>{" "}
+                        {text}
                       </span>
                     </li>
                   ))}
@@ -175,8 +243,14 @@ export function JobDetail({ job }: { job: Job }) {
                 <H2>What We&apos;re Looking For</H2>
                 <ul className="mt-6 space-y-2.5 pl-3">
                   {job.requirements.map((item) => (
-                    <li key={item} className="flex gap-3 text-[16px] leading-[1.55] text-grey-2 sm:text-[17px]">
-                      <span aria-hidden className="mt-[11px] size-1 shrink-0 rounded-full bg-grey-2" />
+                    <li
+                      key={item}
+                      className="flex gap-3 text-[16px] leading-[1.55] text-grey-2 sm:text-[17px]"
+                    >
+                      <span
+                        aria-hidden
+                        className="mt-[11px] size-1 shrink-0 rounded-full bg-grey-2"
+                      />
                       {item}
                     </li>
                   ))}
@@ -189,7 +263,10 @@ export function JobDetail({ job }: { job: Job }) {
                 <H2>Additional Experience — An Advantage</H2>
                 <ul className="mt-6 space-y-5">
                   {job.advantages.map((item) => (
-                    <li key={item} className="flex gap-3 text-[16px] text-grey-1 sm:text-[17px]">
+                    <li
+                      key={item}
+                      className="flex gap-3 text-[16px] text-grey-1 sm:text-[17px]"
+                    >
                       <Tick />
                       {item}
                     </li>
@@ -199,16 +276,27 @@ export function JobDetail({ job }: { job: Job }) {
             )}
 
             {(job.whyJoin || job.employmentTerms) && (
-              <section aria-labelledby="why-join-heading" className="reveal mt-12 rounded-[24px] bg-[#f0fde4] p-6 sm:p-8">
-                <h2 id="why-join-heading" className="text-[22px] font-medium text-black-1 sm:text-[26px]">
+              <section
+                aria-labelledby="why-join-heading"
+                className="reveal mt-12 rounded-[24px] bg-[#f0fde4] p-6 sm:p-8"
+              >
+                <h2
+                  id="why-join-heading"
+                  className="text-[22px] font-medium text-black-1 sm:text-[26px]"
+                >
                   Why Join NexGen?
                 </h2>
                 {job.whyJoin && (
-                  <p className="mt-5 text-[16px] leading-[1.6] text-black-2 sm:text-[17px]">{job.whyJoin}</p>
+                  <p className="mt-5 text-[16px] leading-[1.6] text-black-2 sm:text-[17px]">
+                    {job.whyJoin}
+                  </p>
                 )}
                 {job.employmentTerms && (
                   <p className="mt-6 text-[16px] leading-[1.6] text-grey-2 sm:text-[17px]">
-                    <strong className="font-medium text-black-1">Employment terms:</strong> {job.employmentTerms}
+                    <strong className="font-medium text-black-1">
+                      Employment terms:
+                    </strong>{" "}
+                    {job.employmentTerms}
                   </p>
                 )}
               </section>
@@ -216,7 +304,9 @@ export function JobDetail({ job }: { job: Job }) {
 
             <div className="reveal mt-10 flex flex-col items-start justify-between gap-5 rounded-[24px] border border-grey-5 p-6 sm:flex-row sm:items-center sm:p-8">
               <div>
-                <p className="text-[20px] font-medium text-black-1">Interested in this role?</p>
+                <p className="text-[20px] font-medium text-black-1">
+                  Interested in this role?
+                </p>
                 <p className="mt-1 text-[15px] text-grey-3 sm:text-[16px]">
                   Applying takes about five minutes — have your CV ready.
                 </p>

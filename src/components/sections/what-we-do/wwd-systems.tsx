@@ -57,7 +57,7 @@ export function WwdSystems() {
     <section
       id="technology"
       aria-labelledby="systems-heading"
-      className="defer-paint bg-surface-alt py-14 sm:py-20 lg:[--defer-h:1320px]"
+      className="bg-surface-alt py-14 defer-paint sm:py-20 lg:[--defer-h:1320px]"
     >
       <div className={shell}>
         <div className="reveal text-center">

@@ -9,7 +9,7 @@ export function HomeWhatWeDo() {
     <section
       id="what-we-do"
       aria-labelledby="offerings-heading"
-      className="defer-paint scroll-mt-20 pb-14 sm:pb-20 lg:[--defer-h:560px]"
+      className="scroll-mt-20 pb-14 defer-paint sm:pb-20 lg:[--defer-h:560px]"
     >
       <div className={shell}>
         <div className="reveal text-center">
@@ -31,7 +31,9 @@ export function HomeWhatWeDo() {
             <li
               key={title}
               className={`reveal group flex flex-col rounded-panel border border-[#dbdade] bg-white p-5 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-24px_rgb(19_57_48/0.35)] sm:p-6 ${
-                i === 2 ? "sm:col-span-2 sm:mx-auto sm:w-[calc(50%-0.75rem)] lg:col-span-1 lg:mx-0 lg:w-auto" : ""
+                i === 2
+                  ? "sm:col-span-2 sm:mx-auto sm:w-[calc(50%-0.75rem)] lg:col-span-1 lg:mx-0 lg:w-auto"
+                  : ""
               }`}
             >
               <h3

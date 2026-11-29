@@ -22,9 +22,18 @@
     "Our STEM internship gives students and recent graduates practical exposure to robotics, engineering and emerging technologies while contributing to NexGen's innovation projects."
   ],
   "responsibilities": [
-    { "title": "Research", "text": "Support robotics and technology research across our product programmes." },
-    { "title": "Engineering", "text": "Contribute to engineering and prototype development alongside the team." },
-    { "title": "Testing & Documentation", "text": "Help with testing, documentation and technical support." }
+    {
+      "title": "Research",
+      "text": "Support robotics and technology research across our product programmes."
+    },
+    {
+      "title": "Engineering",
+      "text": "Contribute to engineering and prototype development alongside the team."
+    },
+    {
+      "title": "Testing & Documentation",
+      "text": "Help with testing, documentation and technical support."
+    }
   ],
   "requirements": [
     "Currently studying, or recently graduated in, a science, technology, engineering or mathematics discipline.",

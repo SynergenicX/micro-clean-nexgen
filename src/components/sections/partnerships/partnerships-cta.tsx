@@ -10,10 +10,10 @@ export function PartnershipsCta() {
     <section
       id="partner-with-nexgen"
       aria-labelledby="partnerships-cta-heading"
-      className="defer-paint py-16 sm:py-20 lg:[--defer-h:560px]"
+      className="py-16 defer-paint sm:py-20 lg:[--defer-h:560px]"
     >
       <div className={shell}>
-        <div className="reveal cta-mesh-amber rounded-panel px-6 py-14 text-center shadow-[0_24px_60px_-30px_rgb(64_51_255/0.18)] sm:px-12 lg:py-[88px]">
+        <div className="reveal rounded-panel cta-mesh-amber px-6 py-14 text-center shadow-[0_24px_60px_-30px_rgb(64_51_255/0.18)] sm:px-12 lg:py-[88px]">
           <p className="font-mono text-[14px] tracking-[0.12em] text-white uppercase sm:text-[16px]">
             Partner with NexGen
           </p>
@@ -24,9 +24,9 @@ export function PartnershipsCta() {
             Help Bring Autonomous Hygiene to More Buildings
           </h2>
           <p className="mx-auto mt-5 max-w-[860px] text-[17px] leading-[1.6] text-white sm:text-[20px] lg:text-[24px] lg:leading-[1.5]">
-            Explore commercial deployment, technology collaboration and
-            regional growth opportunities with NexGen Robotics as we advance
-            our platform for healthier buildings.
+            Explore commercial deployment, technology collaboration and regional
+            growth opportunities with NexGen Robotics as we advance our platform
+            for healthier buildings.
           </p>
 
           <div className="mt-9 flex flex-wrap justify-center gap-3">

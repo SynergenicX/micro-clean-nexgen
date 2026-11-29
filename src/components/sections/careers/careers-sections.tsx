@@ -14,8 +14,16 @@ const JOBS_PER_PAGE = 2;
 
 /* Fixed particle positions so server and client render identical markup. */
 const dots = [
-  ["2%", "12%"], ["6%", "28%"], ["11%", "65%"], ["14%", "38%"], ["18%", "82%"],
-  ["86%", "9%"], ["82%", "36%"], ["90%", "50%"], ["94%", "26%"], ["78%", "70%"],
+  ["2%", "12%"],
+  ["6%", "28%"],
+  ["11%", "65%"],
+  ["14%", "38%"],
+  ["18%", "82%"],
+  ["86%", "9%"],
+  ["82%", "36%"],
+  ["90%", "50%"],
+  ["94%", "26%"],
+  ["78%", "70%"],
 ] as const;
 
 export const applyNowClass =
@@ -23,7 +31,16 @@ export const applyNowClass =
 
 export function ArrowRight({ className = "size-5" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      className={className}
+    >
       <path d="M4 12h15m-6-6 6 6-6 6" />
     </svg>
   );
@@ -33,10 +50,16 @@ export function ArrowRight({ className = "size-5" }: { className?: string }) {
 
 export function CareersHero() {
   return (
-    <section aria-labelledby="careers-heading" className="pt-8 sm:pt-14 lg:pt-20">
+    <section
+      aria-labelledby="careers-heading"
+      className="pt-8 sm:pt-14 lg:pt-20"
+    >
       <div className={shell}>
         <div className="relative isolate overflow-hidden rounded-panel bg-linear-to-b from-[#5fd800] via-[#b7ef8a] via-55% to-surface-alt to-80% px-5 pt-12 pb-12 text-center sm:px-12 sm:pt-12 sm:pb-12 lg:rounded-[24px]">
-          <div aria-hidden className="grid-lines-light absolute inset-0 -z-10 opacity-80" />
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 grid-lines-light opacity-80"
+          />
           <div aria-hidden className="absolute inset-0 -z-10">
             {dots.map(([left, top], i) => (
               <span
@@ -66,8 +89,8 @@ export function CareersHero() {
               for smarter, healthier and more sustainable buildings.
             </p>
             <p>
-              Be part of a team exploring the future of robotics, engineering and
-              intelligent systems.
+              Be part of a team exploring the future of robotics, engineering
+              and intelligent systems.
             </p>
           </div>
           <div className="reveal mt-8">
@@ -110,7 +133,10 @@ const reasons: { title: string; body: string; icon: ReactNode }[] = [
 
 export function CareersWhy() {
   return (
-    <section aria-labelledby="careers-why-heading" className="defer-paint py-16 sm:py-24 lg:[--defer-h:560px]">
+    <section
+      aria-labelledby="careers-why-heading"
+      className="py-16 defer-paint sm:py-24 lg:[--defer-h:560px]"
+    >
       <div className={shell}>
         <div className="reveal text-center">
           <Eyebrow>Why NexGen</Eyebrow>
@@ -132,11 +158,24 @@ export function CareersWhy() {
               key={title}
               className="reveal group rounded-[24px] border border-grey-5 bg-white p-6 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-brand-green/40 hover:shadow-[0_18px_40px_-26px_rgb(74_163_0/0.45)] sm:p-7"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-11 text-brand-green transition-transform duration-300 group-hover:scale-110">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={1.5}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden
+                className="size-11 text-brand-green transition-transform duration-300 group-hover:scale-110"
+              >
                 {icon}
               </svg>
-              <h3 className="mt-5 text-[22px] font-medium text-black-2 sm:text-[26px]">{title}</h3>
-              <p className="mt-4 text-[15px] leading-[1.6] text-grey-3 sm:text-[16px]">{body}</p>
+              <h3 className="mt-5 text-[22px] font-medium text-black-2 sm:text-[26px]">
+                {title}
+              </h3>
+              <p className="mt-4 text-[15px] leading-[1.6] text-grey-3 sm:text-[16px]">
+                {body}
+              </p>
             </li>
           ))}
         </ul>
@@ -147,7 +186,7 @@ export function CareersWhy() {
 
 /* -- Openings -------------------------------------------------------------- */
 
-export function JobCard({ job }: { job: JobSummary }) {
+function JobCard({ job }: { job: JobSummary }) {
   const href = `/careers/${job.slug}`;
   return (
     <article
@@ -161,8 +200,14 @@ export function JobCard({ job }: { job: JobSummary }) {
       <div className="mt-4 flex flex-col gap-5 rounded-2xl bg-surface-muted p-4 sm:flex-row sm:items-center sm:justify-between sm:p-4 sm:pl-4">
         <div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <h3 id={`job-${job.slug}`} className="text-[24px] leading-tight font-medium text-brand-primary sm:text-[28px]">
-              <Link href={href} className="outline-offset-4 hover:underline hover:decoration-brand-green/50 hover:underline-offset-4">
+            <h3
+              id={`job-${job.slug}`}
+              className="text-[24px] leading-tight font-medium text-brand-primary sm:text-[28px]"
+            >
+              <Link
+                href={href}
+                className="outline-offset-4 hover:underline hover:decoration-brand-green/50 hover:underline-offset-4"
+              >
                 {job.title}
               </Link>
             </h3>
@@ -176,7 +221,10 @@ export function JobCard({ job }: { job: JobSummary }) {
           </div>
           <ul className="mt-3 flex flex-wrap gap-2" aria-label="Job type">
             {[job.workplace, job.employmentType].map((tag) => (
-              <li key={tag} className="rounded-full border border-black-2 px-4 py-1 text-[14px] text-black-2">
+              <li
+                key={tag}
+                className="rounded-full border border-black-2 px-4 py-1 text-[14px] text-black-2"
+              >
                 {tag}
               </li>
             ))}
@@ -198,11 +246,18 @@ export function JobCard({ job }: { job: JobSummary }) {
       </div>
 
       <div className="px-1 sm:px-0">
-        <p className="mt-5 text-[15px] leading-[1.6] text-grey-3 sm:text-[16px]">{job.summary}</p>
-        <h4 className="mt-6 text-[17px] font-medium text-black-2 sm:text-[18px]">Key Focus Areas</h4>
+        <p className="mt-5 text-[15px] leading-[1.6] text-grey-3 sm:text-[16px]">
+          {job.summary}
+        </p>
+        <h4 className="mt-6 text-[17px] font-medium text-black-2 sm:text-[18px]">
+          Key Focus Areas
+        </h4>
         <ul className="mt-3 grid gap-x-10 gap-y-3 md:grid-cols-2 md:gap-y-4">
           {job.focusAreas.map((area) => (
-            <li key={area} className="flex items-start gap-3 text-[15px] text-grey-1 sm:text-[16px]">
+            <li
+              key={area}
+              className="flex items-start gap-3 text-[15px] text-grey-1 sm:text-[16px]"
+            >
               <CheckIcon className="mt-0.5 size-[18px]" />
               {area}
             </li>
@@ -232,8 +287,8 @@ export function CareersOpenings({ jobs }: { jobs: JobSummary[] }) {
             Explore Open Opportunities
           </h2>
           <p className="mx-auto mt-5 max-w-[920px] text-[16px] leading-[1.6] text-grey-1 sm:text-[18px]">
-            Discover opportunities to contribute to NexGen&apos;s next generation
-            of robotics and intelligent hygiene technologies.
+            Discover opportunities to contribute to NexGen&apos;s next
+            generation of robotics and intelligent hygiene technologies.
           </p>
         </div>
 
@@ -241,15 +296,19 @@ export function CareersOpenings({ jobs }: { jobs: JobSummary[] }) {
           {jobs.length > 0 ? (
             <JobPager
               perPage={JOBS_PER_PAGE}
-              items={jobs.map((job) => <JobCard key={job.slug} job={job} />)}
+              items={jobs.map((job) => (
+                <JobCard key={job.slug} job={job} />
+              ))}
             />
           ) : (
             <div className="rounded-[24px] border border-dashed border-grey-4 bg-white px-6 py-14 text-center">
-              <h3 className="text-[22px] font-medium text-black-2">No open positions right now</h3>
+              <h3 className="text-[22px] font-medium text-black-2">
+                No open positions right now
+              </h3>
               <p className="mx-auto mt-3 max-w-[520px] text-[16px] leading-[1.6] text-grey-3">
                 We&apos;re always interested in hearing from talented people.
-                Send us a general application and we&apos;ll keep you in mind for
-                future roles.
+                Send us a general application and we&apos;ll keep you in mind
+                for future roles.
               </p>
               <ApplyButton className={`${applyNowClass} mt-7`}>
                 Send a General Application
@@ -267,9 +326,12 @@ export function CareersOpenings({ jobs }: { jobs: JobSummary[] }) {
 
 export function CareersCta() {
   return (
-    <section aria-labelledby="careers-cta-heading" className="defer-paint pb-16 sm:pb-20 lg:[--defer-h:380px]">
+    <section
+      aria-labelledby="careers-cta-heading"
+      className="pb-16 defer-paint sm:pb-20 lg:[--defer-h:380px]"
+    >
       <div className={shell}>
-        <div className="reveal cta-mesh rounded-panel px-6 py-14 text-center shadow-[0_24px_60px_-30px_rgb(64_51_255/0.18)] sm:px-12 lg:rounded-[24px] lg:py-[84px]">
+        <div className="reveal rounded-panel cta-mesh px-6 py-14 text-center shadow-[0_24px_60px_-30px_rgb(64_51_255/0.18)] sm:px-12 lg:rounded-[24px] lg:py-[84px]">
           <p className="font-mono text-[14px] tracking-[0.08em] text-white/90 uppercase sm:text-[16px]">
             Grow with NexGen
           </p>

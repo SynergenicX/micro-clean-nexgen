@@ -7,7 +7,7 @@ export function PartnershipsOpportunities() {
     <section
       id="opportunities"
       aria-labelledby="opportunities-heading"
-      className="defer-paint scroll-mt-20 py-16 sm:py-20 lg:[--defer-h:620px]"
+      className="scroll-mt-20 py-16 defer-paint sm:py-20 lg:[--defer-h:620px]"
     >
       <div className={shell}>
         <div className="reveal text-center">

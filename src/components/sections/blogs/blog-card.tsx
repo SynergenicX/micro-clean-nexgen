@@ -6,9 +6,16 @@ import { ArrowUpRightIcon } from "@/components/ui/icons";
 
 /* Three columns inside the 1240px content column, so a card is ~397px wide and
    its image ~349px. Doubled for retina, that lands on the 750 candidate. */
-const CARD_SIZES = "(max-width: 639px) calc(100vw - 88px), (max-width: 1023px) calc(50vw - 60px), 350px";
+const CARD_SIZES =
+  "(max-width: 639px) calc(100vw - 88px), (max-width: 1023px) calc(50vw - 60px), 350px";
 
-export function BlogCard({ post, priority = false }: { post: BlogPost; priority?: boolean }) {
+export function BlogCard({
+  post,
+  priority = false,
+}: {
+  post: BlogPost;
+  priority?: boolean;
+}) {
   return (
     <article className="relative flex w-full flex-col rounded-panel border border-hairline bg-white p-6 shadow-[0_1px_2px_rgb(0_0_0/0.03)] transition-shadow duration-200 hover:shadow-[0_8px_24px_-12px_rgb(0_0_0/0.18)]">
       <div className="overflow-hidden rounded-card">
@@ -37,7 +44,9 @@ export function BlogCard({ post, priority = false }: { post: BlogPost; priority?
         <ArrowUpRightIcon className="mt-1 size-[22px] shrink-0 text-black-2" />
       </h3>
 
-      <p className="mt-3 text-[15px] leading-[22px] text-grey-3">{post.excerpt}</p>
+      <p className="mt-3 text-[15px] leading-[22px] text-grey-3">
+        {post.excerpt}
+      </p>
 
       {/* mt-auto pins the chip to the foot so cards in a row line up on it even
           when their titles wrap to different depths. */}

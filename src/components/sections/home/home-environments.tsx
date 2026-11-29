@@ -32,7 +32,10 @@ export function HomeEnvironments() {
       aria-labelledby="environments-heading"
       className="relative isolate overflow-clip bg-black-1 py-14 sm:py-20"
     >
-      <div className="grid-lines absolute inset-0 -z-10 opacity-80" aria-hidden />
+      <div
+        className="absolute inset-0 -z-10 grid-lines opacity-80"
+        aria-hidden
+      />
       <div
         aria-hidden
         className="absolute inset-x-0 top-0 -z-10 h-[520px] bg-[radial-gradient(60%_60%_at_50%_0%,rgb(88_194_0/0.14),transparent_70%)]"

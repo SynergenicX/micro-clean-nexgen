@@ -10,9 +10,9 @@ export function HomeProducts() {
     <section
       id="products"
       aria-labelledby="products-heading"
-      className="defer-paint relative isolate overflow-hidden bg-brand-deep py-14 sm:py-20 lg:[--defer-h:1000px]"
+      className="relative isolate overflow-hidden bg-brand-deep py-14 defer-paint sm:py-20 lg:[--defer-h:1000px]"
     >
-      <div className="grid-lines absolute inset-0 -z-10" aria-hidden />
+      <div className="absolute inset-0 -z-10 grid-lines" aria-hidden />
 
       <div className={shell}>
         <div className="reveal">
@@ -36,7 +36,9 @@ export function HomeProducts() {
             <li
               key={title}
               className={`reveal group rounded-panel bg-brand-deep-sunken p-5 ring-1 ring-white/5 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-28px_rgb(154_241_81/0.35)] hover:ring-brand-lime/20 sm:p-6 ${
-                i === 2 ? "md:col-span-2 md:mx-auto md:w-[calc(50%-0.75rem)] lg:col-span-1 lg:mx-0 lg:w-auto" : ""
+                i === 2
+                  ? "md:col-span-2 md:mx-auto md:w-[calc(50%-0.75rem)] lg:col-span-1 lg:mx-0 lg:w-auto"
+                  : ""
               }`}
             >
               <div className="overflow-hidden rounded-card">
@@ -55,7 +57,9 @@ export function HomeProducts() {
                 {badge}
               </p>
               <hr className="mt-4 border-white/15" />
-              <p className="mt-4 text-[16px] leading-[1.55] text-white">{use}</p>
+              <p className="mt-4 text-[16px] leading-[1.55] text-white">
+                {use}
+              </p>
               <p className="mt-3 text-[16px] leading-[1.55] text-white/80">
                 {body}
               </p>
@@ -64,10 +68,7 @@ export function HomeProducts() {
         </ul>
 
         <div className="mt-12 flex justify-center">
-          <ButtonLink
-            href="/what-we-do"
-            variant="lime"
-          >
+          <ButtonLink href="/what-we-do" variant="lime">
             Explore NexGen Robots
             <ChevronRightIcon className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </ButtonLink>

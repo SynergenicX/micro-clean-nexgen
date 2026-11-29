@@ -33,7 +33,7 @@ export function ClosingCta({
     <section
       id="contact"
       aria-labelledby={headingId}
-      className="defer-paint py-14 sm:py-20 lg:[--defer-h:420px]"
+      className="py-14 defer-paint sm:py-20 lg:[--defer-h:420px]"
     >
       <div className={shell}>
         <div

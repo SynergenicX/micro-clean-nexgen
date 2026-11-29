@@ -9,7 +9,7 @@ export function AboutVision() {
     <section
       id="our-vision"
       aria-labelledby="vision-heading"
-      className="defer-paint pb-14 sm:pb-20 lg:[--defer-h:720px]"
+      className="pb-14 defer-paint sm:pb-20 lg:[--defer-h:720px]"
     >
       <div className={shell}>
         <div className="reveal text-center">

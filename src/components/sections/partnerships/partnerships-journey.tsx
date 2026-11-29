@@ -7,7 +7,7 @@ export function PartnershipsJourney() {
     <section
       id="growth-journey"
       aria-labelledby="journey-heading"
-      className="defer-paint bg-surface-alt py-16 sm:py-20 lg:[--defer-h:580px]"
+      className="bg-surface-alt py-16 defer-paint sm:py-20 lg:[--defer-h:580px]"
     >
       <div className={shell}>
         <div className="reveal text-center">
@@ -19,8 +19,8 @@ export function PartnershipsJourney() {
             From Pilots to Platform Scale
           </h2>
           <p className="mx-auto mt-6 max-w-[860px] text-[16px] leading-[1.6] text-grey-2 sm:text-[17px]">
-            NexGen’s roadmap moves from government validation towards
-            commercial launch, recurring revenue and regional expansion.
+            NexGen’s roadmap moves from government validation towards commercial
+            launch, recurring revenue and regional expansion.
           </p>
         </div>
 

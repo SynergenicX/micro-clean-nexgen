@@ -10,7 +10,7 @@ export function PartnershipsHero() {
       className="pt-8 sm:pt-12 lg:pt-20"
     >
       <div className={shell}>
-        <div className="grid-lines-light relative overflow-hidden rounded-panel bg-surface-panel px-5 py-12 text-center sm:px-12 sm:py-14 lg:py-[48px]">
+        <div className="relative overflow-hidden rounded-panel bg-surface-panel grid-lines-light px-5 py-12 text-center sm:px-12 sm:py-14 lg:py-[48px]">
           {/* Soft lime glow drifting behind the headline. */}
           <div
             aria-hidden
@@ -22,7 +22,7 @@ export function PartnershipsHero() {
 
             <h1
               id="partnerships-hero-heading"
-              className="mx-auto mt-7 max-w-[1140px] text-balance text-[32px] leading-[1.14] font-bold tracking-[-0.02em] text-grey-1 sm:text-[42px] lg:text-[50px]"
+              className="mx-auto mt-7 max-w-[1140px] text-[32px] leading-[1.14] font-bold tracking-[-0.02em] text-balance text-grey-1 sm:text-[42px] lg:text-[50px]"
             >
               Building the Future of Healthy Buildings Together
             </h1>
@@ -30,13 +30,13 @@ export function PartnershipsHero() {
             <div className="mx-auto mt-6 max-w-[700px] space-y-5 text-[16px] leading-[1.65] text-grey-2">
               <p>
                 NexGen Robotics is advancing autonomous hygiene through
-                government pilots, strategic relationships and opportunities
-                for commercial deployment.
+                government pilots, strategic relationships and opportunities for
+                commercial deployment.
               </p>
               <p>
-                Our focus is on bringing intelligent cleaning, steam
-                technology, air quality and sustainable facility operations into
-                real-world buildings.
+                Our focus is on bringing intelligent cleaning, steam technology,
+                air quality and sustainable facility operations into real-world
+                buildings.
               </p>
             </div>
 

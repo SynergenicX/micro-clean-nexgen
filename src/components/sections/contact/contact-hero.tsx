@@ -3,9 +3,12 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 
 export function ContactHero() {
   return (
-    <section aria-labelledby="contact-hero-heading" className="pt-8 sm:pt-12 lg:pt-20">
+    <section
+      aria-labelledby="contact-hero-heading"
+      className="pt-8 sm:pt-12 lg:pt-20"
+    >
       <div className={shell}>
-        <div className="grid-lines-light relative overflow-hidden rounded-panel bg-surface-panel px-5 py-12 text-center sm:px-12 sm:py-14 lg:pt-[48px] lg:pb-[84px]">
+        <div className="relative overflow-hidden rounded-panel bg-surface-panel grid-lines-light px-5 py-12 text-center sm:px-12 sm:py-14 lg:pt-[48px] lg:pb-[84px]">
           <div
             aria-hidden
             className="drift pointer-events-none absolute -top-24 left-1/2 h-64 w-[60%] -translate-x-1/2 rounded-full bg-brand-lime/10 blur-3xl"

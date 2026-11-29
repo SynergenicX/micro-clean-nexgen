@@ -9,9 +9,7 @@
  */
 
 export type LegalBlock =
-  | string
-  | { type: "contact" }
-  | { type: "email"; email: string };
+  string | { type: "contact" } | { type: "email"; email: string };
 
 export type LegalSection = { id: string; title: string; blocks: LegalBlock[] };
 
@@ -23,11 +21,15 @@ export type LegalDocument = {
   sections: LegalSection[];
 };
 
-export const LEGAL_EMAIL = "info@microcleannexgen.com";
+const LEGAL_EMAIL = "info@microcleannexgen.com";
 
 export const legalEntity = {
   company: ["Micro Clean NexGen Limited", "Operating as NexGen Robotics"],
-  address: ["Flat C, 7/F, Tsuen Tung Factory Building", "38–40 Chai Wan Kok Street", "Tsuen Wan, Hong Kong"],
+  address: [
+    "Flat C, 7/F, Tsuen Tung Factory Building",
+    "38–40 Chai Wan Kok Street",
+    "Tsuen Wan, Hong Kong",
+  ],
   email: LEGAL_EMAIL,
 };
 
@@ -239,7 +241,10 @@ export const termsAndConditions: LegalDocument = {
     {
       id: "contact-us",
       title: "Contact Us",
-      blocks: ["For questions about these Terms & Conditions, please contact:", { type: "contact" }],
+      blocks: [
+        "For questions about these Terms & Conditions, please contact:",
+        { type: "contact" },
+      ],
     },
   ],
 };

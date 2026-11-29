@@ -1,7 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { type ReactNode, useCallback, useEffect, useId, useRef, useState } from "react";
+import {
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 import {
   CONSENT_CATEGORIES,
   type ConsentCategory,
@@ -27,11 +34,11 @@ export function ConsentManager() {
   const consent = useConsent();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
-  const [draft, setDraft] = useState<Record<ConsentCategory, boolean>>(() =>
-    Object.fromEntries(CONSENT_CATEGORIES.map(({ key }) => [key, false])) as Record<
-      ConsentCategory,
-      boolean
-    >,
+  const [draft, setDraft] = useState<Record<ConsentCategory, boolean>>(
+    () =>
+      Object.fromEntries(
+        CONSENT_CATEGORIES.map(({ key }) => [key, false]),
+      ) as Record<ConsentCategory, boolean>,
   );
 
   const openSettings = useCallback(() => {
@@ -39,10 +46,9 @@ export function ConsentManager() {
     if (!dialog || dialog.open) return;
     const current = getConsent();
     setDraft(
-      Object.fromEntries(CONSENT_CATEGORIES.map(({ key }) => [key, current[key]])) as Record<
-        ConsentCategory,
-        boolean
-      >,
+      Object.fromEntries(
+        CONSENT_CATEGORIES.map(({ key }) => [key, current[key]]),
+      ) as Record<ConsentCategory, boolean>,
     );
     openerRef.current = document.activeElement as HTMLElement | null;
     const gap = window.innerWidth - document.documentElement.clientWidth;
@@ -86,23 +92,40 @@ export function ConsentManager() {
             <div className="flex items-start gap-3.5">
               <CookieIcon className="size-11 shrink-0" />
               <div>
-                <h2 className="text-[17px] font-semibold text-brand-primary">{banner.title}</h2>
+                <h2 className="text-[17px] font-semibold text-brand-primary">
+                  {banner.title}
+                </h2>
                 <p className="mt-1.5 text-[14px] leading-[1.55] text-grey-2">
                   {banner.body}{" "}
-                  <Link href={modal.cookieHref} className="text-accent-green underline underline-offset-2">
+                  <Link
+                    href={modal.cookieHref}
+                    className="text-accent-green underline underline-offset-2"
+                  >
                     {modal.cookieLabel}
                   </Link>
                 </p>
               </div>
             </div>
             <div className="mt-5 grid grid-cols-2 gap-2.5">
-              <button type="button" onClick={rejectOptional} className={`${btnOutline} col-span-1`}>
+              <button
+                type="button"
+                onClick={rejectOptional}
+                className={`${btnOutline} col-span-1`}
+              >
                 {banner.reject}
               </button>
-              <button type="button" onClick={openSettings} className={`${btnOutline} col-span-1`}>
+              <button
+                type="button"
+                onClick={openSettings}
+                className={`${btnOutline} col-span-1`}
+              >
                 {banner.customise}
               </button>
-              <button type="button" onClick={acceptAll} className={`${btnLime} col-span-2`}>
+              <button
+                type="button"
+                onClick={acceptAll}
+                className={`${btnLime} col-span-2`}
+              >
                 {banner.accept}
               </button>
             </div>
@@ -127,10 +150,16 @@ export function ConsentManager() {
               <p className="text-[13px] font-semibold tracking-[0.12em] text-brand-green uppercase">
                 {modal.eyebrow}
               </p>
-              <h2 id="cookie-title" className="mt-1.5 text-[22px] leading-tight font-semibold text-brand-primary sm:text-[26px]">
+              <h2
+                id="cookie-title"
+                className="mt-1.5 text-[22px] leading-tight font-semibold text-brand-primary sm:text-[26px]"
+              >
                 {modal.title}
               </h2>
-              <p id="cookie-body" className="mt-2.5 text-[15px] leading-[1.55] text-grey-2 sm:text-[16px]">
+              <p
+                id="cookie-body"
+                className="mt-2.5 text-[15px] leading-[1.55] text-grey-2 sm:text-[16px]"
+              >
                 {modal.body}
               </p>
             </div>
@@ -140,7 +169,15 @@ export function ConsentManager() {
               aria-label="Close cookie settings"
               className="-mt-1 -mr-2 grid size-10 shrink-0 place-items-center rounded-full text-grey-2 transition-colors hover:bg-surface-muted hover:text-black-2"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden className="size-6">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                aria-hidden
+                className="size-6"
+              >
                 <path d="M6 6l12 12M18 6 6 18" />
               </svg>
             </button>
@@ -156,13 +193,25 @@ export function ConsentManager() {
               control={
                 <span className="flex items-center gap-3">
                   <span className="hidden items-center gap-1.5 text-[15px] text-accent-green sm:flex">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" aria-hidden className="size-4">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={1.8}
+                      strokeLinecap="round"
+                      aria-hidden
+                      className="size-4"
+                    >
                       <rect x="5" y="10.5" width="14" height="10" rx="2" />
                       <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" />
                     </svg>
                     {modal.essentialState}
                   </span>
-                  <Switch checked disabled label={`${modal.essentialTitle}: ${modal.essentialState}`} />
+                  <Switch
+                    checked
+                    disabled
+                    label={`${modal.essentialTitle}: ${modal.essentialState}`}
+                  />
                 </span>
               }
             />
@@ -177,7 +226,9 @@ export function ConsentManager() {
                   <Switch
                     checked={draft[key]}
                     label={title}
-                    onChange={(value) => setDraft((d) => ({ ...d, [key]: value }))}
+                    onChange={(value) =>
+                      setDraft((d) => ({ ...d, [key]: value }))
+                    }
                   />
                 }
               />
@@ -185,24 +236,44 @@ export function ConsentManager() {
           </div>
 
           <div className="mt-6 flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">
-            <button type="button" onClick={() => choose(rejectOptional)} className={btnOutline}>
+            <button
+              type="button"
+              onClick={() => choose(rejectOptional)}
+              className={btnOutline}
+            >
               {modal.reject}
             </button>
-            <button type="button" onClick={() => choose(() => setConsent(draft))} className={btnDark}>
+            <button
+              type="button"
+              onClick={() => choose(() => setConsent(draft))}
+              className={btnDark}
+            >
               {modal.save}
             </button>
-            <button type="button" onClick={() => choose(acceptAll)} className={btnLime}>
+            <button
+              type="button"
+              onClick={() => choose(acceptAll)}
+              className={btnLime}
+            >
               {modal.accept}
             </button>
           </div>
 
           <hr className="mt-7 border-grey-5" />
           <p className="mt-5 flex items-center gap-3 text-[15px]">
-            <Link href={modal.privacyHref} onClick={close} className="font-medium text-brand-primary underline underline-offset-2 hover:text-accent-green">
+            <Link
+              href={modal.privacyHref}
+              onClick={close}
+              className="font-medium text-brand-primary underline underline-offset-2 hover:text-accent-green"
+            >
               {modal.privacyLabel}
             </Link>
             <span aria-hidden className="size-1 rounded-full bg-grey-4" />
-            <Link href={modal.cookieHref} onClick={close} className="font-medium text-brand-primary underline underline-offset-2 hover:text-accent-green">
+            <Link
+              href={modal.cookieHref}
+              onClick={close}
+              className="font-medium text-brand-primary underline underline-offset-2 hover:text-accent-green"
+            >
               {modal.cookieLabel}
             </Link>
           </p>
@@ -242,14 +313,23 @@ function Category({
     >
       <div className="flex items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-2.5">
-          <h3 id={id} className="text-[17px] font-semibold text-black-1 sm:text-[19px]">
+          <h3
+            id={id}
+            className="text-[17px] font-semibold text-black-1 sm:text-[19px]"
+          >
             {title}
           </h3>
-          <span className={`rounded-full px-2.5 py-0.5 text-[12px] font-medium ${badgeClass}`}>{badge}</span>
+          <span
+            className={`rounded-full px-2.5 py-0.5 text-[12px] font-medium ${badgeClass}`}
+          >
+            {badge}
+          </span>
         </div>
         {control}
       </div>
-      <p className="mt-2.5 text-[14px] leading-[1.6] text-grey-2 sm:text-[15px]">{body}</p>
+      <p className="mt-2.5 text-[14px] leading-[1.6] text-grey-2 sm:text-[15px]">
+        {body}
+      </p>
     </div>
   );
 }
@@ -274,7 +354,11 @@ function Switch({
       disabled={disabled}
       onClick={() => onChange?.(!checked)}
       className={`relative h-7 w-12 shrink-0 rounded-full transition-colors duration-200 disabled:cursor-not-allowed ${
-        checked ? (disabled ? "bg-[#b5e48c]" : "bg-brand-green") : "bg-[#d9d9d9]"
+        checked
+          ? disabled
+            ? "bg-[#b5e48c]"
+            : "bg-brand-green"
+          : "bg-[#d9d9d9]"
       }`}
     >
       <span
@@ -289,8 +373,19 @@ function Switch({
 
 function CookieIcon({ className }: { className: string }) {
   return (
-    <span aria-hidden className={`grid place-items-center rounded-[12px] bg-[#effff2] text-brand-green ${className}`}>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" className="size-[55%]">
+    <span
+      aria-hidden
+      className={`grid place-items-center rounded-[12px] bg-[#effff2] text-brand-green ${className}`}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.7}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="size-[55%]"
+      >
         <path d="M20.5 12.5A8.5 8.5 0 1 1 11.5 3.5a3 3 0 0 0 4 3.5 3 3 0 0 0 3.5 4 3 3 0 0 0 1.5 1.5Z" />
         <circle cx="8.5" cy="10" r=".9" fill="currentColor" />
         <circle cx="10.5" cy="15.5" r=".9" fill="currentColor" />

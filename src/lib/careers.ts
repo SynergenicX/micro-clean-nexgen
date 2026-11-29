@@ -87,7 +87,10 @@ function strList(file: string, raw: Raw, key: string, required: boolean) {
     (required && value.length === 0) ||
     value.some((item) => typeof item !== "string" || item.trim() === "")
   ) {
-    fail(file, `"${key}" must be ${required ? "a non-empty" : "an"} array of strings`);
+    fail(
+      file,
+      `"${key}" must be ${required ? "a non-empty" : "an"} array of strings`,
+    );
   }
   return (value as string[]).map((item) => item.trim());
 }
@@ -110,10 +113,16 @@ function parseJob(file: string, source: string): Job {
   const slug =
     typeof raw.slug === "string" ? raw.slug : file.replace(/\.json$/, "");
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
-    fail(file, `slug "${slug}" must be lowercase words separated by single hyphens`);
+    fail(
+      file,
+      `slug "${slug}" must be lowercase words separated by single hyphens`,
+    );
   }
   if (RESERVED_SLUGS.has(slug)) {
-    fail(file, `slug "${slug}" is reserved by a /careers route — rename the file`);
+    fail(
+      file,
+      `slug "${slug}" is reserved by a /careers route — rename the file`,
+    );
   }
 
   const status = raw.status ?? "open";
@@ -133,11 +142,17 @@ function parseJob(file: string, source: string): Job {
           typeof (r as Raw).text !== "string",
       ))
   ) {
-    fail(file, `"responsibilities" must be an array of { "title", "text" } objects`);
+    fail(
+      file,
+      `"responsibilities" must be an array of { "title", "text" } objects`,
+    );
   }
 
   const order = raw.order;
-  if (order !== undefined && (typeof order !== "number" || !Number.isFinite(order))) {
+  if (
+    order !== undefined &&
+    (typeof order !== "number" || !Number.isFinite(order))
+  ) {
     fail(file, `"order" must be a number`);
   }
 
@@ -175,7 +190,7 @@ function parseJob(file: string, source: string): Job {
 let cache: Job[] | null = null;
 
 /** Every job file, by `order` then newest first. Throws at build time on any invalid file. */
-export function getAllJobs(): Job[] {
+function getAllJobs(): Job[] {
   if (cache) return cache;
   let files: string[] = [];
   try {
@@ -188,12 +203,14 @@ export function getAllJobs(): Job[] {
   );
   const seen = new Set<string>();
   for (const job of jobs) {
-    if (seen.has(job.slug)) throw new Error(`content/careers: duplicate slug "${job.slug}"`);
+    if (seen.has(job.slug))
+      throw new Error(`content/careers: duplicate slug "${job.slug}"`);
     seen.add(job.slug);
   }
   cache = jobs.sort(
     (a, b) =>
-      (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER) ||
+      (a.order ?? Number.MAX_SAFE_INTEGER) -
+        (b.order ?? Number.MAX_SAFE_INTEGER) ||
       b.postedAt.localeCompare(a.postedAt) ||
       a.title.localeCompare(b.title),
   );
@@ -234,6 +251,26 @@ export type JobSummary = Pick<
 >;
 
 export function toSummary(job: Job): JobSummary {
-  const { slug, title, category, status, workplace, employmentType, summary, focusAreas, idealProfile } = job;
-  return { slug, title, category, status, workplace, employmentType, summary, focusAreas, idealProfile };
+  const {
+    slug,
+    title,
+    category,
+    status,
+    workplace,
+    employmentType,
+    summary,
+    focusAreas,
+    idealProfile,
+  } = job;
+  return {
+    slug,
+    title,
+    category,
+    status,
+    workplace,
+    employmentType,
+    summary,
+    focusAreas,
+    idealProfile,
+  };
 }

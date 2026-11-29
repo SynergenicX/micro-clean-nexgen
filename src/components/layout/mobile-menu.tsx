@@ -54,7 +54,10 @@ export function MobileMenu() {
         >
           <ul className="flex flex-col px-5 py-2 sm:px-8">
             {navigation.map(({ label, href }) => (
-              <li key={label} className="border-b border-hairline last:border-0">
+              <li
+                key={label}
+                className="border-b border-hairline last:border-0"
+              >
                 <Link
                   href={href}
                   onClick={() => setOpen(false)}

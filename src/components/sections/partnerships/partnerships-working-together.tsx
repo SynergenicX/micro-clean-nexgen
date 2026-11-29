@@ -14,7 +14,7 @@ export function PartnershipsWorkingTogether() {
     <section
       id="working-together"
       aria-labelledby="working-together-heading"
-      className="defer-paint py-16 sm:py-20 lg:pt-[120px] lg:[--defer-h:880px]"
+      className="py-16 defer-paint sm:py-20 lg:pt-[120px] lg:[--defer-h:880px]"
     >
       <div className={shell}>
         <div className="reveal text-center">

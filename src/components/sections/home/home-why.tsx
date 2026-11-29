@@ -7,7 +7,7 @@ export function HomeWhy() {
     <section
       id="why-nexgen"
       aria-labelledby="why-heading"
-      className="defer-paint py-14 sm:py-20 lg:[--defer-h:640px]"
+      className="py-14 defer-paint sm:py-20 lg:[--defer-h:640px]"
     >
       <div className={shell}>
         <div className="reveal">

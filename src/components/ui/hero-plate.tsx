@@ -37,7 +37,7 @@ export function HeroPlate({
         <div className="relative isolate overflow-hidden rounded-panel bg-surface-panel px-5 py-14 text-center sm:px-12 lg:py-[48px] lg:pb-[72px]">
           <div
             aria-hidden
-            className="grid-lines-light absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black_45%,transparent_95%)]"
+            className="absolute inset-0 -z-10 grid-lines-light [mask-image:linear-gradient(to_bottom,black_45%,transparent_95%)]"
           />
           <div aria-hidden className="absolute inset-0 -z-10">
             {dots.map((d) => (

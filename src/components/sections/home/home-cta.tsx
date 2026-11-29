@@ -7,10 +7,10 @@ export function HomeCta() {
     <section
       id="contact"
       aria-labelledby="cta-heading"
-      className="defer-paint py-14 sm:py-20 lg:[--defer-h:390px]"
+      className="py-14 defer-paint sm:py-20 lg:[--defer-h:390px]"
     >
       <div className={shell}>
-        <div className="reveal cta-mesh rounded-panel px-6 py-14 text-center shadow-[0_24px_60px_-30px_rgb(64_51_255/0.18)] sm:px-12 lg:py-[84px]">
+        <div className="reveal rounded-panel cta-mesh px-6 py-14 text-center shadow-[0_24px_60px_-30px_rgb(64_51_255/0.18)] sm:px-12 lg:py-[84px]">
           <h2
             id="cta-heading"
             className="text-[32px] leading-[1.12] font-medium tracking-[-0.02em] text-white sm:text-[44px] lg:text-[60px]"

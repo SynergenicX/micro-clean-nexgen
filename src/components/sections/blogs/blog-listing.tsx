@@ -16,7 +16,11 @@ export function BlogListing({ page }: { page: number }) {
       <main id="main" className="flex-1">
         <BlogHero />
         {featured && <BlogFeatured post={featured} />}
-        <BlogGrid posts={getPage(page)} page={page} pageCount={getPageCount()} />
+        <BlogGrid
+          posts={getPage(page)}
+          page={page}
+          pageCount={getPageCount()}
+        />
         <BlogNewsletter />
       </main>
       <SiteFooter />

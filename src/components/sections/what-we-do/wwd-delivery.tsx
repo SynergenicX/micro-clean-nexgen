@@ -7,7 +7,7 @@ export function WwdDelivery() {
     <section
       id="delivery-model"
       aria-labelledby="delivery-heading"
-      className="defer-paint bg-surface-mint py-14 sm:py-20 lg:[--defer-h:600px]"
+      className="bg-surface-mint py-14 defer-paint sm:py-20 lg:[--defer-h:600px]"
     >
       <div className={shell}>
         <div className="reveal text-center">
@@ -19,8 +19,8 @@ export function WwdDelivery() {
             Flexible Solutions for Modern Facilities
           </h2>
           <p className="mx-auto mt-5 max-w-[900px] text-[16px] leading-[1.6] text-grey-2 sm:text-[18px]">
-            NexGen&apos;s business model combines equipment sales with
-            recurring services and building intelligence software.
+            NexGen&apos;s business model combines equipment sales with recurring
+            services and building intelligence software.
           </p>
         </div>
 

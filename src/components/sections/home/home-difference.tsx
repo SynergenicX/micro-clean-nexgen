@@ -25,7 +25,13 @@ const pulseDelays = ["0s", "0.8s", "1.6s", "2.4s"];
 const RING_TEXT = "AUTONOMOUS HYGIENE FOR HEALTHY BUILDINGS • ";
 
 /** `ringId` must be unique per instance: the hub renders once per layout. */
-function Hub({ ringId, className = "" }: { ringId: string; className?: string }) {
+function Hub({
+  ringId,
+  className = "",
+}: {
+  ringId: string;
+  className?: string;
+}) {
   return (
     <div className={`relative ${className}`}>
       <span
@@ -77,7 +83,7 @@ export function HomeDifference() {
     <section
       id="nexgen-difference"
       aria-labelledby="difference-heading"
-      className="defer-paint overflow-hidden py-14 sm:py-20 lg:[--defer-h:780px]"
+      className="overflow-hidden py-14 defer-paint sm:py-20 lg:[--defer-h:780px]"
     >
       <div className={shell}>
         <div className="text-center">
@@ -172,7 +178,10 @@ export function HomeDifference() {
                 />
               ))}
             </svg>
-            <Hub ringId="hub-ring-lg" className="absolute top-[203px] left-1/2 size-[274px] -translate-x-1/2 -translate-y-1/2" />
+            <Hub
+              ringId="hub-ring-lg"
+              className="absolute top-[203px] left-1/2 size-[274px] -translate-x-1/2 -translate-y-1/2"
+            />
           </div>
 
           {/* Mobile / tablet: one live line down into the hub. */}
@@ -192,7 +201,10 @@ export function HomeDifference() {
                 className="wire-pulse"
               />
             </svg>
-            <Hub ringId="hub-ring-sm" className="size-[230px] sm:size-[260px]" />
+            <Hub
+              ringId="hub-ring-sm"
+              className="size-[230px] sm:size-[260px]"
+            />
           </div>
         </div>
       </div>

@@ -74,8 +74,7 @@ export const steambots = [
   {
     code: "01 / Steam + HEPA",
     title: "SteamBot Property",
-    tagline:
-      "Autonomous hygiene for large commercial and public environments.",
+    tagline: "Autonomous hygiene for large commercial and public environments.",
     features: [
       "Steam cleaning",
       "HEPA-based filtration",

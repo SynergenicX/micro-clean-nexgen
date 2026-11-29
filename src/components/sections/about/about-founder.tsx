@@ -6,7 +6,12 @@ import { SectionHeading } from "@/components/ui/section-heading";
 
 function QuoteMark({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 42 30" fill="currentColor" aria-hidden className={className}>
+    <svg
+      viewBox="0 0 42 30"
+      fill="currentColor"
+      aria-hidden
+      className={className}
+    >
       <path d="M0 30V16.6C0 11.6 1.2 7.6 3.7 4.6 6.2 1.5 9.9 0 14.8 0v6.6c-2.4 0-4.2.7-5.4 2-1.2 1.4-1.8 3.3-1.8 5.8H16V30H0Zm26 0V16.6c0-5 1.2-9 3.7-12C32.2 1.5 35.9 0 40.8 0v6.6c-2.4 0-4.2.7-5.4 2-1.2 1.4-1.8 3.3-1.8 5.8H42V30H26Z" />
     </svg>
   );
@@ -17,9 +22,9 @@ export function AboutFounder() {
     <section
       id="founder"
       aria-labelledby="founder-heading"
-      className="defer-paint relative isolate overflow-hidden bg-brand-deep py-14 sm:py-20 lg:[--defer-h:760px]"
+      className="relative isolate overflow-hidden bg-brand-deep py-14 defer-paint sm:py-20 lg:[--defer-h:760px]"
     >
-      <div className="grid-lines absolute inset-0 -z-10" aria-hidden />
+      <div className="absolute inset-0 -z-10 grid-lines" aria-hidden />
 
       <div className={shell}>
         <div className="reveal">

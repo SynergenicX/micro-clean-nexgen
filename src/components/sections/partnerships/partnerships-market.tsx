@@ -49,9 +49,9 @@ export function PartnershipsMarket() {
     <section
       id="market-validation"
       aria-labelledby="market-heading"
-      className="defer-paint relative isolate overflow-hidden bg-brand-deep py-16 sm:py-20 lg:[--defer-h:1100px]"
+      className="relative isolate overflow-hidden bg-brand-deep py-16 defer-paint sm:py-20 lg:[--defer-h:1100px]"
     >
-      <div className="grid-lines absolute inset-0 -z-10" aria-hidden />
+      <div className="absolute inset-0 -z-10 grid-lines" aria-hidden />
 
       <div className={shell}>
         <div className="reveal">
@@ -63,8 +63,8 @@ export function PartnershipsMarket() {
           >
             <p className="mx-auto mt-6 max-w-[800px] text-[16px] leading-[1.65] text-white/90 sm:text-[17px]">
               NexGen is progressing through government validation, commercial
-              deployment commitments and international partnerships as it
-              moves toward wider market adoption.
+              deployment commitments and international partnerships as it moves
+              toward wider market adoption.
             </p>
           </SectionHeading>
         </div>
@@ -100,7 +100,7 @@ export function PartnershipsMarket() {
                     src={src}
                     alt={alt}
                     sizes="(max-width: 639px) 40vw, 290px"
-                    className="h-[52px] w-auto max-w-full object-contain transition-transform sm:h-[68px] duration-500 group-hover:scale-[1.04]"
+                    className="h-[52px] w-auto max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.04] sm:h-[68px]"
                   />
                 </li>
               ))}

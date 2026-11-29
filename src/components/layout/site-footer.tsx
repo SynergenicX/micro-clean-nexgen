@@ -19,11 +19,15 @@ function LinkedInIcon(props: SVGProps<SVGSVGElement>) {
 
 export function SiteFooter() {
   return (
-    <footer className="defer-paint bg-surface-alt pt-14 pb-8 lg:[--defer-h:420px]">
+    <footer className="bg-surface-alt pt-14 pb-8 defer-paint lg:[--defer-h:420px]">
       <div className={shell}>
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
           <div className="max-w-[520px]">
-            <Link href="/" aria-label="NexGen Robotics — home" className="inline-block">
+            <Link
+              href="/"
+              aria-label="NexGen Robotics — home"
+              className="inline-block"
+            >
               <Image
                 src={brand.lockup}
                 alt=""
@@ -32,7 +36,8 @@ export function SiteFooter() {
               />
             </Link>
             <p className="mt-4 text-[15px] leading-[24px] text-grey-2">
-              Autonomous hygiene infrastructure for healthier, smarter buildings.
+              Autonomous hygiene infrastructure for healthier, smarter
+              buildings.
             </p>
 
             <p className="mt-7 text-[15px] leading-[24px] text-grey-2">

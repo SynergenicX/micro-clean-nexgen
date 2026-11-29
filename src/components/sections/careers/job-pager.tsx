@@ -23,7 +23,9 @@ export function JobPager({
     setPage(next);
     const list = listRef.current;
     if (!list) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     const top = list.getBoundingClientRect().top + window.scrollY - 110;
     window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
     list.focus({ preventScroll: true });
@@ -51,7 +53,10 @@ export function JobPager({
       </div>
 
       {pages > 1 && (
-        <nav aria-label="Job listings pages" className="mt-10 flex items-center justify-center gap-8 sm:gap-10">
+        <nav
+          aria-label="Job listings pages"
+          className="mt-10 flex items-center justify-center gap-8 sm:gap-10"
+        >
           <button
             type="button"
             onClick={() => go(page - 1)}
@@ -61,9 +66,15 @@ export function JobPager({
           >
             <Arrow className="size-5 rotate-180" />
           </button>
-          <p id={statusId} aria-live="polite" className="text-[18px] text-grey-3 tabular-nums">
+          <p
+            id={statusId}
+            aria-live="polite"
+            className="text-[18px] text-grey-3 tabular-nums"
+          >
             <span className="sr-only">Page </span>
-            <span className="font-semibold text-black-1 underline underline-offset-4">{pad(page + 1)}</span>
+            <span className="font-semibold text-black-1 underline underline-offset-4">
+              {pad(page + 1)}
+            </span>
             <span aria-hidden>/</span>
             <span className="sr-only"> of </span>
             {pad(pages)}
@@ -85,7 +96,16 @@ export function JobPager({
 
 function Arrow({ className }: { className: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      className={className}
+    >
       <path d="M4 12h15m-6-6 6 6-6 6" />
     </svg>
   );

@@ -44,8 +44,8 @@ export function HomeHero() {
 
             <p className="reveal mt-6 max-w-[580px] text-[17px] leading-[1.5] text-grey-2 sm:text-[18px]">
               NexGen Robotics develops autonomous hygiene systems that combine
-              intelligent cleaning, steam technology, air-quality management
-              and connected building intelligence.
+              intelligent cleaning, steam technology, air-quality management and
+              connected building intelligence.
             </p>
 
             <div className="reveal mt-8 flex flex-wrap gap-3">
@@ -92,7 +92,10 @@ export function HomeHero() {
 
       {/* The four-up feature band. */}
       <div className="relative isolate overflow-hidden bg-brand-primary py-10 lg:py-10">
-        <div className="grid-lines absolute inset-0 -z-10 opacity-70" aria-hidden />
+        <div
+          className="absolute inset-0 -z-10 grid-lines opacity-70"
+          aria-hidden
+        />
         <div aria-hidden className="absolute inset-0 -z-10">
           {dots.map((d) => (
             <span
@@ -109,19 +112,16 @@ export function HomeHero() {
           ))}
         </div>
 
-        <ul className={`${shell} grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6`}>
+        <ul
+          className={`${shell} grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6`}
+        >
           {heroFeatures.map(({ title, body, icon }) => (
             <li
               key={title}
               className="reveal group flex flex-col items-center rounded-panel bg-white/[0.07] px-6 pt-5 pb-7 text-center ring-1 ring-white/[0.06] backdrop-blur-[2px] transition-[background-color,transform] duration-300 hover:-translate-y-1 hover:bg-white/[0.11]"
             >
               <span className="grid size-[60px] place-items-center rounded-[12px] bg-brand-lime ring-4 ring-brand-lime/35 transition-transform duration-300 group-hover:scale-105">
-                <Image
-                  src={icon}
-                  alt=""
-                  sizes="36px"
-                  className="h-9 w-auto"
-                />
+                <Image src={icon} alt="" sizes="36px" className="h-9 w-auto" />
               </span>
               <h2 className="mt-5 text-[20px] font-medium text-white sm:text-[21px]">
                 {title}

@@ -55,7 +55,8 @@ export const consentCopy = {
     essentialTitle: "Essential Cookies",
     essentialBadge: "Always Active",
     essentialState: "Always On",
-    essentialBody: "Required for core website functionality, security and basic site operation.",
+    essentialBody:
+      "Required for core website functionality, security and basic site operation.",
     optionalBadge: "Optional",
     reject: "Reject Optional",
     save: "Save Preferences",
@@ -81,18 +82,20 @@ export type ConsentState = Consent & {
   updatedAt?: string;
 };
 
-type Stored = { v: number; t: string } & Partial<Record<ConsentCategory, boolean>>;
+type Stored = { v: number; t: string } & Partial<
+  Record<ConsentCategory, boolean>
+>;
 
 const allOptional = (value: boolean) =>
-  Object.fromEntries(CONSENT_CATEGORIES.map(({ key }) => [key, value])) as Record<
-    ConsentCategory,
-    boolean
-  >;
+  Object.fromEntries(
+    CONSENT_CATEGORIES.map(({ key }) => [key, value]),
+  ) as Record<ConsentCategory, boolean>;
 
 function gpcEnabled() {
   return (
     typeof navigator !== "undefined" &&
-    (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true
+    (navigator as Navigator & { globalPrivacyControl?: boolean })
+      .globalPrivacyControl === true
   );
 }
 
@@ -118,8 +121,15 @@ function compute(): ConsentState {
   const stored = readCookie();
   if (stored) {
     const values = allOptional(false);
-    for (const { key } of CONSENT_CATEGORIES) values[key] = stored[key] === true;
-    return { essential: true, ...values, decided: true, source: "user", updatedAt: stored.t };
+    for (const { key } of CONSENT_CATEGORIES)
+      values[key] = stored[key] === true;
+    return {
+      essential: true,
+      ...values,
+      decided: true,
+      source: "user",
+      updatedAt: stored.t,
+    };
   }
   return {
     essential: true,
@@ -139,13 +149,19 @@ export function getConsent(): ConsentState {
 export function setConsent(choice: Partial<Record<ConsentCategory, boolean>>) {
   const values = allOptional(false);
   for (const { key } of CONSENT_CATEGORIES) values[key] = choice[key] === true;
-  const stored: Stored = { v: CONSENT_VERSION, t: new Date().toISOString(), ...values };
+  const stored: Stored = {
+    v: CONSENT_VERSION,
+    t: new Date().toISOString(),
+    ...values,
+  };
   const secure = location.protocol === "https:" ? "; Secure" : "";
   document.cookie = `${CONSENT_COOKIE}=${encodeURIComponent(JSON.stringify(stored))}; Max-Age=${
     MAX_AGE_DAYS * 86_400
   }; Path=/; SameSite=Lax${secure}`;
   snapshot = compute();
-  window.dispatchEvent(new CustomEvent<ConsentState>(CONSENT_EVENT, { detail: snapshot }));
+  window.dispatchEvent(
+    new CustomEvent<ConsentState>(CONSENT_EVENT, { detail: snapshot }),
+  );
 }
 
 export const acceptAll = () => setConsent(allOptional(true));
@@ -153,7 +169,8 @@ export const rejectOptional = () => setConsent(allOptional(false));
 
 /** Subscribe to changes; returns an unsubscribe function. */
 export function onConsentChange(listener: (consent: ConsentState) => void) {
-  const handler = (e: Event) => listener((e as CustomEvent<ConsentState>).detail);
+  const handler = (e: Event) =>
+    listener((e as CustomEvent<ConsentState>).detail);
   window.addEventListener(CONSENT_EVENT, handler);
   return () => window.removeEventListener(CONSENT_EVENT, handler);
 }

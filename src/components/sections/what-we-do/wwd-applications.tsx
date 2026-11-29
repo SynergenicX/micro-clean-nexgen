@@ -8,8 +8,7 @@ const iconPaths: Record<ApplicationIcon, string> = {
     "M17 11V3H7v4H3v14h8v-4h2v4h8V11h-4zM7 19H5v-2h2v2zm0-4H5v-2h2v2zm0-4H5V9h2v2zm4 4H9v-2h2v2zm0-4H9V9h2v2zm0-4H9V5h2v2zm4 8h-2v-2h2v2zm0-4h-2V9h2v2zm0-4h-2V5h2v2zm4 12h-2v-2h2v2zm0-4h-2v-2h2v2z",
   hospital:
     "M19 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 11h-4v4h-4v-4H6v-4h4V6h4v4h4v4z",
-  mall:
-    "M21.9 8.89 20.85 4.5A1.97 1.97 0 0 0 18.94 3H5.05c-.9 0-1.69.63-1.9 1.52L2.1 8.89c-.24 1.02-.02 2.06.62 2.88.08.11.19.19.28.29V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-6.94c.09-.09.2-.18.28-.28.64-.82.87-1.87.62-2.89zM5 19v-6.03c.08.01.15.03.23.03.87 0 1.66-.36 2.24-.95.6.6 1.4.95 2.31.95.87 0 1.65-.36 2.23-.93.59.57 1.39.93 2.29.93.84 0 1.64-.35 2.24-.95.58.59 1.37.95 2.24.95.08 0 .15-.02.23-.03V19H5zm4-1h6v-4H9v4z",
+  mall: "M21.9 8.89 20.85 4.5A1.97 1.97 0 0 0 18.94 3H5.05c-.9 0-1.69.63-1.9 1.52L2.1 8.89c-.24 1.02-.02 2.06.62 2.88.08.11.19.19.28.29V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-6.94c.09-.09.2-.18.28-.28.64-.82.87-1.87.62-2.89zM5 19v-6.03c.08.01.15.03.23.03.87 0 1.66-.36 2.24-.95.6.6 1.4.95 2.31.95.87 0 1.65-.36 2.23-.93.59.57 1.39.93 2.29.93.84 0 1.64-.35 2.24-.95.58.59 1.37.95 2.24.95.08 0 .15-.02.23-.03V19H5zm4-1h6v-4H9v4z",
   airport:
     "M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z",
   hotel:
@@ -27,9 +26,12 @@ export function WwdApplications() {
     <section
       id="applications"
       aria-labelledby="applications-heading"
-      className="defer-paint relative isolate overflow-hidden bg-black-1 py-14 sm:py-20 lg:[--defer-h:900px]"
+      className="relative isolate overflow-hidden bg-black-1 py-14 defer-paint sm:py-20 lg:[--defer-h:900px]"
     >
-      <div className="grid-lines absolute inset-0 -z-10 opacity-80" aria-hidden />
+      <div
+        className="absolute inset-0 -z-10 grid-lines opacity-80"
+        aria-hidden
+      />
       <div
         aria-hidden
         className="absolute inset-x-0 top-0 -z-10 h-[420px] bg-[radial-gradient(55%_60%_at_50%_0%,rgb(88_194_0/0.16),transparent_70%)]"
@@ -62,7 +64,7 @@ export function WwdApplications() {
                 viewBox="0 0 24 24"
                 fill="currentColor"
                 aria-hidden
-                className="size-8 text-brand-green sm:size-10 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:scale-110"
+                className="size-8 text-brand-green transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:scale-110 sm:size-10"
               >
                 <path d={iconPaths[icon]} />
               </svg>

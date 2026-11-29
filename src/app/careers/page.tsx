@@ -29,7 +29,9 @@ export default function CareersPage() {
     <>
       <SiteHeader activeHref="/careers" />
       <main id="main" className="flex-1">
-        <ApplyDialogProvider positions={jobs.map(({ slug, title }) => ({ slug, title }))}>
+        <ApplyDialogProvider
+          positions={jobs.map(({ slug, title }) => ({ slug, title }))}
+        >
           <CareersHero />
           <CareersWhy />
           <CareersOpenings jobs={jobs} />

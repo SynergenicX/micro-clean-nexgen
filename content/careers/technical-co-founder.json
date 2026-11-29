@@ -23,12 +23,30 @@
     "We are looking for a technically driven Co-Founder to help lead the development of our robotics platform, shape the engineering roadmap and contribute to the next stage of product innovation and commercial growth."
   ],
   "responsibilities": [
-    { "title": "Technical Leadership", "text": "Define the technology roadmap, architecture and engineering priorities." },
-    { "title": "Robotics Development", "text": "Lead the integration of navigation, sensors, embedded systems and autonomous operation." },
-    { "title": "AI & Software", "text": "Guide the development of intelligent control, edge computing and connected software." },
-    { "title": "Product Engineering", "text": "Support prototyping, testing, system integration and product reliability." },
-    { "title": "Team Development", "text": "Build and mentor engineering talent while collaborating with business leadership." },
-    { "title": "Commercialisation", "text": "Help transition robotics technology from validation and prototypes towards scalable deployments." }
+    {
+      "title": "Technical Leadership",
+      "text": "Define the technology roadmap, architecture and engineering priorities."
+    },
+    {
+      "title": "Robotics Development",
+      "text": "Lead the integration of navigation, sensors, embedded systems and autonomous operation."
+    },
+    {
+      "title": "AI & Software",
+      "text": "Guide the development of intelligent control, edge computing and connected software."
+    },
+    {
+      "title": "Product Engineering",
+      "text": "Support prototyping, testing, system integration and product reliability."
+    },
+    {
+      "title": "Team Development",
+      "text": "Build and mentor engineering talent while collaborating with business leadership."
+    },
+    {
+      "title": "Commercialisation",
+      "text": "Help transition robotics technology from validation and prototypes towards scalable deployments."
+    }
   ],
   "requirements": [
     "Strong background in robotics, computer engineering, mechatronics, embedded systems or a related field.",

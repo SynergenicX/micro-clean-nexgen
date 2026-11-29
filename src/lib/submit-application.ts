@@ -6,7 +6,7 @@
 
 export const CV_MAX_BYTES = 5 * 1024 * 1024;
 
-export const CV_TYPES = {
+const CV_TYPES = {
   pdf: "application/pdf",
   doc: "application/msword",
   docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
@@ -56,7 +56,7 @@ export const COUNTRIES = [
 /** Value of the position select when the applicant is not choosing a listed role. */
 export const GENERAL_APPLICATION = "general";
 
-export const FIELD_LIMITS = {
+const FIELD_LIMITS = {
   fullName: 120,
   email: 200,
   phone: 40,
@@ -91,7 +91,9 @@ function extension(name: string) {
   return dot === -1 ? "" : name.slice(dot + 1).toLowerCase();
 }
 
-export function validateCv(file: FileLike | null | undefined): string | undefined {
+export function validateCv(
+  file: FileLike | null | undefined,
+): string | undefined {
   if (!file || file.size === 0) return "Please attach your CV or résumé.";
   const ext = extension(file.name);
   if (!(ext in CV_TYPES)) return "Your CV must be a PDF, DOC or DOCX file.";
@@ -116,12 +118,14 @@ export function validateApplication(
   const position = v("position");
   if (!position) errors.position = "Choose the position you are applying for.";
   else if (position !== GENERAL_APPLICATION && !positions.includes(position)) {
-    errors.position = "This position is no longer open — please choose another.";
+    errors.position =
+      "This position is no longer open — please choose another.";
   }
 
   const fullName = v("fullName");
   if (fullName.length < 2) errors.fullName = "Enter your full name.";
-  else if (fullName.length > FIELD_LIMITS.fullName) errors.fullName = "That name is too long.";
+  else if (fullName.length > FIELD_LIMITS.fullName)
+    errors.fullName = "That name is too long.";
 
   const email = v("email");
   if (!EMAIL.test(email) || email.length > FIELD_LIMITS.email) {
@@ -129,7 +133,11 @@ export function validateApplication(
   }
 
   const phone = v("phone");
-  if (!PHONE.test(phone) || phone.replace(/\D/g, "").length < 6 || phone.length > FIELD_LIMITS.phone) {
+  if (
+    !PHONE.test(phone) ||
+    phone.replace(/\D/g, "").length < 6 ||
+    phone.length > FIELD_LIMITS.phone
+  ) {
     errors.phone = "Enter a valid phone number, including the country code.";
   }
 
@@ -142,12 +150,15 @@ export function validateApplication(
   if (profileUrl) {
     let ok = profileUrl.length <= FIELD_LIMITS.profileUrl;
     try {
-      const url = new URL(/^https?:\/\//i.test(profileUrl) ? profileUrl : `https://${profileUrl}`);
+      const url = new URL(
+        /^https?:\/\//i.test(profileUrl) ? profileUrl : `https://${profileUrl}`,
+      );
       ok &&= url.hostname.includes(".");
     } catch {
       ok = false;
     }
-    if (!ok) errors.profileUrl = "Enter a valid link, e.g. linkedin.com/in/your-name.";
+    if (!ok)
+      errors.profileUrl = "Enter a valid link, e.g. linkedin.com/in/your-name.";
   }
 
   if (!(EXPERIENCE_LEVELS as readonly string[]).includes(v("experience"))) {
@@ -169,16 +180,24 @@ export function validateApplication(
 }
 
 /** Posts the form to the same-origin route handler. Never throws. */
-export async function submitApplication(form: FormData): Promise<ApplicationResult> {
+export async function submitApplication(
+  form: FormData,
+): Promise<ApplicationResult> {
   try {
-    const response = await fetch("/careers/apply", { method: "POST", body: form });
-    const data = (await response.json().catch(() => null)) as ApplicationResult | null;
+    const response = await fetch("/careers/apply", {
+      method: "POST",
+      body: form,
+    });
+    const data = (await response
+      .json()
+      .catch(() => null)) as ApplicationResult | null;
     if (data && typeof data.ok === "boolean") return data;
     return { ok: false, message: "Something went wrong. Please try again." };
   } catch {
     return {
       ok: false,
-      message: "We couldn't reach the server. Check your connection and try again.",
+      message:
+        "We couldn't reach the server. Check your connection and try again.",
     };
   }
 }

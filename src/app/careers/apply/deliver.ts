@@ -32,7 +32,9 @@ export type Application = {
  *   • Or store the CV in private object storage and email a signed link.
  * Read credentials from environment variables, never from client code.
  */
-export async function deliverApplication(application: Application): Promise<boolean> {
+export async function deliverApplication(
+  application: Application,
+): Promise<boolean> {
   if (process.env.NODE_ENV === "development") {
     const { cv, ...rest } = application;
     console.info("[careers] application captured but not sent:", {

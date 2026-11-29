@@ -50,14 +50,14 @@ export type EnquiryTab = {
 
 /* -- Dropdown values (from the V2 Figma "Dropdown List" frames) ----------- */
 
-export const productOptions = [
+const productOptions = [
   "SteamBot Property",
   "SteamBot Health",
   "SteamBot Glass",
   "Not Sure / Need Recommendation",
 ] as const;
 
-export const environmentOptions = [
+const environmentOptions = [
   "Commercial Buildings & Offices",
   "Shopping Malls",
   "Healthcare Facilities",
@@ -70,7 +70,7 @@ export const environmentOptions = [
   "Others",
 ] as const;
 
-export const lookingForOptions = [
+const lookingForOptions = [
   "Product Information",
   "Product Recommendation",
   "Product Demonstration",
@@ -81,7 +81,7 @@ export const lookingForOptions = [
   "Other",
 ] as const;
 
-export const organisationTypeOptions = [
+const organisationTypeOptions = [
   "Government / Public-Sector Organisation",
   "Commercial Property / Facility Operator",
   "Healthcare Organisation",
@@ -93,7 +93,7 @@ export const organisationTypeOptions = [
   "Other",
 ] as const;
 
-export const partnershipInterestOptions = [
+const partnershipInterestOptions = [
   "Government / Institutional Pilot",
   "Commercial Deployment",
   "Technology Development",
@@ -103,7 +103,7 @@ export const partnershipInterestOptions = [
   "Other",
 ] as const;
 
-export const collaborationStageOptions = [
+const collaborationStageOptions = [
   "Initial Discussion",
   "Exploring Collaboration",
   "Pilot / Validation Planning",
@@ -117,7 +117,7 @@ export const collaborationStageOptions = [
  * Country / Region stays free text — a closed list is a dead end for anyone
  * outside it — but offers the markets NexGen works in as suggestions.
  */
-export const regionSuggestions = [
+const regionSuggestions = [
   "Hong Kong SAR",
   "Mainland China",
   "Macau SAR",
@@ -378,12 +378,21 @@ export function validateEnquiry(
 
     if (field.kind === "select" && !field.options.includes(value)) {
       errors[field.name] = "Please choose one of the listed options.";
-    } else if (field.kind === "text" && field.type === "email" && !EMAIL.test(value)) {
+    } else if (
+      field.kind === "text" &&
+      field.type === "email" &&
+      !EMAIL.test(value)
+    ) {
       errors[field.name] = "Please enter a valid email address.";
-    } else if (field.kind === "text" && field.type === "tel" && !PHONE.test(value)) {
+    } else if (
+      field.kind === "text" &&
+      field.type === "tel" &&
+      !PHONE.test(value)
+    ) {
       errors[field.name] = "Please enter a valid phone number.";
     } else if (field.kind === "textarea" && value.length < 10) {
-      errors[field.name] = "Please add a little more detail (at least 10 characters).";
+      errors[field.name] =
+        "Please add a little more detail (at least 10 characters).";
     } else {
       const max =
         field.kind === "textarea"
@@ -392,14 +401,17 @@ export function validateEnquiry(
             ? (field.maxLength ?? TEXT_MAX)
             : TEXT_MAX;
       if (value.length > max) {
-        errors[field.name] = `Please keep this under ${max.toLocaleString("en")} characters.`;
+        errors[field.name] =
+          `Please keep this under ${max.toLocaleString("en")} characters.`;
       }
     }
 
     values[field.name] = value;
   }
 
-  return Object.keys(errors).length ? { ok: false, errors } : { ok: true, values };
+  return Object.keys(errors).length
+    ? { ok: false, errors }
+    : { ok: true, values };
 }
 
 /* -- Ways to reach us ------------------------------------------------------ */

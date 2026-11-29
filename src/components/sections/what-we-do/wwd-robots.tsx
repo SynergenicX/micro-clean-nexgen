@@ -9,9 +9,9 @@ export function WwdRobots() {
     <section
       id="solutions"
       aria-labelledby="robots-heading"
-      className="defer-paint relative isolate scroll-mt-20 overflow-hidden bg-brand-deep py-14 sm:py-20 lg:[--defer-h:960px]"
+      className="relative isolate scroll-mt-20 overflow-hidden bg-brand-deep py-14 defer-paint sm:py-20 lg:[--defer-h:960px]"
     >
-      <div className="grid-lines absolute inset-0 -z-10" aria-hidden />
+      <div className="absolute inset-0 -z-10 grid-lines" aria-hidden />
 
       <div className={shell}>
         <div className="reveal">

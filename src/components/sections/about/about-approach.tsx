@@ -8,7 +8,7 @@ export function AboutApproach() {
     <section
       id="our-approach"
       aria-labelledby="approach-heading"
-      className="defer-paint py-14 sm:py-20 lg:[--defer-h:1260px]"
+      className="py-14 defer-paint sm:py-20 lg:[--defer-h:1260px]"
     >
       <div className={shell}>
         <div className="reveal text-center">
@@ -21,8 +21,8 @@ export function AboutApproach() {
           </h2>
           <p className="mx-auto mt-6 max-w-[880px] text-[16px] leading-[1.6] text-grey-2 sm:text-[18px]">
             NexGen integrates autonomous robotics, steam hygiene, air
-            purification and AI-powered intelligence into one connected
-            platform for healthier building operations.
+            purification and AI-powered intelligence into one connected platform
+            for healthier building operations.
           </p>
         </div>
 

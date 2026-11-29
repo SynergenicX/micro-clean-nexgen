@@ -23,7 +23,8 @@ export function LegalToc({ items }: { items: Item[] }) {
     const visible = new Map<string, boolean>();
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) visible.set(entry.target.id, entry.isIntersecting);
+        for (const entry of entries)
+          visible.set(entry.target.id, entry.isIntersecting);
         const first = sections.find((s) => visible.get(s.id));
         if (first) setActive(first.id);
       },
@@ -50,7 +51,11 @@ export function LegalToc({ items }: { items: Item[] }) {
                   : "text-grey-2 hover:bg-surface-muted hover:text-brand-primary"
               }`}
             >
-              <span className={`tabular-nums ${on ? "text-brand-lime" : "text-brand-green"}`}>{pad(i + 1)}</span>
+              <span
+                className={`tabular-nums ${on ? "text-brand-lime" : "text-brand-green"}`}
+              >
+                {pad(i + 1)}
+              </span>
               {title}
             </a>
           </li>
@@ -65,20 +70,29 @@ export function LegalToc({ items }: { items: Item[] }) {
         aria-label="On this page"
         className="sticky top-28 hidden max-h-[calc(100svh-140px)] overflow-y-auto overscroll-contain rounded-[20px] border border-grey-5 bg-white p-3 lg:block"
       >
-        <p className="px-3 pt-3 text-[14px] tracking-[0.06em] text-grey-3 uppercase">On this page</p>
+        <p className="px-3 pt-3 text-[14px] tracking-[0.06em] text-grey-3 uppercase">
+          On this page
+        </p>
         {list()}
       </nav>
 
       <details className="group rounded-[20px] border border-grey-5 bg-white p-3 lg:hidden">
         <summary className="flex cursor-pointer list-none items-center justify-between px-3 py-2 text-[14px] tracking-[0.06em] text-grey-3 uppercase [&::-webkit-details-marker]:hidden">
           On this page
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-5 transition-transform duration-200 group-open:rotate-180">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden
+            className="size-5 transition-transform duration-200 group-open:rotate-180"
+          >
             <path d="m6 9 6 6 6-6" />
           </svg>
         </summary>
-        <nav aria-label="On this page (compact)">
-          {list()}
-        </nav>
+        <nav aria-label="On this page (compact)">{list()}</nav>
       </details>
     </>
   );

@@ -34,7 +34,8 @@ function geometry(runway: HTMLElement, pin: HTMLElement) {
   };
 }
 
-const DESKTOP = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
+const DESKTOP =
+  "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
 
 export function ChallengeCarousel({ slides }: { slides: ChallengeSlide[] }) {
   const [active, setActive] = useState(0);
@@ -123,7 +124,7 @@ export function ChallengeCarousel({ slides }: { slides: ChallengeSlide[] }) {
           <div
             role="tablist"
             aria-label="Building challenges"
-            className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 lg:flex-col lg:gap-[18px]"
+            className="-mx-5 flex [scrollbar-width:none] gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 lg:flex-col lg:gap-[18px]"
           >
             {slides.map(({ label }, i) => {
               const on = i === active;
@@ -166,9 +167,7 @@ export function ChallengeCarousel({ slides }: { slides: ChallengeSlide[] }) {
 
           {/* Stage. From lg up every slide is stacked in the same spot and
               offset by its distance from the active one. */}
-          <ul
-            className="mt-8 lg:relative lg:mt-0 lg:h-(--stage)"
-          >
+          <ul className="mt-8 lg:relative lg:mt-0 lg:h-(--stage)">
             {slides.map(({ label, body, image, alt }, i) => {
               const pos = Math.max(-2, Math.min(2, i - active));
               const near = Math.abs(pos) === 1;
@@ -186,7 +185,7 @@ export function ChallengeCarousel({ slides }: { slides: ChallengeSlide[] }) {
                       "--k": pos === 0 ? 1 : "var(--s)",
                     } as CSSProperties
                   }
-                  className={`lg:absolute lg:inset-x-0 lg:top-1/2 lg:flex lg:h-(--h) lg:flex-row lg:origin-right lg:translate-y-(--y) lg:scale-(--k) lg:items-center lg:gap-8 lg:transition-[translate,scale,opacity] lg:duration-[650ms] lg:ease-[cubic-bezier(0.22,0.61,0.36,1)] ${
+                  className={`lg:absolute lg:inset-x-0 lg:top-1/2 lg:flex lg:h-(--h) lg:origin-right lg:translate-y-(--y) lg:scale-(--k) lg:flex-row lg:items-center lg:gap-8 lg:transition-[translate,scale,opacity] lg:duration-[650ms] lg:ease-[cubic-bezier(0.22,0.61,0.36,1)] ${
                     pos === 0
                       ? "flex animate-[reveal-up_0.45s_ease-out_both] flex-col lg:z-10 lg:animate-none lg:opacity-100"
                       : near

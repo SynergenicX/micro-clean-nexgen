@@ -26,25 +26,57 @@ type Logo = {
 /** Three rows, in the order the design lays them out. */
 export const ecosystemRows: Logo[][] = [
   [
-    { src: ecosystemLogos.hkstp, alt: "Hong Kong Science and Technology Parks (HKSTP)", h: 44 },
+    {
+      src: ecosystemLogos.hkstp,
+      alt: "Hong Kong Science and Technology Parks (HKSTP)",
+      h: 44,
+    },
     { src: ecosystemLogos.ventureUniversity, alt: "Venture University", h: 50 },
     { src: ecosystemLogos.founderInstitute, alt: "Founder Institute", h: 46 },
-    { src: ecosystemLogos.citf, alt: "Construction Innovation and Technology Fund (CITF)", h: 44 },
+    {
+      src: ecosystemLogos.citf,
+      alt: "Construction Innovation and Technology Fund (CITF)",
+      h: 44,
+    },
     { src: ecosystemLogos.cic, alt: "Construction Industry Council", h: 42 },
-    { src: ecosystemLogos.fehd, alt: "Food and Environmental Hygiene Department, Government of the HKSAR", h: 42 },
+    {
+      src: ecosystemLogos.fehd,
+      alt: "Food and Environmental Hygiene Department, Government of the HKSAR",
+      h: 42,
+    },
   ],
   [
     { src: ecosystemLogos.mtr, alt: "MTR Corporation", h: 40 },
-    { src: ecosystemLogos.gpa, alt: "Government Property Agency, Government of the HKSAR", h: 46 },
+    {
+      src: ecosystemLogos.gpa,
+      alt: "Government Property Agency, Government of the HKSAR",
+      h: 46,
+    },
     { src: ecosystemLogos.jlc3dp, alt: "JLC3DP", h: 40 },
-    { src: ecosystemLogos.hkpc, alt: "Hong Kong Productivity Council (HKPC)", h: 52 },
-    { src: ecosystemLogos.had, alt: "Home Affairs Department, Government of the HKSAR", h: 44 },
+    {
+      src: ecosystemLogos.hkpc,
+      alt: "Hong Kong Productivity Council (HKPC)",
+      h: 52,
+    },
+    {
+      src: ecosystemLogos.had,
+      alt: "Home Affairs Department, Government of the HKSAR",
+      h: 44,
+    },
   ],
   [
     { src: ecosystemLogos.arrow, alt: "Arrow Electronics", h: 48 },
     { src: ecosystemLogos.hardwareLab, alt: "Hardware Lab", h: 44 },
-    { src: ecosystemLogos.afcd, alt: "Agriculture, Fisheries and Conservation Department, Government of the HKSAR", h: 46 },
-    { src: ecosystemLogos.itc, alt: "Innovation and Technology Commission, Government of the HKSAR", h: 46 },
+    {
+      src: ecosystemLogos.afcd,
+      alt: "Agriculture, Fisheries and Conservation Department, Government of the HKSAR",
+      h: 46,
+    },
+    {
+      src: ecosystemLogos.itc,
+      alt: "Innovation and Technology Commission, Government of the HKSAR",
+      h: 46,
+    },
   ],
 ];
 
@@ -52,7 +84,10 @@ export const ecosystemRows: Logo[][] = [
 
 export const governmentPilots = [
   { src: pilotMarks.fehd, alt: "Food and Environmental Hygiene Department" },
-  { src: pilotMarks.afcd, alt: "Agriculture, Fisheries and Conservation Department" },
+  {
+    src: pilotMarks.afcd,
+    alt: "Agriculture, Fisheries and Conservation Department",
+  },
   { src: pilotMarks.lcsd, alt: "Leisure and Cultural Services Department" },
   { src: pilotMarks.ha, alt: "Hospital Authority" },
 ];

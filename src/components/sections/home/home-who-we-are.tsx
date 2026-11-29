@@ -16,7 +16,7 @@ export function HomeWhoWeAre() {
     <section
       id="who-we-are"
       aria-labelledby="who-heading"
-      className="defer-paint py-14 sm:py-20 lg:[--defer-h:830px]"
+      className="py-14 defer-paint sm:py-20 lg:[--defer-h:830px]"
     >
       <div className={shell}>
         <div className="reveal overflow-hidden rounded-panel bg-white shadow-[0_2px_24px_-6px_rgb(19_57_48/0.14)] ring-1 ring-hairline">

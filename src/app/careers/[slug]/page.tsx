@@ -35,13 +35,21 @@ export async function generateMetadata({
 
 /** Parses "$40000-$42000" style ranges for JobPosting.baseSalary. */
 function salaryRange(salary?: string) {
-  const nums = salary?.replace(/,/g, "").match(/\d+(?:\.\d+)?/g)?.map(Number);
+  const nums = salary
+    ?.replace(/,/g, "")
+    .match(/\d+(?:\.\d+)?/g)
+    ?.map(Number);
   if (!nums?.length) return undefined;
   const [min, max = nums[0]] = nums;
   return {
     "@type": "MonetaryAmount",
     currency: "USD",
-    value: { "@type": "QuantitativeValue", minValue: min, maxValue: max, unitText: "YEAR" },
+    value: {
+      "@type": "QuantitativeValue",
+      minValue: min,
+      maxValue: max,
+      unitText: "YEAR",
+    },
   };
 }
 
@@ -49,7 +57,9 @@ function escapeJsonLd(data: unknown) {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
-export default async function JobPage({ params }: PageProps<"/careers/[slug]">) {
+export default async function JobPage({
+  params,
+}: PageProps<"/careers/[slug]">) {
   const { slug } = await params;
   const job = getJob(slug);
   if (!job || job.status !== "open") notFound();
@@ -60,11 +70,16 @@ export default async function JobPage({ params }: PageProps<"/careers/[slug]">) 
     job.responsibilities?.length
       ? `Key responsibilities: ${job.responsibilities.map((r) => `${r.title} — ${r.text}`).join(" ")}`
       : "",
-    job.requirements?.length ? `What we're looking for: ${job.requirements.join(" ")}` : "",
+    job.requirements?.length
+      ? `What we're looking for: ${job.requirements.join(" ")}`
+      : "",
     `Ideal profile: ${job.idealProfile}`,
   ]
     .filter(Boolean)
-    .map((p) => `<p>${p.replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" })[c]!)}</p>`)
+    .map(
+      (p) =>
+        `<p>${p.replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" })[c]!)}</p>`,
+    )
     .join("");
 
   const jsonLd = {
@@ -85,7 +100,8 @@ export default async function JobPage({ params }: PageProps<"/careers/[slug]">) 
       "@type": "Place",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Flat C, 7/F, Tsuen Tung Factory Building, 38–40 Chai Wan Kok Street",
+        streetAddress:
+          "Flat C, 7/F, Tsuen Tung Factory Building, 38–40 Chai Wan Kok Street",
         addressLocality: "Tsuen Wan",
         addressRegion: "New Territories",
         addressCountry: "HK",
@@ -95,7 +111,10 @@ export default async function JobPage({ params }: PageProps<"/careers/[slug]">) 
     directApply: true,
   };
 
-  const positions = getOpenJobs().map(({ slug: s, title }) => ({ slug: s, title }));
+  const positions = getOpenJobs().map(({ slug: s, title }) => ({
+    slug: s,
+    title,
+  }));
 
   return (
     <>

@@ -68,7 +68,9 @@ function FormControl({
   const tone = error ? controlBad : controlOk;
 
   return (
-    <div className={field.kind === "textarea" || field.full ? "sm:col-span-2" : ""}>
+    <div
+      className={field.kind === "textarea" || field.full ? "sm:col-span-2" : ""}
+    >
       <label htmlFor={id} className={labelClass}>
         {field.label}
         {field.required && (
@@ -83,7 +85,13 @@ function FormControl({
           <input
             {...common}
             type={field.type ?? "text"}
-            inputMode={field.type === "tel" ? "tel" : field.type === "email" ? "email" : undefined}
+            inputMode={
+              field.type === "tel"
+                ? "tel"
+                : field.type === "email"
+                  ? "email"
+                  : undefined
+            }
             placeholder={field.placeholder}
             autoComplete={field.autoComplete ?? "off"}
             maxLength={field.maxLength ?? 200}
@@ -144,8 +152,16 @@ function FormControl({
       )}
 
       {error && (
-        <p id={errorId} className="mt-1.5 flex items-center gap-1.5 text-[13px] text-error">
-          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden className="size-3.5 shrink-0">
+        <p
+          id={errorId}
+          className="mt-1.5 flex items-center gap-1.5 text-[13px] text-error"
+        >
+          <svg
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            aria-hidden
+            className="size-3.5 shrink-0"
+          >
             <path d="M10 1.7a8.3 8.3 0 1 0 0 16.6 8.3 8.3 0 0 0 0-16.6Zm0 4a1 1 0 0 1 1 1v3.8a1 1 0 1 1-2 0V6.7a1 1 0 0 1 1-1Zm0 8.8a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Z" />
           </svg>
           {error}
@@ -175,7 +191,10 @@ function EnquiryForm({ tab, active }: { tab: EnquiryTab; active: boolean }) {
 
   function focusFirstError(found: FieldErrors) {
     const first = tab.fields.find((f) => found[f.name]);
-    if (first) formRef.current?.querySelector<HTMLElement>(`#${tab.id}-${first.name}`)?.focus();
+    if (first)
+      formRef.current
+        ?.querySelector<HTMLElement>(`#${tab.id}-${first.name}`)
+        ?.focus();
   }
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -225,7 +244,7 @@ function EnquiryForm({ tab, active }: { tab: EnquiryTab; active: boolean }) {
       id={`panel-${tab.id}`}
       aria-labelledby={`tab-${tab.id}`}
       hidden={!active}
-      className="rounded-panel bg-white p-5 shadow-[0_4px_24px_-6px_rgb(19_57_48/0.14)] ring-1 ring-hairline animate-[reveal-up_0.4s_ease-out_both] motion-reduce:animate-none sm:p-6"
+      className="animate-[reveal-up_0.4s_ease-out_both] rounded-panel bg-white p-5 shadow-[0_4px_24px_-6px_rgb(19_57_48/0.14)] ring-1 ring-hairline motion-reduce:animate-none sm:p-6"
     >
       <div className="flex items-start gap-4">
         <span className="grid size-12 shrink-0 place-items-center rounded-card bg-surface-leaf">
@@ -235,7 +254,9 @@ function EnquiryForm({ tab, active }: { tab: EnquiryTab; active: boolean }) {
           <h3 className="text-[21px] font-medium text-grey-1 sm:text-[22px]">
             {tab.title}
           </h3>
-          <p className="mt-1 text-[15px] leading-[22px] text-grey-2">{tab.blurb}</p>
+          <p className="mt-1 text-[15px] leading-[22px] text-grey-2">
+            {tab.blurb}
+          </p>
         </div>
       </div>
 
@@ -245,12 +266,23 @@ function EnquiryForm({ tab, active }: { tab: EnquiryTab; active: boolean }) {
           className="mt-8 flex flex-col items-center rounded-card bg-surface-leaf px-6 py-12 text-center"
         >
           <span className="grid size-14 place-items-center rounded-full bg-brand-green text-white">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-7">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2.5}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden
+              className="size-7"
+            >
               <path d="m5 12.5 4.5 4.5L19 7.5" />
             </svg>
           </span>
           <p className="mt-5 text-[20px] font-medium text-grey-1">Thank you</p>
-          <p className="mt-2 max-w-[420px] text-[15px] text-grey-2">{result.message}</p>
+          <p className="mt-2 max-w-[420px] text-[15px] text-grey-2">
+            {result.message}
+          </p>
           <button
             type="button"
             onClick={() => setResult(null)}
@@ -260,11 +292,26 @@ function EnquiryForm({ tab, active }: { tab: EnquiryTab; active: boolean }) {
           </button>
         </div>
       ) : (
-        <form ref={formRef} onSubmit={onSubmit} noValidate className="mt-6" aria-describedby={result ? statusId : undefined}>
+        <form
+          ref={formRef}
+          onSubmit={onSubmit}
+          noValidate
+          className="mt-6"
+          aria-describedby={result ? statusId : undefined}
+        >
           {/* Honeypot — off-screen and out of the tab order for people. */}
-          <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+          <div
+            aria-hidden
+            className="absolute -left-[9999px] h-px w-px overflow-hidden"
+          >
             <label htmlFor={`${tab.id}-website`}>Leave this field empty</label>
-            <input id={`${tab.id}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" />
+            <input
+              id={`${tab.id}-website`}
+              name="website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+            />
           </div>
 
           <div className="grid gap-x-4 gap-y-4 sm:grid-cols-2">
@@ -280,7 +327,12 @@ function EnquiryForm({ tab, active }: { tab: EnquiryTab; active: boolean }) {
           </div>
 
           <div className="mt-6 flex flex-col-reverse items-stretch gap-4 sm:flex-row sm:items-center sm:justify-end">
-            <p id={statusId} role="status" aria-live="polite" className="text-[14px] leading-[20px] text-error sm:flex-1">
+            <p
+              id={statusId}
+              role="status"
+              aria-live="polite"
+              className="text-[14px] leading-[20px] text-error sm:flex-1"
+            >
               {result && !result.ok
                 ? result.message
                 : errorCount
@@ -294,7 +346,10 @@ function EnquiryForm({ tab, active }: { tab: EnquiryTab; active: boolean }) {
             >
               {pending ? (
                 <>
-                  <span aria-hidden className="size-4 animate-spin rounded-full border-2 border-black-3/30 border-t-black-3" />
+                  <span
+                    aria-hidden
+                    className="size-4 animate-spin rounded-full border-2 border-black-3/30 border-t-black-3"
+                  />
                   Sending…
                 </>
               ) : (
@@ -333,13 +388,20 @@ export function ContactForms() {
   }
 
   // Arrow-key navigation between tabs (WAI-ARIA tabs pattern).
-  function onTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+  function onTabKeyDown(
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) {
     const last = enquiryTabs.length - 1;
     const next =
       event.key === "ArrowDown" || event.key === "ArrowRight"
-        ? index === last ? 0 : index + 1
+        ? index === last
+          ? 0
+          : index + 1
         : event.key === "ArrowUp" || event.key === "ArrowLeft"
-          ? index === 0 ? last : index - 1
+          ? index === 0
+            ? last
+            : index - 1
           : event.key === "Home"
             ? 0
             : event.key === "End"
@@ -361,7 +423,9 @@ export function ContactForms() {
         Enquiry forms
       </h2>
 
-      <div className={`${shell} grid gap-6 lg:grid-cols-[264px_minmax(0,1fr)] lg:gap-[26px]`}>
+      <div
+        className={`${shell} grid gap-6 lg:grid-cols-[264px_minmax(0,1fr)] lg:gap-[26px]`}
+      >
         <div
           role="tablist"
           aria-label="Enquiry type"
@@ -395,7 +459,9 @@ export function ContactForms() {
               >
                 <span
                   className={`grid size-8 shrink-0 place-items-center rounded-md transition-colors ${
-                    selected ? "bg-white/8 text-brand-green" : "text-grey-3 group-hover:text-brand-primary"
+                    selected
+                      ? "bg-white/8 text-brand-green"
+                      : "text-grey-3 group-hover:text-brand-primary"
                   }`}
                 >
                   <Icon className="size-5" />
@@ -403,7 +469,9 @@ export function ContactForms() {
                 <span className="sm:flex-1">{tab.label}</span>
                 <ChevronRightIcon
                   className={`hidden size-4 shrink-0 text-white transition-[opacity,translate] duration-200 lg:block ${
-                    selected ? "translate-x-0 opacity-100" : "-translate-x-1 opacity-0"
+                    selected
+                      ? "translate-x-0 opacity-100"
+                      : "-translate-x-1 opacity-0"
                   }`}
                 />
               </button>
