@@ -16,16 +16,16 @@ single hyphens. (`page` is reserved — it belongs to `/blogs/page/2`.)
 
 | Field         | Required | Notes                                                        |
 | ------------- | -------- | ------------------------------------------------------------ |
-| `title`       | yes      | Shown on the card and as the article's H1.                    |
-| `excerpt`     | yes      | 1–2 sentences. Used on the card and as the meta description.  |
-| `author`      | yes      | Appears on the card image and in the byline.                  |
-| `publishedAt` | yes      | ISO `YYYY-MM-DD`. Sorts the list — newest first.              |
-| `readMinutes` | yes      | A whole number, at least 1.                                   |
-| `category`    | yes      | Free text. Colours the chip — see below.                      |
-| `image`       | yes      | Filename only, e.g. `sample_blog_image.webp`.                 |
-| `imageAlt`    | yes      | Describes the picture for screen readers and when it fails.   |
-| `featured`    | no       | `true` puts it in the Featured Article panel.                 |
-| `body`        | yes      | The article itself — blocks, below.                           |
+| `title`       | yes      | Shown on the card and as the article's H1.                   |
+| `excerpt`     | yes      | 1–2 sentences. Used on the card and as the meta description. |
+| `author`      | yes      | Appears on the card image and in the byline.                 |
+| `publishedAt` | yes      | ISO `YYYY-MM-DD`. Sorts the list — newest first.             |
+| `readMinutes` | yes      | A whole number, at least 1.                                  |
+| `category`    | yes      | Free text. Colours the chip — see below.                     |
+| `image`       | yes      | Filename only, e.g. `sample_blog_image.webp`.                |
+| `imageAlt`    | yes      | Describes the picture for screen readers and when it fails.  |
+| `featured`    | no       | `true` puts it in the Featured Article panel.                |
+| `body`        | yes      | The article itself — blocks, below.                          |
 
 Exactly one post should carry `"featured": true`. If none does, the newest post
 is featured automatically; if several do, the newest of them wins. The featured

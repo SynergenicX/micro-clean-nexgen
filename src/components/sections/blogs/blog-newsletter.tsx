@@ -31,7 +31,7 @@ export function BlogNewsletter() {
       className="pt-16 pb-16 lg:pt-[160px] lg:pb-20"
     >
       <div className={shell}>
-        <div className="cta-mesh-blue rounded-panel px-6 pt-14 pb-12 text-center sm:px-12 lg:pt-[88px] lg:pb-14">
+        <div className="rounded-panel cta-mesh-blue px-6 pt-14 pb-12 text-center sm:px-12 lg:pt-[88px] lg:pb-14">
           <span className="inline-flex items-center gap-2.5 rounded-full border border-white/25 px-4 py-2.5">
             <span aria-hidden className="size-2 rounded-full bg-brand-lime" />
             <span className="text-[13px] font-semibold tracking-[0.08em] text-white uppercase">

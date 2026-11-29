@@ -1,6 +1,7 @@
 export type EnquiryPayload = {
-  /** Which of the four forms was used: general | product | cleaning | partnerships. */
+  /** Which form was used: general | facility | partnerships. */
   enquiryType: string;
+  /** Already validated and trimmed by the server action. */
   fields: Record<string, string>;
 };
 
@@ -9,39 +10,30 @@ export type EnquiryResult = { ok: boolean; message: string };
 /**
  * ── NOT CONNECTED YET ────────────────────────────────────────────────────────
  *
- * The only place the contact forms talk to the outside world. Everything else
- * — markup, validation, pending and result states — is finished and calls
- * straight through here, so wiring a real destination is a change to this
- * function alone.
+ * The delivery seam. It now runs on the server only: the contact forms call
+ * the `sendEnquiry` server action (src/app/contact/actions.ts), which
+ * validates the submission and drops honeypot hits before calling this. So
+ * connecting a real destination is a change to this function alone, and any
+ * API key used here never reaches the browser.
  *
  * It deliberately reports failure rather than a fake success: a form that
  * silently drops an enquiry is worse than one that admits it cannot send yet.
  *
- * To connect it, replace the body with one of:
- *
- *   • Server Action + email provider (recommended). Add "use server" to a new
- *     action file, post to Resend/SendGrid there so the API key stays on the
- *     server, and call it from here. Same-origin, so the existing
- *     `form-action 'self'` CSP needs no change.
- *
- *   • Third-party form service (Formspree, Web3Forms). `fetch` their endpoint
- *     here — and add that host to `connect-src` in next.config.ts, or the CSP
- *     will block the request.
- *
- * Either way, add spam protection before going live: a honeypot field costs
- * nothing, and a rate limit or CAPTCHA matters for a public endpoint.
+ * To connect it, replace the body with e.g. a Resend/SendGrid call (key in a
+ * server env var) or a CRM webhook. Requests from the server are not subject
+ * to the page CSP. Add a rate limit before going live.
  */
 export async function submitEnquiry(
   payload: EnquiryPayload,
 ): Promise<EnquiryResult> {
   if (process.env.NODE_ENV === "development") {
-    // Visible while developing so the shape of a submission is easy to check.
+    // Visible in the dev server log so the shape of a submission is easy to check.
     console.info("[contact] enquiry captured but not sent:", payload);
   }
 
   return {
     ok: false,
     message:
-      "Sending is not connected yet. Please email us directly in the meantime — we are setting this up.",
+      "Sending is not connected yet. Please email us directly at info@microcleannexgen.com in the meantime.",
   };
 }

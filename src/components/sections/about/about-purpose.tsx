@@ -1,19 +1,21 @@
 import Image from "next/image";
-import { ourPurpose } from "@/lib/assets";
 import { purposeParagraphs } from "@/lib/about";
 import { shell } from "@/lib/content";
+import { aboutImages } from "@/lib/images/about";
 import { SectionHeading } from "@/components/ui/section-heading";
 
-/** Faint star field scattered over the grid, as drawn. */
-const sparks = [
-  "top-[6%] left-[2%]",
-  "top-[10%] left-[11%]",
-  "top-[4%] left-[18%]",
-  "top-[26%] left-[6%]",
-  "top-[16%] right-[9%]",
-  "top-[6%] right-[4%]",
-  "top-[22%] right-[16%]",
-  "top-[30%] right-[3%]",
+const dots = [
+  { left: "1.7%", top: "6%", delay: "0s" },
+  { left: "5.3%", top: "10%", delay: "1.1s" },
+  { left: "7.8%", top: "19%", delay: "2.3s" },
+  { left: "10.9%", top: "18%", delay: "0.7s" },
+  { left: "12%", top: "27%", delay: "3s" },
+  { left: "17.5%", top: "33%", delay: "1.6s" },
+  { left: "82%", top: "40%", delay: "2.7s" },
+  { left: "87.5%", top: "14%", delay: "0.4s" },
+  { left: "90%", top: "22%", delay: "1.9s" },
+  { left: "94.2%", top: "11%", delay: "3.4s" },
+  { left: "98.8%", top: "12%", delay: "2.2s" },
 ];
 
 export function AboutPurpose() {
@@ -21,52 +23,55 @@ export function AboutPurpose() {
     <section
       id="our-purpose"
       aria-labelledby="purpose-heading"
-      className="relative isolate overflow-hidden bg-brand-primary py-16 lg:py-20"
+      className="relative isolate overflow-hidden bg-brand-primary py-14 defer-paint sm:py-20 lg:[--defer-h:780px]"
     >
-      <div className="grid-lines absolute inset-0 -z-10" aria-hidden />
-      {sparks.map((pos) => (
-        <span
-          key={pos}
-          aria-hidden
-          className={`absolute -z-10 size-1 rounded-full bg-white/25 ${pos}`}
-        />
-      ))}
+      <div
+        className="absolute inset-0 -z-10 grid-lines opacity-80"
+        aria-hidden
+      />
+      <div aria-hidden className="absolute inset-0 -z-10">
+        {dots.map((d) => (
+          <span
+            key={`${d.left}-${d.top}`}
+            className="drift absolute size-1 rounded-full bg-white/70"
+            style={{ left: d.left, top: d.top, animationDelay: d.delay }}
+          />
+        ))}
+      </div>
 
       <div className={shell}>
-        <SectionHeading
-          eyebrow="Our purpose"
-          lead="Moving From Short-Term Fixes to Lasting Impact"
-          tone="dark"
-          headingId="purpose-heading"
-        />
+        <div className="reveal">
+          <SectionHeading
+            eyebrow="Our purpose"
+            lead="Moving Beyond Cleaning to Healthier Buildings"
+            tone="dark"
+            headingId="purpose-heading"
+          />
+        </div>
 
-        <div className="mt-11 grid gap-6 lg:grid-cols-[minmax(0,1fr)_336px] lg:items-stretch">
-          <div className="space-y-5 rounded-panel bg-white/8 px-8 py-10 text-center lg:px-12">
-            {purposeParagraphs.map((text) => (
-              <p key={text} className="text-[15px] leading-[26px] text-white/85">
-                {text}
-              </p>
-            ))}
+        <div className="mt-10 grid gap-6 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_337px] lg:gap-8">
+          <div className="reveal flex items-center rounded-panel bg-white/[0.08] px-6 py-10 text-center ring-1 ring-white/[0.06] backdrop-blur-[2px] sm:px-10 lg:py-12">
+            <div className="space-y-5 text-[16px] leading-[1.65] text-white sm:text-[17px]">
+              {purposeParagraphs.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
+            </div>
           </div>
 
-          <div className="relative aspect-[336/282] overflow-hidden rounded-panel ring-1 ring-white/10 lg:aspect-auto">
+          <div className="reveal mx-auto w-full max-w-[420px] lg:max-w-none">
             <Image
-              src={ourPurpose}
-              alt="A luminous green leaf rising from concentric rings of light"
-              fill
-              placeholder="blur"
-              sizes="(max-width: 1023px) 92vw, 336px"
-              className="object-cover"
+              src={aboutImages.purpose}
+              alt="A glowing green leaf rising from a ripple of light above a dark globe"
+              sizes="(max-width: 1023px) 420px, 337px"
+              className="h-full w-full rounded-panel object-cover shadow-[0_0_40px_-6px_rgb(88_194_0/0.45)]"
             />
           </div>
         </div>
 
-        {/* Decorative statement, deliberately low-contrast in the design. */}
-        <p
-          aria-hidden
-          className="mt-14 text-center text-[38px] leading-none font-bold tracking-[-0.02em] text-[#0a9e31] sm:text-[54px] lg:mt-16 lg:text-[68px]"
-        >
-          Smart Hygiene. Sustainable Planet.
+        <p className="reveal mt-14 text-center text-[30px] leading-[1.2] font-bold tracking-[-0.01em] sm:text-[40px] lg:mt-20 lg:text-[54px]">
+          <span className="text-sweep">
+            Healthy Buildings. Powered by Intelligence.
+          </span>
         </p>
       </div>
     </section>

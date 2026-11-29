@@ -8,34 +8,37 @@ const ctaButton =
 export function PartnershipsCta() {
   return (
     <section
-      id="contact"
+      id="partner-with-nexgen"
       aria-labelledby="partnerships-cta-heading"
-      className="py-16 lg:py-20"
+      className="py-16 defer-paint sm:py-20 lg:[--defer-h:560px]"
     >
       <div className={shell}>
-        <div className="cta-mesh-amber rounded-panel px-6 py-16 text-center sm:px-12 lg:py-[76px]">
+        <div className="reveal rounded-panel cta-mesh-amber px-6 py-14 text-center shadow-[0_24px_60px_-30px_rgb(64_51_255/0.18)] sm:px-12 lg:py-[88px]">
+          <p className="font-mono text-[14px] tracking-[0.12em] text-white uppercase sm:text-[16px]">
+            Partner with NexGen
+          </p>
           <h2
             id="partnerships-cta-heading"
-            className="mx-auto max-w-[900px] text-[32px] leading-[1.14] font-bold tracking-[-0.02em] text-white sm:text-[44px] lg:text-[52px]"
+            className="mx-auto mt-4 max-w-[1020px] text-[32px] leading-[1.14] font-medium tracking-[-0.02em] text-white sm:text-[46px] lg:text-[60px]"
           >
-            Let&rsquo;s Build the Next Clean-Tech Deployment Together
+            Help Bring Autonomous Hygiene to More Buildings
           </h2>
-          <p className="mx-auto mt-6 max-w-[900px] text-[17px] leading-[1.6] text-white sm:text-[19px] lg:text-[20px] lg:leading-[1.7]">
-            Whether you represent a public organisation, commercial operator,
-            technology company or innovation ecosystem, we welcome opportunities
-            to validate and scale smarter cleaning solutions.
+          <p className="mx-auto mt-5 max-w-[860px] text-[17px] leading-[1.6] text-white sm:text-[20px] lg:text-[24px] lg:leading-[1.5]">
+            Explore commercial deployment, technology collaboration and regional
+            growth opportunities with NexGen Robotics as we advance our platform
+            for healthier buildings.
           </p>
 
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
+          <div className="mt-9 flex flex-wrap justify-center gap-3">
             <Link
-              href="#contact"
+              href="#opportunities"
               className={`${ctaButton} bg-brand-lime text-black-3 hover:bg-[#8ae63f]`}
             >
-              Start a Partnership
+              Explore Partnership Opportunities
               <ChevronRightIcon className="size-[18px] transition-transform duration-200 group-hover:translate-x-0.5" />
             </Link>
             <Link
-              href="/#contact"
+              href="/contact#partnerships"
               className={`${ctaButton} border-2 border-brand-lime text-brand-lime hover:bg-brand-lime/12`}
             >
               Contact Us

@@ -8,11 +8,11 @@ import { ContactHero } from "@/components/sections/contact/contact-hero";
 export const metadata: Metadata = {
   title: "Contact Us — How Can We Help?",
   description:
-    "Send Micro Clean NexGen a general, product, cleaning-service or partnership enquiry, or reach the team by phone and email.",
+    "Send NexGen Robotics a general, facility or partnership enquiry, or reach the team by email.",
   openGraph: {
     type: "website",
-    siteName: "Micro Clean NexGen",
-    title: "Contact Micro Clean NexGen",
+    siteName: "NexGen Robotics",
+    title: "Contact NexGen Robotics",
     description:
       "Choose the type of enquiry and send the relevant details to our team.",
   },

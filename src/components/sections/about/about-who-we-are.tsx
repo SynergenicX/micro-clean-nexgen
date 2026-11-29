@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { productLineup } from "@/lib/assets";
 import { whoWeAreParagraphs } from "@/lib/about";
 import { shell } from "@/lib/content";
+import { aboutImages } from "@/lib/images/about";
 import { Eyebrow } from "@/components/ui/eyebrow";
 
 export function AboutWhoWeAre() {
@@ -9,46 +9,32 @@ export function AboutWhoWeAre() {
     <section
       id="who-we-are"
       aria-labelledby="about-who-heading"
-      className="mt-16 bg-brand-lime py-20 lg:mt-20"
+      className="mt-14 bg-brand-lime py-14 defer-paint sm:py-20 lg:mt-14 lg:[--defer-h:880px]"
     >
       <div className={shell}>
-        <div className="overflow-hidden rounded-panel bg-white shadow-[0_2px_10px_rgb(0_0_0/0.06),0_18px_36px_-14px_rgb(19_57_48/0.18)]">
-          <div className="relative z-10 px-5 pt-12 text-center sm:px-10 lg:pt-[76px]">
-            <Eyebrow>Who we are</Eyebrow>
-
-            <h2
-              id="about-who-heading"
-              className="mt-6 text-[24px] leading-[1.2] font-bold tracking-[-0.01em] text-grey-1 sm:text-[28px] lg:text-[32px]"
-            >
-              Clean Technology Built for Real-World Challenges
-            </h2>
-
-            {/* Inset panel so the copy stays legible where the photo fades up
-                behind it. */}
-            <div className="mx-auto mt-8 max-w-[1000px] space-y-5 rounded-card bg-white/85 px-6 py-7 backdrop-blur-sm sm:px-10">
-              {whoWeAreParagraphs.map((text) => (
-                <p key={text} className="text-[15px] leading-[26px] text-grey-3">
-                  {text}
-                </p>
-              ))}
-            </div>
+        <div className="reveal text-center">
+          <Eyebrow>Who we are</Eyebrow>
+          <h2
+            id="about-who-heading"
+            className="mt-6 text-[28px] leading-[1.18] font-bold tracking-[-0.01em] text-black-2 sm:text-[38px] lg:text-[46px]"
+          >
+            Clean Technology Built for Healthier Buildings
+          </h2>
+          <div className="mx-auto mt-6 max-w-[1000px] space-y-4 text-[16px] leading-[1.75] text-black-3 sm:text-[17px]">
+            {whoWeAreParagraphs.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
           </div>
+        </div>
 
-          <figure className="relative mt-6 aspect-[1240/430] lg:-mt-10">
-            <Image
-              src={productLineup}
-              alt="The Micro Clean NexGen range: MCN DustSteam tracked robot, MCN MedSteam UV disinfection robot, MCN Ultra steam cleaner and the hydrogen-lithium MicroClean MCN Ultra cart"
-              fill
-              placeholder="blur"
-              sizes="(max-width: 1300px) 100vw, 1240px"
-              className="object-cover object-[50%_66%]"
-            />
-            {/* Fades the photo's top into the card, as on the landing page. */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 top-0 hidden h-1/2 bg-linear-to-b from-white/85 to-white/0 lg:block"
-            />
-          </figure>
+        <div className="reveal group mt-10 overflow-hidden rounded-panel border-4 border-white bg-white shadow-[0_24px_60px_-32px_rgb(19_57_48/0.55)] sm:mt-12">
+          <Image
+            src={aboutImages.productRange}
+            alt="The NexGen robot range — ClearSteam, IonSteam, MedSteam, SweepBot, CarryBot and OutClean — before a green city skyline"
+            placeholder="blur"
+            sizes="(max-width: 1304px) 94vw, 1232px"
+            className="h-auto w-full transition-transform duration-[1.2s] ease-out group-hover:scale-[1.02]"
+          />
         </div>
       </div>
     </section>

@@ -5,7 +5,7 @@ export function BlogHero() {
   return (
     <section aria-labelledby="blog-hero-heading" className="pt-10 lg:pt-[80px]">
       <div className={shell}>
-        <div className="grid-lines-light rounded-panel bg-surface-panel px-6 py-12 text-center sm:px-12">
+        <div className="rounded-panel bg-surface-panel grid-lines-light px-6 py-12 text-center sm:px-12">
           <Eyebrow variant="outlined">Insights &amp; Updates</Eyebrow>
 
           <h1
