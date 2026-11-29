@@ -427,3 +427,81 @@
     animation: none;
   }
 }
+
+/* === Careers / Legal / Consent (V2) === */
+
+/* Page scroll lock while a modal <dialog> is open. The scrollbar's width is
+   padded back in so the page behind doesn't jump sideways. */
+html[data-scroll-lock] {
+  overflow: hidden;
+  padding-right: var(--scrollbar-gap, 0px);
+}
+
+/* Shared modal treatment for the application and cookie dialogs: dimmed,
+   blurred backdrop and a short rise-in, using @starting-style so the open
+   transition needs no JS. Closing is instant (the dialog leaves the top
+   layer), which keeps Esc snappy. */
+.apply-dialog,
+.consent-dialog {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.22s ease-out,
+    transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.apply-dialog::backdrop,
+.consent-dialog::backdrop {
+  background: rgb(9 18 14 / 0.55);
+  backdrop-filter: blur(3px);
+}
+
+@starting-style {
+  .apply-dialog[open],
+  .consent-dialog[open] {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.98);
+  }
+}
+
+/* First-visit cookie banner slides up from the bottom edge. */
+@keyframes consent-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+}
+
+.consent-banner {
+  animation: consent-in 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) 0.4s both;
+}
+
+/* The success tick pops in once. */
+@keyframes success-pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.apply-success {
+  animation: success-pop 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apply-dialog,
+  .consent-dialog {
+    transition: none;
+  }
+  .consent-banner,
+  .apply-success {
+    animation: none;
+  }
+}

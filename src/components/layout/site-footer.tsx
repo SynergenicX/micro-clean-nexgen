@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { brand } from "@/lib/assets";
 import { contactDetails, footerColumns, shell } from "@/lib/content";
+import { CookieSettingsButton } from "@/components/consent/cookie-settings-button";
 
 function LinkedInIcon(props: SVGProps<SVGSVGElement>) {
   return (
@@ -86,6 +87,11 @@ export function SiteFooter() {
                       </Link>
                     </li>
                   ))}
+                  {heading === "Legal" && (
+                    <li>
+                      <CookieSettingsButton className="text-left text-[15px] text-grey-3 transition-colors hover:text-brand-primary" />
+                    </li>
+                  )}
                 </ul>
               </nav>
             ))}

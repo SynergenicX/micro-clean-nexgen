@@ -41,7 +41,7 @@ export const footerColumns = [
     heading: "Legal",
     links: [
       { label: "Privacy Policy", href: "/privacy-policy" },
-      { label: "Cookie Policy", href: "/cookie-policy" },
+      { label: "Cookie Policy", href: "/privacy-policy#cookies" },
       { label: "Terms and Conditions", href: "/terms" },
     ],
   },

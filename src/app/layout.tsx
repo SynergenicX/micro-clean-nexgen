@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { ConsentManager } from "@/components/consent/consent-manager";
 
 /* Self-hosted, latin-only, variable weight: one small woff2 covers 400–800
    and next/font inlines the @font-face + size-adjust so there is no CLS. */
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         {children}
+        <ConsentManager />
       </body>
     </html>
   );
