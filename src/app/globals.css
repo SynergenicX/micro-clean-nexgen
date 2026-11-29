@@ -377,3 +377,53 @@
     opacity: 0;
   }
 }
+
+/* === About / What We Do (V2) === */
+
+/* A slow light sweep across gradient text — the About page's tagline. */
+@keyframes text-sweep {
+  from {
+    background-position: 200% 50%;
+  }
+  to {
+    background-position: -200% 50%;
+  }
+}
+
+.text-sweep {
+  background-image: linear-gradient(
+    100deg,
+    #1fa33a 0%,
+    #1fa33a 38%,
+    #9af151 50%,
+    #1fa33a 62%,
+    #1fa33a 100%
+  );
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: text-sweep 7s linear infinite;
+}
+
+/* Gentle hover-in-place for hero artwork. */
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.float-slow {
+  animation: float-y 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-sweep,
+  .float-slow {
+    animation: none;
+  }
+}
